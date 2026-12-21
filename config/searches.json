@@ -1,32 +1,42 @@
 [
   {
-    "name": "BMW Série 3 2019+ < 120 000 km",
+    "name": "AutoScout24 · BMW Série 3 2019+ < 120 000 km",
     "url": "https://www.autoscout24.de/lst/bmw/3er-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=120000&priceto=40000",
     "active": true
   },
   {
-    "name": "Audi A4 2019+ < 120 000 km",
+    "name": "AutoScout24 · Audi A4 2019+ < 120 000 km",
     "url": "https://www.autoscout24.de/lst/audi/a4?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=120000&priceto=40000",
     "active": true
   },
   {
-    "name": "Audi A3 2019+ < 100 000 km",
+    "name": "AutoScout24 · Audi A3 2019+ < 100 000 km",
     "url": "https://www.autoscout24.de/lst/audi/a3?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=100000&priceto=30000",
     "active": true
   },
   {
-    "name": "VW Golf 2019+ < 100 000 km",
+    "name": "AutoScout24 · VW Golf 2019+ < 100 000 km",
     "url": "https://www.autoscout24.de/lst/volkswagen/golf?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=100000&priceto=30000",
     "active": true
   },
   {
-    "name": "Mercedes Classe C 2019+ < 120 000 km",
+    "name": "AutoScout24 · Mercedes Classe C 2019+ < 120 000 km",
     "url": "https://www.autoscout24.de/lst/mercedes-benz/c-klasse-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=120000&priceto=40000",
     "active": true
   },
   {
-    "name": "Porsche Macan 2018+",
+    "name": "AutoScout24 · Porsche Macan 2018+",
     "url": "https://www.autoscout24.de/lst/porsche/macan?atype=C&cy=D&ustate=N%2CU&fregfrom=2018&priceto=60000",
+    "active": true
+  },
+  {
+    "name": "Kleinanzeigen · Audi A4 2019+ < 120 000 km",
+    "url": "https://www.kleinanzeigen.de/s-autos/audi/a4/preis::40000/c216+autos.ez_i:2019%2C+autos.km_i:%2C120000+autos.marke_s:audi+autos.model_s:a4",
+    "active": true
+  },
+  {
+    "name": "Kleinanzeigen · VW Golf 2019+ < 100 000 km",
+    "url": "https://www.kleinanzeigen.de/s-autos/volkswagen/golf/preis::30000/c216+autos.ez_i:2019%2C+autos.km_i:%2C100000+autos.marke_s:volkswagen+autos.model_s:golf",
     "active": true
   }
 ]

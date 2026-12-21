@@ -101,3 +101,15 @@ def test_pro_mode_vat():
                        lat=48.1, lon=11.5, resale_listed=16000, s=s, on=date(2026, 12, 21))
     assert cb.purchase_price == 10000
     assert cb.vat_to_pay == round(16000 * 0.94 * (1 - 1 / 1.2))
+
+
+def test_kleinanzeigen_parsing_and_analysis():
+    from app.sources import kleinanzeigen as ka
+    rows = ka.parse_search((FX / "ka_search.html").read_text())
+    assert len(rows) >= 20 and rows[0]["id"].startswith("ka-") and rows[0]["price"]
+    car = ka.parse_detail((FX / "ka_detail.html").read_text(), "https://www.kleinanzeigen.de/s-anzeige/x/3212593565-216-4715")
+    assert car["price"] == 3990 and car["hp"] == 102 and car["km"] == 150000 and car["first_reg"] == "1995-07-01"
+    assert car["lat"] and car["seller_type"] == "dealer" and car["images"]
+    assert "/lst/bmw/3er?" in as24.comparables_url(car)
+    a = analyzer.analyze(car, [], costs.Settings(), on=date(2026, 12, 21))
+    assert a["costs"]["malus"] == 0  # avant 2015
