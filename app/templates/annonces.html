@@ -28,7 +28,7 @@ const IDS=['rank','src','make','seller','pmax','kmax','ymin','age','q'];
 IDS.forEach(id=>{ if(F[id]!=null) $(id).value=F[id]; $(id).addEventListener('input',render); });
 $('reset').onclick=()=>{ IDS.forEach(id=>$(id).value=id==='rank'?'2':''); render(); };
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;localStorage.setItem('ir_view',view);render();});
-const COLS=[['img','',null],['title','Véhicule','title'],['v','Verdict','rank'],['price','Prix DE','price'],['resale','Revente FR','resale'],['profit','Marge nette','profit'],['roi','Renta.','roi'],['target','Prix cible négo','target'],['city','Lieu · vendeur','dist'],['c','Contact',null],['st','Suivi',null]];
+const COLS=[['img','',null],['title','Véhicule','title'],['pm','Prix · bénéfice net','profit'],['v','Verdict','rank'],['resale','Revente FR','resale'],['roi','Renta.','roi'],['target','Prix cible négo','target'],['city','Lieu · vendeur','dist'],['c','Contact',null],['st','Suivi',null]];
 const val=(l,k)=>k==='rank'?l.v.rank*1e7+l.profit:k==='title'?l.title.toLowerCase():(l[k]??-1e9);
 function stBtns(l){ return [['favorite','★','Favori'],['contacted','📞','Contacté'],['bought','✓','Acheté'],['hidden','✕','Masquer']].map(([s,i,t])=>`<a class="ic ${ST[l.id]===s?'on':''}" title="${t}" href="#" onclick="event.preventDefault();event.stopPropagation();setStatus('${esc(l.id)}','${s}')">${i}</a>`).join(''); }
 function rows(){
@@ -43,7 +43,7 @@ function cell(l,k){ switch(k){
   case 'img': return safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">';
   case 'title': return `<div style="font-weight:650;white-space:normal;min-width:200px;max-width:250px">${esc(l.title.slice(0,70))}</div><div class="mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.fuel)}${l.gear?' · '+esc(l.gear):''}</div><div class="mute">${esc(l.src)} · ${ago(l.first)}${l.drop?` · <span class="pill ok">−${eur(l.drop)}</span>`:''}${l.flags.length?` · <span class="pill bad" title="${esc(l.flags.join(' / '))}">⚠ ${l.flags.length}</span>`:''}</div>`;
   case 'v': return vb(l)+`<div class="small mute" style="margin-top:3px">confiance ${l.conf}</div>`;
-  case 'price': return `<b>${eur(l.price)}</b>`;
+  case 'pm': return money(l)+`<div class="small mute" style="margin-top:3px">après négo ${l.nego>0?'+':''}${eur(l.nego)} · tous frais déduits</div>`;
   case 'resale': return eur(l.resale)+`<div class="small mute">frais ${eur(l.fees)}</div>`;
   case 'fees': return `<span class="mute">${eur(l.fees)}</span>`;
   case 'profit': return `<b style="font-size:15px;color:${esc(l.v.color)}">${eur(l.profit)}</b><div class="small mute">après négo ${eur(l.nego)}</div>`;
@@ -69,9 +69,9 @@ function render(){
       <div class="bd"><div class="tt">${esc(l.title.slice(0,70))}</div>
       <div class="specs"><span>📅 ${esc(l.reg)}</span><span>🛣 ${nkm(l.km)} km</span>${l.hp?`<span>${l.hp} ch</span>`:''}<span>${esc(l.fuel)}</span></div>
       <div class="small mute">📍 ${esc(l.city)} · ${l.dist?nkm(l.dist)+' km · ':''}${l.pro?'Pro':'Particulier'}</div>
-      <div class="money"><div><small>Prix Allemagne</small><b>${eur(l.price)}</b></div><div><small>Revente France</small><b>${eur(l.resale)}</b></div><div style="background:${esc(l.v.color)}14"><small>Marge nette</small><b style="color:${esc(l.v.color)}">${eur(l.profit)}</b></div></div>
+      ${money(l)}<div class="small mute">Revente France ${eur(l.resale)} · frais ${eur(l.fees)}</div>
       <div class="scale">${[0,1,2,3,4].map(i=>`<i style="${i<=l.v.rank?'background:'+esc(l.v.color):''}"></i>`).join('')}</div>
-      <div class="small mute">Renta ${l.roi} % · frais ${eur(l.fees)} · cible négo ${eur(l.target)}</div>
+      <div class="small mute">Renta ${l.roi} % · cible négo ${eur(l.target)}</div>
       <div style="display:flex;justify-content:space-between;margin-top:4px"><span>${contacts(l)}</span><span>${stBtns(l)}</span></div></div></div>`).join('')}</div>`;
   }
   document.querySelectorAll('.row').forEach(r=>r.onclick=()=>{ document.querySelectorAll('.row.sel').forEach(x=>x.classList.remove('sel')); r.classList.add('sel'); openDeal(r.dataset.id); });

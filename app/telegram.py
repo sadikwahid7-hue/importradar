@@ -67,14 +67,15 @@ def deal_text(row: dict) -> str:
     flags = "".join(f"⚠️ {e(f)}\n" for f in a["red_flags"][:2])
     phone = next((p["label"] for p in car.get("seller_phones") or [] if p.get("label")), None)
     return (
-        f"{v['emoji']} <b>{v['label'].upper()}</b> · <b>{'+' if c['profit'] > 0 else ''}{eur(c['profit'])}</b> ({c['roi_pct']} %)\n"
+        f"{v['emoji']} <b>{v['label'].upper()}</b>\n"
         f"<b>{e(car['title'][:70])}</b>\n"
+        f"💶 Prix <b>{eur(car['price'])}</b> · 💰 Bénéfice net <b>{'+' if c['profit'] > 0 else ''}{eur(c['profit'])}</b> ({c['roi_pct']} %)\n"
         f"{drop}"
         f"📅 {reg[5:7]}/{reg[:4]} · 🛣 {int(car.get('km') or 0):,} km".replace(",", " ")
         + (f" · {car['hp']} ch" if car.get("hp") else "") + f" · {e(car.get('fuel_label') or '')}\n"
-        f"💶 Prix 🇩🇪 <b>{eur(car['price'])}</b> → revente 🇫🇷 <b>{eur(c['resale_price'])}</b>\n"
-        f"🧾 Frais {eur(fees)} (malus {eur(c['malus'])}, carte grise {eur(c['carte_grise'])}, transport {eur(c['transport'])})\n"
-        f"🤝 Négo : viser {eur(n['target'])} → marge {eur(a['profit_after_nego'])}\n"
+        f"🧮 Revente 🇫🇷 {eur(c['resale_price'])} − achat − frais {eur(fees)}\n"
+        f"🧾 Dont malus {eur(c['malus'])}, carte grise {eur(c['carte_grise'])}, transport {eur(c['transport'])}\n"
+        f"🤝 Négo : viser {eur(n['target'])} → bénéfice {eur(a['profit_after_nego'])}\n"
         f"📍 {e(car.get('city') or '?')} ({c['distance_km']} km) · {'Pro' if car.get('seller_type') == 'dealer' else 'Particulier'} · {_src(car)}\n"
         + (f"📞 {e(phone)}\n" if phone else "")
         + flags

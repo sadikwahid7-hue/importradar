@@ -17,7 +17,7 @@
   <div class="card kpi"><div class="k">Prix d'achat</div><div class="v">{{ car.price|eur }}</div><div class="small mute">{% if car.price_net %}HT {{ car.price_net|eur }} · MwSt. ausweisbar{% else %}{{ c.price_basis }}{% endif %}</div></div>
   <div class="card kpi"><div class="k">Revente France estimée</div><div class="v">{{ c.resale_price|eur }}</div><div class="small mute">{{ rs.n }} annonces · fourchette {{ (rs.low or 0)|eur }}–{{ (rs.high or 0)|eur }}</div></div>
   <div class="card kpi"><div class="k">Coût de revient total</div><div class="v">{{ c.total_cost|eur }}</div><div class="small mute">dont frais {{ (c.total_cost - c.purchase_price)|eur }}</div></div>
-  <div class="card kpi"><div class="k">Marge nette</div><div class="v {{ 'pos' if c.profit>0 else 'neg' }}">{{ c.profit|eur }}</div><div class="small mute">{{ c.roi_pct }} % · après négo <b>{{ a.profit_after_nego|eur }}</b> · score {{ a.score }} · confiance {{ a.confidence }}</div></div>
+  <div class="card kpi"><div class="k">Bénéfice net (tous frais payés)</div><div class="v {{ 'pos' if c.profit>0 else 'neg' }}">{{ c.profit|eur }}</div><div class="small mute">{{ c.roi_pct }} % · après négo <b>{{ a.profit_after_nego|eur }}</b> · score {{ a.score }} · confiance {{ a.confidence }}</div></div>
 </div>
 
 <div class="grid g2">

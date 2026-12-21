@@ -69,6 +69,9 @@ def listing_json(r: dict) -> dict:
         "v": v, "first": r.get("first_seen"), "last": r.get("last_seen"),
         "drop": (hist[0] - hist[-1]) if len(hist) > 1 and hist[0] > hist[-1] else 0,
         "flags": (a.get("red_flags") or [])[:3],
+        "fd": [[k, round(c.get(f) or 0)] for k, f in (("Transport", "transport"), ("Malus", "malus"), ("Carte grise", "carte_grise"),
+               ("COC", "coc"), ("Contrôle technique", "ct"), ("Rapport historique", "vin_report"), ("Préparation", "prep"),
+               ("Frais de revente", "resale_fees"), ("Imprévus", "contingency"), ("TVA à payer", "vat_to_pay")) if c.get(f)],
     }
 
 

@@ -14,12 +14,12 @@ function item(id){ const l=BY[id];
   if(!l) return `<div class="mini" style="grid-template-columns:1fr auto"><div class="small mute">Annonce retirée du site (vendue ou expirée)</div><div>${btn(id,ST[id],'Retirer')}</div></div>`;
   return `<div class="mini" onclick="openDeal('${esc(id)}')">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">'}
   <div><div style="font-weight:650;font-size:14px;line-height:1.25">${esc(l.title.slice(0,55))}</div><div class="small mute">${esc(l.reg)} · ${nkm(l.km)} km · ${esc(l.city)}</div>
-  <div class="small">${vb(l)} <b style="color:${esc(l.v.color)}">${eur(l.profit)}</b> <span class="mute">· cible ${eur(l.target)}</span></div></div>
+  <div class="small">${vb(l)} <span class="mute">cible négo ${eur(l.target)}</span></div><div style="margin-top:4px">${money(l)}</div></div>
   <div class="r">${contacts(l)}<div style="margin-top:4px">${['favorite','contacted','bought'].map(s=>btn(id,s,s)).join('')}</div></div></div>`; }
 function render(){
   document.getElementById('kan').innerHTML=COL.map(([s,t,sub])=>{ const ids=Object.keys(ST).filter(i=>ST[i]===s);
     const tot=ids.reduce((a,i)=>a+(BY[i]?.profit||0),0);
-    return `<div class="card"><h2 style="margin-bottom:2px">${t} <span class="mute">${ids.length}</span></h2><div class="small mute" style="margin-bottom:8px">${sub}${ids.length?' · marge cumulée '+eur(tot):''}</div>${ids.map(item).join('')||'<p class="small mute">Vide.</p>'}</div>`; }).join('');
+    return `<div class="card"><h2 style="margin-bottom:2px">${t} <span class="mute">${ids.length}</span></h2><div class="small mute" style="margin-bottom:8px">${sub}${ids.length?' · bénéfice net cumulé '+eur(tot):''}</div>${ids.map(item).join('')||'<p class="small mute">Vide.</p>'}</div>`; }).join('');
   const h=Object.keys(ST).filter(i=>ST[i]==='hidden');
   document.getElementById('hid').innerHTML=h.length?h.map(i=>`<span class="pill info" style="margin:2px">${esc(BY[i]?.title?.slice(0,40)||i)} <a href="#" onclick="event.preventDefault();setStatus('${esc(i)}','hidden')">réafficher</a></span>`).join(''):'<p class="small mute">Aucune.</p>';
 }

@@ -57,6 +57,7 @@ table.dt img{width:72px;height:50px;object-fit:cover;border-radius:7px;backgroun
 .drawer.open{transform:none}.drawer header{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.drawer iframe{flex:1;border:0;width:100%}
 .kan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.kan{grid-template-columns:1fr}}
 body.embed nav,body.embed .back{display:none}.ft select,.ft input{padding:6px 8px;font-size:13px}body.embed main{padding:16px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:230px}.pm>div{background:#f8fafc;border-radius:9px;padding:5px 9px}.pm small{display:block;font-size:11px;color:var(--mute);line-height:1.2}.pm b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
 .gal{display:flex;gap:8px;overflow-x:auto}.gal img{height:220px;border-radius:10px}
 </style>
 </head>
@@ -86,6 +87,8 @@ function contacts(l){ let h=''; (l.phones||[]).slice(0,1).forEach(p=>h+=`<a clas
   if(l.wa) h+=`<a class="ic" title="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/${esc(l.wa)}" onclick="event.stopPropagation()">💬</a>`;
   if(safe(l.url)) h+=`<a class="ic" title="Voir l'annonce sur ${esc(l.src)}" target="_blank" rel="noopener" href="${safe(l.url)}" onclick="event.stopPropagation()">↗</a>`;
   return h; }
+function why(l){ return 'Revente '+eur(l.resale)+'\n− Achat '+eur(l.price)+'\n'+(l.fd||[]).map(([k,v])=>'− '+k+' '+eur(v)).join('\n')+'\n= Bénéfice net '+eur(l.profit); }
+const money=(l,big)=>`<div class="pm" title="${esc(why(l))}"><div><small>Prix</small><b>${eur(l.price)}</b></div><div style="background:${esc(l.v.color)}14"><small>Bénéfice net</small><b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div>`;
 const vb=l=>`<span class="vb" style="background:${esc(l.v.color)}">${l.v.emoji} ${esc(l.v.label.replace(' (estimation incertaine)',''))}</span>`;
 function openDeal(id){ let d=document.getElementById('drawer'); if(!d){ d=document.createElement('div'); d.id='drawer'; d.className='drawer';
   d.innerHTML='<header><b style="flex:1" id="dt"></b><a class="btn s" id="dfull" target="_blank">Ouvrir en plein écran ↗</a><button class="btn s" onclick="closeDeal()">Fermer ✕</button></header><iframe id="df"></iframe>';

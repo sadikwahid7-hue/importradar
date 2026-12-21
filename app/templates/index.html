@@ -11,7 +11,7 @@
 </div>
 <div class="grid g3">
   <div class="card"><h2>Échelle des affaires</h2><div id="byv"></div></div>
-  <div class="card"><h2>Par marque <span class="small mute">(marge moyenne)</span></h2><div id="bym"></div></div>
+  <div class="card"><h2>Par marque <span class="small mute">(bénéfice net moyen)</span></h2><div id="bym"></div></div>
   <div class="card"><h2>Par site</h2><div id="bys"></div><h2 style="margin-top:18px">Mon suivi</h2><div id="trk"></div></div>
 </div>
 <style>@media(max-width:1000px){.row1{grid-template-columns:1fr!important}}</style>
@@ -26,19 +26,19 @@ const kpi=(k,v,sub,cls='')=>`<div class="card kpi"><div class="k">${k}</div><div
 document.getElementById('kpis').innerHTML=
   kpi('Annonces suivies',L.length,'sur '+new Set(L.map(l=>l.src)).size+' sites')+
   kpi('Nouvelles 24 h',fresh.length,fresh.filter(l=>l.v.rank>=2).length+' bonnes et +')+
-  kpi('🟢 Excellentes / très bonnes',great.length,'marge ≥ 2 000 € et ≥ 8 %','pos')+
-  kpi('🟡 Bonnes et +',good.length,'marge ≥ 1 000 € et ≥ 4 %')+
-  kpi('Marge potentielle',eur(good.reduce((s,l)=>s+l.profit,0)),'cumul des bonnes affaires','pos')+
-  kpi('Meilleure marge',eur(best.profit),best.title?esc(best.title.slice(0,34)):'');
+  kpi('🟢 Excellentes / très bonnes',great.length,'bénéfice ≥ 2 000 € et ≥ 8 %','pos')+
+  kpi('🟡 Bonnes et +',good.length,'bénéfice ≥ 1 000 € et ≥ 4 %')+
+  kpi('Bénéfice net potentiel',eur(good.reduce((s,l)=>s+l.profit,0)),'cumul des bonnes affaires','pos')+
+  kpi('Meilleur bénéfice net',eur(best.profit),best.title?esc(best.title.slice(0,34)):'');
 document.getElementById('status').innerHTML=`Dernier passage du bot ${ago(IR.last_scan)} · prochain dans ~10 min · alertes Telegram ${IR.paused?'<span class="pill warn">en pause</span>':'<span class="pill ok">actives</span>'}`;
 const mini=l=>`<div class="mini" onclick="openDeal('${esc(l.id)}')">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">'}
   <div><div style="font-weight:650;line-height:1.25">${esc(l.title.slice(0,60))}</div><div class="small mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.city)} · ${esc(l.src)}</div>
-  <div class="small" style="margin-top:3px">${vb(l)} <span class="mute">achat ${eur(l.price)} → revente ${eur(l.resale)}</span></div></div>
-  <div class="r"><div style="font-weight:700;font-size:18px;color:${esc(l.v.color)}">${eur(l.profit)}</div><div class="small mute">${l.roi} %</div><div style="margin-top:4px">${contacts(l)}</div></div></div>`;
+  <div class="small" style="margin-top:3px">${vb(l)} <span class="mute">revente ${eur(l.resale)} · ${l.roi} %</span> ${contacts(l)}</div></div>
+  <div>${money(l)}</div></div>`;
 const topL=[...good].sort((a,b)=>b.profit-a.profit).slice(0,8);
 document.getElementById('top').innerHTML=topL.map(mini).join('')||'<p class="mute">Aucune bonne affaire pour l’instant.</p>';
 const nl=[...fresh].sort((a,b)=>b.first-a.first).slice(0,8);
-document.getElementById('new').innerHTML=nl.map(l=>`<div class="mini" style="grid-template-columns:1fr auto" onclick="openDeal('${esc(l.id)}')"><div><div style="font-weight:600;font-size:14px">${esc(l.title.slice(0,46))}</div><div class="small mute">${ago(l.first)} · ${esc(l.src)} · ${eur(l.price)}</div></div><div class="r">${vb(l)}<div class="small" style="color:${esc(l.v.color)};font-weight:700">${eur(l.profit)}</div></div></div>`).join('')||'<p class="mute">Rien de nouveau depuis 24 h.</p>';
+document.getElementById('new').innerHTML=nl.map(l=>`<div class="mini" style="grid-template-columns:1fr auto" onclick="openDeal('${esc(l.id)}')"><div><div style="font-weight:600;font-size:14px">${esc(l.title.slice(0,46))}</div><div class="small mute">${ago(l.first)} · ${esc(l.src)}</div></div><div class="r">${vb(l)}<div class="small"><span class="mute">${eur(l.price)} →</span> <b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div></div>`).join('')||'<p class="mute">Rien de nouveau depuis 24 h.</p>';
 function bars(el,rows,fmt){ const max=Math.max(1,...rows.map(r=>r.n)); document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span>${r.k}</span><i style="width:${Math.max(3,r.n/max*100)}%;background:${r.c||'#3b82f6'}"></i><span class="r">${fmt?fmt(r):r.n}</span></div>`).join(''); }
 const vs={}; L.forEach(l=>{const k=l.v.emoji+' '+l.v.label.replace(' (estimation incertaine)',''); (vs[k]=vs[k]||{k:esc(k),n:0,c:esc(l.v.color),r:l.v.rank,p:l.profit}).n++;});
 bars('byv',Object.values(vs).sort((a,b)=>b.r-a.r||b.p-a.p));
