@@ -175,6 +175,21 @@ def analyze(car: dict, comps: list[dict], s: costs.Settings, on: date | None = N
     }
 
 
+VERDICTS = [  # (marge mini €, rentabilité mini %, libellé, couleur, emoji)
+    (3000, 12, "Excellente affaire", "#047857", "🟢"),
+    (2000, 8, "Très bonne affaire", "#16a34a", "🟢"),
+    (1000, 4, "Bonne affaire", "#65a30d", "🟡"),
+    (0, -1e9, "Affaire correcte", "#ca8a04", "🟠"),
+]
+
+
+def verdict(profit: float, roi: float) -> dict:
+    for p, r, label, color, emoji in VERDICTS:
+        if profit >= p and roi >= r:
+            return {"label": label, "color": color, "emoji": emoji, "rank": len(VERDICTS) - VERDICTS.index((p, r, label, color, emoji))}
+    return {"label": "Mauvaise affaire", "color": "#b91c1c", "emoji": "🔴", "rank": 0}
+
+
 def is_alert(a: dict, s: costs.Settings, car: dict) -> bool:
     c = a["costs"]
     return (c["profit"] >= s.min_profit_eur and c["roi_pct"] >= s.min_roi_pct and a["confidence"] >= s.min_confidence

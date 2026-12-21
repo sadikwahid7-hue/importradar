@@ -1,69 +1,76 @@
 {% extends "base.html" %}{% block title %}Affaires{% endblock %}
 {% block body %}
+{% set ns = namespace(exc=0, good=0) %}{% for r in rows %}{% set v = r.analysis.costs|verdict %}{% if v.rank >= 3 %}{% set ns.exc = ns.exc + 1 %}{% endif %}{% if v.rank >= 2 %}{% set ns.good = ns.good + 1 %}{% endif %}{% endfor %}
 <div class="grid g4" style="margin-bottom:20px">
   <div class="card kpi"><div class="k">Annonces analysées</div><div class="v">{{ stats.n }}</div></div>
-  <div class="card kpi"><div class="k">Affaires ≥ {{ settings.min_profit_eur|eur }}</div><div class="v pos">{{ stats.deals }}</div></div>
+  <div class="card kpi"><div class="k">Très bonnes / excellentes</div><div class="v pos">{{ ns.exc }}</div></div>
+  <div class="card kpi"><div class="k">Bonnes affaires et +</div><div class="v">{{ ns.good }}</div></div>
   <div class="card kpi"><div class="k">Meilleure marge</div><div class="v">{{ stats.best|eur }}</div></div>
-  <div class="card kpi"><div class="k">Mode</div><div class="v" style="font-size:18px">{{ 'Pro (TVA)' if settings.buyer_mode == 'pro' else 'Particulier' }} · {{ settings.transport_mode }}</div></div>
 </div>
-<div class="toolbar" id="tb">
-  <span class="mute small">Trier :</span>
-  {% for k,l in [('score','Score'),('profit','Marge €'),('roi','Rentabilité %'),('seen','Plus récentes'),('price','Prix')] %}
-  <button class="btn s" data-sort="{{k}}">{{l}}</button>{% endfor %}
-  <span style="width:12px"></span>
-  <button class="btn s" data-filter="deals">Seulement les affaires</button>
+<div class="toolbar">
+  <span class="mute small">Afficher :</span>
+  <button class="btn s" data-min="3">🟢 Très bonnes et +</button>
+  <button class="btn s" data-min="2">🟡 Bonnes et +</button>
+  <button class="btn s" data-min="0">Toutes</button>
+  <span style="width:8px"></span><span class="mute small">Trier :</span>
+  <select id="sort" style="width:auto"><option value="profit">Marge €</option><option value="roi">Rentabilité %</option><option value="score">Score</option><option value="seen">Plus récentes</option><option value="price">Prix croissant</option></select>
+  <select id="src" style="width:auto"><option value="">Tous les sites</option><option>AutoScout24</option><option>Kleinanzeigen</option><option>mobile.de</option></select>
   <button class="btn s" data-filter="favorite">★ Favoris</button>
   <button class="btn s" data-filter="hidden">Masquées</button>
-  <input id="q" placeholder="Rechercher (modèle, ville…)" style="max-width:240px;margin-left:auto">
+  <input id="q" placeholder="Marque, modèle, ville…" style="max-width:220px;margin-left:auto">
 </div>
-<div class="grid" id="list">
-{% for r in rows %}{% set a = r.analysis %}{% set c = a.costs %}
-  <a class="card deal" href="deal/{{ r.id }}.html" data-id="{{ r.id }}" data-score="{{ a.score }}" data-profit="{{ c.profit }}"
-     data-roi="{{ c.roi_pct }}" data-seen="{{ r.first_seen }}" data-price="{{ r.price or 0 }}"
-     data-deal="{{ 1 if c.profit >= settings.min_profit_eur else 0 }}" data-text="{{ (r.title ~ ' ' ~ (r.car.city or ''))|lower }}">
-    <img src="{{ (r.car.images or [''])[0] }}" alt="" loading="lazy">
-    <div>
-      <div style="font-weight:650">{{ r.title }} <span class="pill warn" data-fav style="display:none">★</span></div>
-      <div class="mute small">{{ r.first_reg[:7] }} · {{ r.km|km }} km · {{ r.car.hp or '?' }} ch · {{ r.car.fuel_label or '' }} · {{ r.car.city or '' }} · {{ 'Pro' if r.car.seller_type=='dealer' else 'Particulier' }} · vu le {{ r.first_seen|ago }}</div>
-      <div class="small" style="margin-top:6px">Achat <b>{{ r.price|eur }}</b> → revente FR <b>{{ c.resale_price|eur }}</b> · frais {{ (c.total_cost - c.purchase_price)|eur }} · malus {{ c.malus|eur }}</div>
-      <div style="margin-top:6px">{% for f in a.red_flags[:3] %}<span class="pill bad">{{ f }}</span> {% endfor %}{% if a.co2_estimated %}<span class="pill warn">CO2 estimé</span>{% endif %}</div>
+<div class="cards" id="list">
+{% for r in rows %}{% set a = r.analysis %}{% set c = a.costs %}{% set v = c|verdict %}{% set car = r.car %}
+  <a class="vc" href="deal/{{ r.id }}.html" data-id="{{ r.id }}" data-score="{{ a.score }}" data-profit="{{ c.profit }}" data-roi="{{ c.roi_pct }}"
+     data-seen="{{ r.first_seen }}" data-price="{{ r.price or 0 }}" data-rank="{{ v.rank }}" data-src="{{ car|src }}"
+     data-text="{{ (r.title ~ ' ' ~ (car.city or '') ~ ' ' ~ (car.make or ''))|lower }}">
+    <div class="ph">
+      {% if car.images %}<img src="{{ car.images[0] }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+      <span class="badge" style="background:{{ v.color }}">{{ v.emoji }} {{ v.label }}</span>
+      <span class="srcb">{{ car|src }}</span>
     </div>
-    <div class="r">
-      <div class="profit {{ 'pos' if c.profit > 0 else 'neg' }}">{{ c.profit|eur }}</div>
-      <div class="small mute">{{ c.roi_pct }} % · négo {{ a.profit_after_nego|eur }}</div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
-        <div class="score" style="background:{{ '#15803d' if a.score>=60 else ('#ca8a04' if a.score>=35 else '#94a3b8') }}">{{ a.score }}</div>
+    <div class="bd">
+      <div class="tt">{{ r.title[:70] }} <span class="pill warn" data-fav style="display:none">★</span></div>
+      <div class="specs"><span>📅 {{ r.first_reg[5:7] }}/{{ r.first_reg[:4] }}</span><span>🛣 {{ r.km|km }} km</span>{% if car.hp %}<span>{{ car.hp }} ch</span>{% endif %}<span>{{ car.fuel_label or '' }}</span>{% if car.transmission %}<span>{{ car.transmission }}</span>{% endif %}</div>
+      <div class="small mute">📍 {{ car.city or '?' }} · {{ c.distance_km }} km · {{ 'Pro' if car.seller_type=='dealer' else 'Particulier' }}</div>
+      <div class="money">
+        <div><small>Prix Allemagne</small><b>{{ r.price|eur }}</b></div>
+        <div><small>Revente France</small><b>{{ c.resale_price|eur }}</b></div>
+        <div style="background:{{ v.color }}14"><small>Marge nette</small><b style="color:{{ v.color }}">{{ c.profit|eur }}</b></div>
       </div>
-      <div class="small mute">confiance {{ a.confidence }}</div>
+      <div class="scale">{% for i in range(5) %}<i style="{% if i <= v.rank %}background:{{ v.color }}{% endif %}"></i>{% endfor %}</div>
+      <div class="small mute">Rentabilité {{ c.roi_pct }} % · frais {{ (c.total_cost - c.purchase_price)|eur }} · négo → {{ a.profit_after_nego|eur }}</div>
+      {% if a.red_flags %}<div>{% for f in a.red_flags[:2] %}<span class="pill bad">{{ f }}</span> {% endfor %}</div>{% endif %}
     </div>
   </a>
 {% else %}
-  <div class="card">Aucune annonce pour l'instant. Le bot passe automatiquement toutes les 15 minutes environ.</div>
+  <div class="card">Aucune annonce pour l'instant. Le bot passe automatiquement toutes les 10 minutes environ.</div>
 {% endfor %}
 </div>
 <script>
-let sortKey='score', filt='';
+let minRank=2, filt='';
 const list=document.getElementById('list');
 function render(){
-  const q=document.getElementById('q').value.toLowerCase();
-  const cards=[...list.querySelectorAll('.deal')];
-  cards.sort((a,b)=> sortKey==='price' ? a.dataset.price-b.dataset.price : b.dataset[sortKey]-a.dataset[sortKey]);
+  const q=document.getElementById('q').value.toLowerCase(), key=document.getElementById('sort').value, src=document.getElementById('src').value;
+  const cards=[...list.querySelectorAll('.vc')];
+  cards.sort((a,b)=> key==='price' ? a.dataset.price-b.dataset.price : b.dataset[key]-a.dataset[key]);
   cards.forEach(c=>{
     const st=ST[c.dataset.id];
     let show = filt==='hidden' ? st==='hidden' : st!=='hidden';
-    if(filt==='deals') show = show && c.dataset.deal==='1';
     if(filt==='favorite') show = st==='favorite';
+    if(!filt) show = show && +c.dataset.rank>=minRank;
+    if(src) show = show && c.dataset.src===src;
     if(q) show = show && c.dataset.text.includes(q);
     c.style.display=show?'':'none';
     c.querySelector('[data-fav]').style.display = st==='favorite'?'':'none';
     list.appendChild(c);
   });
-  document.querySelectorAll('[data-sort]').forEach(b=>b.classList.toggle('p',b.dataset.sort===sortKey));
+  document.querySelectorAll('[data-min]').forEach(b=>b.classList.toggle('p',!filt && +b.dataset.min===minRank));
   document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('p',b.dataset.filter===filt));
 }
-document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{sortKey=b.dataset.sort;render()});
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{minRank=+b.dataset.min;filt='';render()});
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filt=filt===b.dataset.filter?'':b.dataset.filter;render()});
-document.getElementById('q').oninput=render;
+['q','sort','src'].forEach(id=>document.getElementById(id).addEventListener('input',render));
 window.onStatus=render;
 </script>
 {% endblock %}

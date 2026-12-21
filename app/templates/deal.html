@@ -1,8 +1,9 @@
 {% extends "base.html" %}{% block title %}{{ car.title }}{% endblock %}
-{% block body %}{% set c = a.costs %}{% set n = a.negotiation %}{% set rs = a.resale %}{% set fz = c.fiscal %}
+{% block body %}{% set c = a.costs %}{% set n = a.negotiation %}{% set rs = a.resale %}{% set fz = c.fiscal %}{% set v = c|verdict %}
 <div class="toolbar" style="justify-content:space-between">
   <div><a href="../index.html" class="mute small">← Affaires</a>
   <h1 style="margin:6px 0 0">{{ car.title }}</h1>
+  <div style="margin:6px 0"><span class="pill" style="background:{{ v.color }};color:#fff;font-size:14px;padding:4px 12px">{{ v.emoji }} {{ v.label }}</span> <span class="pill info">{{ car|src }}</span></div>
   <div class="mute">{{ car.first_reg[:7] }} · {{ car.km|km }} km · {{ car.hp }} ch ({{ car.kw }} kW) · {{ car.fuel_label }} · {{ car.transmission }} · {{ car.body or '' }} · {{ car.color or '' }}</div></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <a class="btn p" href="{{ car.url }}" target="_blank" rel="noopener">Voir l'annonce ↗</a>
@@ -42,6 +43,17 @@
     {% for nt in c.notes %}<div class="small" style="margin-top:6px"><span class="pill warn">!</span> {{ nt }}</div>{% endfor %}
   </div>
   <div class="grid">
+    <div class="card">
+      <h2>Contacter le vendeur</h2>
+      <div><b>{{ car.seller_name or ('Professionnel' if car.seller_type == 'dealer' else 'Particulier') }}</b> · {{ car.city or '' }}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <a class="btn p" href="{{ car.url }}" target="_blank" rel="noopener">Ouvrir l'annonce ({{ car|src }}) ↗</a>
+        {% for p in car.seller_phones or [] %}{% if p.number %}<a class="btn" href="tel:{{ p.number }}">📞 {{ p.label }}</a>{% endif %}{% endfor %}
+        {% if car.whatsapp %}<a class="btn" href="https://wa.me/{{ car.whatsapp }}" target="_blank" rel="noopener">💬 WhatsApp</a>{% endif %}
+        {% if car.seller_page %}<a class="btn" href="{{ car.seller_page }}" target="_blank" rel="noopener">Page du garage ↗</a>{% endif %}
+      </div>
+      {% if not car.seller_phones and not car.whatsapp %}<p class="small mute">Pas de téléphone public : contacte le vendeur via la messagerie de l'annonce (message allemand prêt plus bas).</p>{% endif %}
+    </div>
     <div class="card">
       <h2>Négociation</h2>
       <div class="grid g2"><div class="kpi"><div class="k">Offre d'ouverture</div><div class="v">{{ n.opening|eur }}</div></div>

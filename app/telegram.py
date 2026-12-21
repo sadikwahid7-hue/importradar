@@ -46,35 +46,39 @@ def eur(v) -> str:
     return f"{int(round(v or 0)):,} €".replace(",", " ")
 
 
+def _src(car: dict) -> str:
+    src = car.get("source") or ""
+    return "AutoScout24" if "autoscout" in src else ("Kleinanzeigen" if "klein" in src else "mobile.de")
+
+
 def deal_text(row: dict) -> str:
+    """Fiche compacte (≤ 1 024 caractères pour tenir sous la photo)."""
+    from .analyzer import verdict
     car, a = row["car"], row["analysis"]
-    c, n, r = a["costs"], a["negotiation"], a["resale"]
+    c, n = a["costs"], a["negotiation"]
+    v = verdict(c["profit"], c["roi_pct"])
     e = html.escape
     hist = row.get("price_history") or []
     drop = ""
     if len(hist) >= 2 and hist[-1][1] and hist[-2][1] and hist[-1][1] < hist[-2][1]:
-        drop = f"📉 <b>Baisse de prix</b> : {eur(hist[-2][1])} → {eur(hist[-1][1])}\n"
-    flags = "".join(f"⚠️ {e(f)}\n" for f in a["red_flags"][:4])
-    asks = [i["label"] for i in a["checklist"] if i["status"] == "ask"][:5]
+        drop = f"📉 Baisse de prix : {eur(hist[-2][1])} → {eur(hist[-1][1])}\n"
+    reg = car.get("first_reg") or ""
+    fees = c["total_cost"] - c["purchase_price"]
+    flags = "".join(f"⚠️ {e(f)}\n" for f in a["red_flags"][:2])
+    phone = next((p["label"] for p in car.get("seller_phones") or [] if p.get("label")), None)
     return (
-        f"🚗 <b>{e(car['title'][:80])}</b>\n"
+        f"{v['emoji']} <b>{v['label'].upper()}</b> · <b>{'+' if c['profit'] > 0 else ''}{eur(c['profit'])}</b> ({c['roi_pct']} %)\n"
+        f"<b>{e(car['title'][:70])}</b>\n"
         f"{drop}"
-        f"{car['first_reg'][:7]} · {int(car.get('km') or 0):,} km · {car.get('hp') or '?'} ch · "
-        f"{e(car.get('fuel_label') or '')} · {e(car.get('transmission') or '')}\n"
-        f"📍 {e(car.get('city') or '?')} ({c['distance_km']} km) · {'Pro' if car['seller_type'] == 'dealer' else 'Particulier'}"
-        f" · en ligne depuis {a['days_online'] if a['days_online'] is not None else '?'} j\n\n"
-        f"💶 <b>Achat</b> : {eur(car['price'])}" + (f" (HT {eur(car['price_net'])})" if car.get("price_net") else "") + "\n"
-        f"🤝 <b>Négo</b> : ouvrir à {eur(n['opening'])}, viser {eur(n['target'])} (-{n['pct']} %)\n"
-        f"🇫🇷 <b>Revente estimée</b> : {eur(c['resale_price'])} ({r.get('n', 0)} annonces FR, {e(r.get('method', ''))})\n\n"
-        f"<b>Frais</b> : transport {eur(c['transport'])} · carte grise {eur(c['carte_grise'])} · malus {eur(c['malus'])}"
-        f" · COC {eur(c['coc'])} · CT {eur(c['ct'])} · prépa {eur(c['prep'])} · imprévus {eur(c['contingency'])}"
-        + (f" · TVA {eur(c['vat_to_pay'])}" if c["vat_to_pay"] else "") + "\n"
-        f"<b>Coût total</b> : {eur(c['total_cost'])}\n\n"
-        f"✅ <b>Marge nette : {eur(c['profit'])}</b> ({c['roi_pct']} %) · après négo : {eur(a['profit_after_nego'])}\n"
-        f"🎯 Score {a['score']}/100 · confiance {a['confidence']}/100\n"
-        f"{flags}"
-        + (f"\n❓ À demander : {e(', '.join(asks))}" if asks else "")
-    )
+        f"📅 {reg[5:7]}/{reg[:4]} · 🛣 {int(car.get('km') or 0):,} km".replace(",", " ")
+        + (f" · {car['hp']} ch" if car.get("hp") else "") + f" · {e(car.get('fuel_label') or '')}\n"
+        f"💶 Prix 🇩🇪 <b>{eur(car['price'])}</b> → revente 🇫🇷 <b>{eur(c['resale_price'])}</b>\n"
+        f"🧾 Frais {eur(fees)} (malus {eur(c['malus'])}, carte grise {eur(c['carte_grise'])}, transport {eur(c['transport'])})\n"
+        f"🤝 Négo : viser {eur(n['target'])} → marge {eur(a['profit_after_nego'])}\n"
+        f"📍 {e(car.get('city') or '?')} ({c['distance_km']} km) · {'Pro' if car.get('seller_type') == 'dealer' else 'Particulier'} · {_src(car)}\n"
+        + (f"📞 {e(phone)}\n" if phone else "")
+        + flags
+    )[:1024]
 
 
 def send_deal(row: dict, to: list[str] | None = None) -> bool:
@@ -82,15 +86,24 @@ def send_deal(row: dict, to: list[str] | None = None) -> bool:
     if not (TOKEN and cids):
         return False
     car = row["car"]
-    btns = [{"text": "Annonce", "url": car["url"]}]
+    btns = [[{"text": f"Voir l'annonce ({_src(car)})", "url": car["url"]}]]
+    row2 = []
     if deal_link(car["id"]):
-        btns.append({"text": "Fiche complète", "url": deal_link(car["id"])})
+        row2.append({"text": "📋 Fiche complète", "url": deal_link(car["id"])})
+    if car.get("whatsapp"):
+        row2.append({"text": "💬 WhatsApp", "url": f"https://wa.me/{car['whatsapp']}"})
+    if row2:
+        btns.append(row2)
+    text = deal_text(row)
     ok = False
     for cid in cids:
+        res = None
         if car.get("images"):
-            _api("sendPhoto", chat_id=cid, photo=car["images"][0])
-        res = _api("sendMessage", chat_id=cid, text=deal_text(row)[:4000], parse_mode="HTML",
-                   disable_web_page_preview=True, reply_markup={"inline_keyboard": [btns]})
+            res = _api("sendPhoto", chat_id=cid, photo=car["images"][0], caption=text, parse_mode="HTML",
+                       reply_markup={"inline_keyboard": btns})
+        if not (res and res.get("ok")):  # pas de photo ou photo refusée
+            res = _api("sendMessage", chat_id=cid, text=text, parse_mode="HTML", disable_web_page_preview=True,
+                       reply_markup={"inline_keyboard": btns})
         ok = ok or bool(res and res.get("ok"))
     return ok
 

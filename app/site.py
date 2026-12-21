@@ -12,7 +12,7 @@ from pathlib import Path
 from markupsafe import Markup
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from . import db, fiscal, telegram
+from . import analyzer, db, fiscal, telegram
 from .sources import autoscout24 as as24
 
 TPL_DIR = Path(__file__).parent / "templates"
@@ -24,6 +24,9 @@ def _env() -> Environment:
     env.filters["eur"] = telegram.eur
     env.filters["km"] = lambda v: f"{int(v or 0):,}".replace(",", " ")
     env.filters["ago"] = lambda ts: (time.strftime("%d/%m %H:%M UTC", time.gmtime(ts)) if ts else "jamais")
+    env.filters["verdict"] = lambda c: analyzer.verdict(c["profit"], c["roi_pct"])
+    env.filters["src"] = lambda car: {"autoscout24.de": "AutoScout24", "kleinanzeigen.de": "Kleinanzeigen"}.get(
+        car.get("source"), "mobile.de" if "mobile" in (car.get("source") or "") else car.get("source"))
     env.filters["tojson"] = lambda v: Markup(json.dumps(v, ensure_ascii=False).replace("</", "<\\/"))
     return env
 

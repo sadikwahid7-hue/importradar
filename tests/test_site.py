@@ -34,4 +34,5 @@ def test_build_site_and_telegram(tmp_path, monkeypatch):
     assert db.get_settings().min_profit_eur == 2500
     sent.clear()
     assert telegram.send_deal(db.get_listing(car["id"]))
-    assert sum(1 for m, _ in sent if m == "sendMessage") == 2
+    assert sum(1 for m, _ in sent if m in ("sendMessage", "sendPhoto")) == 2
+    assert len(telegram.deal_text(db.get_listing(car["id"]))) <= 1024
