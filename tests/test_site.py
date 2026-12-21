@@ -37,3 +37,19 @@ def test_build_site_and_telegram(tmp_path, monkeypatch):
     assert telegram.send_deal(db.get_listing(car["id"]))
     assert sum(1 for m, _ in sent if m in ("sendMessage", "sendPhoto")) == 2
     assert len(telegram.deal_text(db.get_listing(car["id"]))) <= 1024
+
+
+def test_telegram_invite(monkeypatch):
+    sent = []
+    monkeypatch.setattr(telegram, "TOKEN", "x")
+    monkeypatch.setattr(telegram, "JOIN_CODE", "")
+    monkeypatch.setattr(telegram, "_api", lambda m, **p: sent.append((m, p)) or {"ok": True})
+    db.kv_set("telegram_chats", ["1"])
+    telegram._handle({"chat": {"id": 9}, "text": "/start"})
+    assert "9" not in telegram.chat_ids()
+    telegram._handle({"chat": {"id": 1}, "text": "/inviter"})
+    code = db.kv_get("telegram_invites")[-1]
+    telegram._handle({"chat": {"id": 9}, "text": f"/start {code.lower()}"})
+    assert "9" in telegram.chat_ids()
+    telegram._handle({"chat": {"id": 8}, "text": f"/start {code}"})  # usage unique
+    assert "8" not in telegram.chat_ids()

@@ -125,7 +125,11 @@ def _handle(msg: dict) -> None:
     cmd, _, arg = text.partition(" ")
     cmd = cmd.split("@")[0]  # /top@MonBot dans un groupe
     if cmd == "/start" and cid not in chats:
-        if not chats or (JOIN_CODE and arg.strip() == JOIN_CODE):
+        invites = db.kv_get("telegram_invites", [])
+        ok_invite = arg.strip() and arg.strip().upper() in invites
+        if ok_invite:
+            db.kv_set("telegram_invites", [c for c in invites if c != arg.strip().upper()])  # code à usage unique
+        if not chats or ok_invite or (JOIN_CODE and arg.strip() == JOIN_CODE):
             db.kv_set("telegram_chats", db.kv_get("telegram_chats", []) + [cid])
             send("✅ Abonné aux alertes ImportRadar. Voici les 3 meilleures affaires du moment. /aide pour les commandes.", me)
             for r in db.list_listings("profit", 3):
@@ -135,8 +139,14 @@ def _handle(msg: dict) -> None:
         return
     if cid not in chats:
         return  # on ignore les inconnus
+    if cmd == "/inviter":
+        import secrets as _secrets
+        code = _secrets.token_hex(3).upper()
+        db.kv_set("telegram_invites", (db.kv_get("telegram_invites", []) + [code])[-10:])
+        send(f"Code d'invitation (une seule utilisation). Ton associé ouvre le bot et envoie :\n/start {code}", me)
+        return
     if cmd in ("/aide", "/help", "/start"):
-        send("/top : 5 meilleures affaires\n/statut : état du bot\n/pause · /reprendre : alertes\n"
+        send("/inviter : code pour ajouter un associé\n/top : 5 meilleures affaires\n/statut : état du bot\n/pause · /reprendre : alertes\n"
              "/seuil 2000 : marge mini pour alerter\n/analyse URL : analyser une annonce AutoScout24 ou Kleinanzeigen\n"
              "/stop : ne plus recevoir les alertes ici\n(réponse sous quelques minutes)", me)
     elif cmd == "/stop":
