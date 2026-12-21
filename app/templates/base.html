@@ -58,16 +58,40 @@ table.dt img{width:72px;height:50px;object-fit:cover;border-radius:7px;backgroun
 .kan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.kan{grid-template-columns:1fr}}
 body.embed nav,body.embed .back{display:none}.ft select,.ft input{padding:6px 8px;font-size:13px}body.embed main{padding:16px}
 .pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:230px}.pm>div{background:#f8fafc;border-radius:9px;padding:5px 9px}.pm small{display:block;font-size:11px;color:var(--mute);line-height:1.2}.pm b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.tabs{display:flex;gap:24px}.bnav{display:none}.fbtn{display:none}
+@media(max-width:700px){
+  html,body{overflow-x:hidden}
+  nav{padding:0 14px;height:50px;gap:12px}nav .tabs{display:none}nav .r{font-size:11px}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--mute);text-decoration:none}.bnav a span{font-size:19px;line-height:1.2}.bnav a.on{color:var(--brand);font-weight:700}
+  main{padding:14px 12px 86px}
+  h1{font-size:21px}h2{font-size:16px}
+  .card{padding:14px;border-radius:12px}
+  .g4,.g6{grid-template-columns:1fr 1fr!important;gap:10px}
+  .kpi .v{font-size:20px}.kpi .k{font-size:12px}
+  .gal img{height:170px}
+  .mini{grid-template-columns:84px 1fr;gap:8px 10px}.mini img{width:84px;height:60px}.mini>div:last-child{grid-column:1/-1}
+  .pm{min-width:0}.pm b{font-size:16px}
+  .cards{grid-template-columns:1fr;gap:12px}.vc .ph{aspect-ratio:16/10}
+  .fbtn{display:inline-block}.ft{display:none}.ft.open{display:flex}.ft select,.ft input{flex:1 1 calc(50% - 8px);max-width:none!important;width:auto!important;margin:0!important}
+  .viewtgl{display:none}
+  .drawer{width:100vw}
+  .toolbar{gap:6px}
+  td,th{padding:7px 4px}
+  .deal-actions .btn{padding:7px 10px;font-size:13px}
+}
 .gal{display:flex;gap:8px;overflow-x:auto}.gal img{height:220px;border-radius:10px}
 </style>
 </head>
 <body>
 <nav>
   <a class="logo" href="{{ root }}index.html">Import<span>Radar</span></a>
-  {% for href,label in [('index.html','Tableau de bord'),('annonces.html','Annonces'),('suivi.html','Suivi'),('searches.html','Recherches'),('calc.html','Calculateur'),('settings.html','Réglages')] %}
-  <a class="l {% if page == href %}on{% endif %}" href="{{ root }}{{ href }}">{{ label }}</a>{% endfor %}
+  <div class="tabs">{% for href,label in [('index.html','Tableau de bord'),('annonces.html','Annonces'),('suivi.html','Suivi'),('searches.html','Recherches'),('calc.html','Calculateur'),('settings.html','Réglages')] %}
+  <a class="l {% if page == href %}on{% endif %}" href="{{ root }}{{ href }}">{{ label }}</a>{% endfor %}</div>
   <div class="r"><span id="live" class="live">Dernier scan : {{ last_scan|ago }}</span>{% if paused %}<span class="pill warn">alertes en pause</span>{% endif %}</div>
 </nav>
+<div class="bnav">{% for href,ic,label in [('index.html','📊','Tableau'),('annonces.html','🚗','Annonces'),('suivi.html','★','Suivi'),('calc.html','🧮','Calcul'),('settings.html','⚙️','Réglages')] %}
+  <a class="{% if page == href %}on{% endif %}" href="{{ root }}{{ href }}"><span>{{ ic }}</span>{{ label }}</a>{% endfor %}</div>
 <script src="{{ root }}data.js"></script>
 <main>{% block body %}{% endblock %}</main>
 <script>

@@ -5,7 +5,7 @@
   <h1 style="margin:6px 0 0">{{ car.title }}</h1>
   <div style="margin:6px 0"><span class="pill" style="background:{{ v.color }};color:#fff;font-size:14px;padding:4px 12px">{{ v.emoji }} {{ v.label }}</span> <span class="pill info">{{ car|src }}</span></div>
   <div class="mute">{{ car.first_reg[:7] }} · {{ car.km|km }} km · {{ car.hp }} ch ({{ car.kw }} kW) · {{ car.fuel_label }} · {{ car.transmission }} · {{ car.body or '' }} · {{ car.color or '' }}</div></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <div class="deal-actions" style="display:flex;gap:8px;flex-wrap:wrap">
     <a class="btn p" href="{{ car.url }}" target="_blank" rel="noopener">Voir l'annonce ↗</a>
     {% for st,l in [('favorite','★ Favori'),('contacted','Contacté'),('bought','Acheté'),('hidden','Masquer')] %}
     <button class="btn" data-st-btn="{{ st }}" data-id="{{ r.id }}" onclick="setStatus('{{ r.id }}','{{ st }}')">{{ l }}</button>{% endfor %}

@@ -2,7 +2,7 @@
 {% block body %}
 <div class="toolbar" style="justify-content:space-between;margin-bottom:10px">
   <h1 style="margin:0">Annonces <span class="mute" id="count" style="font-size:16px;font-weight:500"></span></h1>
-  <div><button class="btn s" data-view="table">☰ Tableau</button> <button class="btn s" data-view="cards">▦ Cartes</button></div>
+  <div><button class="btn s fbtn" id="fbtn">⚙ Filtres</button><span class="viewtgl"><button class="btn s" data-view="table">☰ Tableau</button> <button class="btn s" data-view="cards">▦ Cartes</button></span></div>
 </div>
 <div class="toolbar ft">
   <select id="rank" style="width:auto"><option value="3">🟢 Très bonnes et +</option><option value="2" selected>🟡 Bonnes et +</option><option value="1">Correctes et +</option><option value="-1">Toutes (même mauvaises)</option></select>
@@ -21,13 +21,16 @@
 {% block scripts %}{% raw %}
 <script>
 const ALL=IR.listings||[]; const $=id=>document.getElementById(id);
-const F=JSON.parse(localStorage.getItem('ir_filters')||'{}'); let view=localStorage.getItem('ir_view')||'table', sortK=F.sortK||'profit', sortD=F.sortD||-1;
+const F=JSON.parse(localStorage.getItem('ir_filters')||'{}'); const MOBILE=matchMedia('(max-width:700px)').matches;
+document.getElementById('fbtn').onclick=()=>document.querySelector('.ft').classList.toggle('open');
+if(IR.dealers_only) document.getElementById('seller').style.display='none';
+let view=MOBILE?'cards':(localStorage.getItem('ir_view')||'table'), sortK=F.sortK||'profit', sortD=F.sortD||-1;
 [...new Set(ALL.map(l=>l.src))].sort().forEach(s=>$('src').add(new Option(s,s)));
 [...new Set(ALL.map(l=>l.make).filter(Boolean))].sort().forEach(s=>$('make').add(new Option(s,s)));
 const IDS=['rank','src','make','seller','pmax','kmax','ymin','age','q'];
 IDS.forEach(id=>{ if(F[id]!=null) $(id).value=F[id]; $(id).addEventListener('input',render); });
 $('reset').onclick=()=>{ IDS.forEach(id=>$(id).value=id==='rank'?'2':''); render(); };
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;localStorage.setItem('ir_view',view);render();});
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(MOBILE)return;view=b.dataset.view;localStorage.setItem('ir_view',view);render();});
 const COLS=[['img','',null],['title','Véhicule','title'],['pm','Prix · bénéfice net','profit'],['v','Verdict','rank'],['resale','Revente FR','resale'],['roi','Renta.','roi'],['target','Prix cible négo','target'],['city','Lieu · vendeur','dist'],['c','Contact',null],['st','Suivi',null]];
 const val=(l,k)=>k==='rank'?l.v.rank*1e7+l.profit:k==='title'?l.title.toLowerCase():(l[k]??-1e9);
 function stBtns(l){ return [['favorite','★','Favori'],['contacted','📞','Contacté'],['bought','✓','Acheté'],['hidden','✕','Masquer']].map(([s,i,t])=>`<a class="ic ${ST[l.id]===s?'on':''}" title="${t}" href="#" onclick="event.preventDefault();event.stopPropagation();setStatus('${esc(l.id)}','${s}')">${i}</a>`).join(''); }

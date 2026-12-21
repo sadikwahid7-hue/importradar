@@ -94,7 +94,7 @@ def build(out: str = "site") -> int:
             "paused": bool(db.kv_get("paused", False)),
             "mail": {"on": bool(os.getenv("MAIL_USER")), "error": db.kv_get("mobilede_mail_error"),
                      "last": db.kv_get("mobilede_mail_last")}, "built": time.time(),
-            "min_profit": s.min_profit_eur, "min_roi": s.min_roi_pct}
+            "min_profit": s.min_profit_eur, "dealers_only": s.dealers_only, "min_roi": s.min_roi_pct}
     (outp / "data.js").write_text("window.IR=" + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";",
                                   encoding="utf-8")
     write("index.html", "index.html", "", stats=stats)
