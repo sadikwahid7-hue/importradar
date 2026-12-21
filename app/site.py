@@ -106,6 +106,8 @@ def build(out: str = "site") -> int:
     write("searches.html", "searches.html", "", searches=db.q("SELECT * FROM searches ORDER BY id"))
     write("settings.html", "settings.html", "", s=asdict(s), cv=fiscal.cheval_price(date.today()))
     write("calc.html", "calc.html", "", fdata=fiscal_data(), sdict=asdict(s), today=date.today().isoformat())
+    for f in (Path(__file__).parent / "static").glob("*"):
+        shutil.copy(f, outp / f.name)
     (outp / ".nojekyll").write_text("")
     (outp / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
     return len(rows)
