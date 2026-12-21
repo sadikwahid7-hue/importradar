@@ -125,7 +125,9 @@ def _handle(msg: dict) -> None:
     if cmd == "/start" and cid not in chats:
         if not chats or (JOIN_CODE and arg.strip() == JOIN_CODE):
             db.kv_set("telegram_chats", db.kv_get("telegram_chats", []) + [cid])
-            send("✅ Abonné aux alertes ImportRadar. /aide pour les commandes.", me)
+            send("✅ Abonné aux alertes ImportRadar. Voici les 3 meilleures affaires du moment. /aide pour les commandes.", me)
+            for r in db.list_listings("profit", 3):
+                send_deal(r, me)
         else:
             send("Accès refusé. Envoie /start suivi du code d'accès.", me)
         return
@@ -139,12 +141,11 @@ def _handle(msg: dict) -> None:
         db.kv_set("telegram_chats", [c for c in db.kv_get("telegram_chats", []) if c != cid])
         send("Désabonné.", me)
     elif cmd == "/top":
-        rows = db.list_listings("score", 5)
+        rows = db.list_listings("profit", 5)
         if not rows:
             send("Aucune annonce analysée pour l'instant.", me)
         for r in rows:
-            send(f"<b>{html.escape(r['title'][:70])}</b>\nMarge {eur(r['profit'])} ({r['roi']} %) · score {r['score']}\n"
-                 f"{deal_link(r['id']) or r['url']}", me)
+            send_deal(r, me)
     elif cmd == "/pause":
         db.kv_set("paused", True)
         send("⏸ Alertes en pause.")
