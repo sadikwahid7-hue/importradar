@@ -93,7 +93,9 @@ def build(out: str = "site") -> int:
         (outp / path).write_text(env.get_template(tpl).render(root=root, page=path, **common, **ctx), encoding="utf-8")
 
     data = {"listings": [listing_json(r) for r in rows], "last_scan": db.kv_get("last_scan"),
-            "paused": bool(db.kv_get("paused", False)), "built": time.time(),
+            "paused": bool(db.kv_get("paused", False)),
+            "mail": {"on": bool(os.getenv("MAIL_USER")), "error": db.kv_get("mobilede_mail_error"),
+                     "last": db.kv_get("mobilede_mail_last")}, "built": time.time(),
             "min_profit": s.min_profit_eur, "min_roi": s.min_roi_pct}
     (outp / "data.js").write_text("window.IR=" + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";",
                                   encoding="utf-8")

@@ -30,7 +30,7 @@ document.getElementById('kpis').innerHTML=
   kpi('🟡 Bonnes et +',good.length,'bénéfice ≥ 1 000 € et ≥ 4 %')+
   kpi('Bénéfice net potentiel',eur(good.reduce((s,l)=>s+l.profit,0)),'cumul des bonnes affaires','pos')+
   kpi('Meilleur bénéfice net',eur(best.profit),best.title?esc(best.title.slice(0,34)):'');
-document.getElementById('status').innerHTML=`Dernier passage du bot ${ago(IR.last_scan)} · prochain dans ~10 min · alertes Telegram ${IR.paused?'<span class="pill warn">en pause</span>':'<span class="pill ok">actives</span>'}`;
+document.getElementById('status').innerHTML=`Dernier passage du bot ${ago(IR.last_scan)} · prochain dans ~10 min · alertes Telegram ${IR.paused?'<span class="pill warn">en pause</span>':'<span class="pill ok">actives</span>'} · mobile.de ${!IR.mail||!IR.mail.on?'<span class="pill info">e-mail non configuré</span>':IR.mail.error?'<span class="pill bad" title="'+esc(IR.mail.error)+'">erreur boîte mail</span>':'<span class="pill ok">boîte mail connectée'+(IR.mail.last?' · '+IR.mail.last.emails+' e-mail(s)':'')+'</span>'}`;
 const mini=l=>`<div class="mini" onclick="openDeal('${esc(l.id)}')">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">'}
   <div><div style="font-weight:650;line-height:1.25">${esc(l.title.slice(0,60))}</div><div class="small mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.city)} · ${esc(l.src)}</div>
   <div class="small" style="margin-top:3px">${vb(l)} <span class="mute">revente ${eur(l.resale)} · ${l.roi} %</span> ${contacts(l)}</div></div>

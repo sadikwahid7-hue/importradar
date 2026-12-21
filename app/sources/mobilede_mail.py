@@ -10,6 +10,7 @@ import email
 import email.policy
 import html as htmlmod
 import imaplib
+import time
 import logging
 import os
 import re
@@ -143,6 +144,8 @@ def fetch_alerts(days: int = 2) -> list[dict]:
             M.select(os.getenv("MAIL_FOLDER", "INBOX"), readonly=True)
             since = (date.today() - timedelta(days=days)).strftime("%d-%b-%Y")
             _, data = M.search(None, f'(FROM "mobile.de" SINCE {since})')
+            log.info("IMAP connecté : %s e-mail(s) mobile.de depuis %s", len(data[0].split()), since)
+            db.kv_set("mobilede_mail_last", {"ts": time.time(), "emails": len(data[0].split())})
             for num in data[0].split()[-50:]:
                 _, raw = M.fetch(num, "(RFC822)")
                 msg = email.message_from_bytes(raw[0][1], policy=email.policy.default)
