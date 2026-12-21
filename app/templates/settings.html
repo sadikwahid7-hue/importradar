@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Réglages{% endblock %}
+{% block body %}
+<h1>Réglages et hypothèses de calcul</h1>
+<div class="card" style="margin-bottom:16px"><span class="small">Pour modifier une valeur, {% if repo %}ouvre <a href="https://github.com/{{ repo }}/edit/main/config/settings.json" target="_blank" rel="noopener">config/settings.json</a>{% else %}modifie <code>config/settings.json</code>{% endif %}, change le chiffre, puis « Commit changes ». La marge minimum se règle aussi depuis Telegram : <code>/seuil 2000</code>.
+ Cheval fiscal IDF aujourd'hui : {{ '%.2f'|format(cv) }} €.</span></div>
+{% set labels = {
+ 'buyer_mode':'Statut acheteur (particulier / pro)', 'home_lat':'Latitude domicile', 'home_lon':'Longitude domicile',
+ 'transport_mode':'Rapatriement (route / camion)', 'export_plates_eur':'Plaques export (€)', 'export_insurance_eur':'Assurance plaques export (€)',
+ 'export_kfz_tax_eur':'Taxe auto allemande 1 mois (€)', 'train_ticket_eur':'Billet aller (€)', 'fuel_eur_per_km':'Carburant retour (€/km)',
+ 'tolls_eur_per_km':'Péages (€/km, partie FR)', 'truck_base_eur':'Camion : forfait (€)', 'truck_eur_per_km':'Camion : €/km',
+ 'coc_eur':'COC si non fourni (€)', 'ct_eur':'Contrôle technique (€)', 'vin_report_eur':'Rapport VIN (€)', 'prep_base_eur':'Préparation : base (€)',
+ 'prep_per_year_eur':'Préparation : par année d\'âge (€)', 'resale_fees_eur':'Frais de revente (€)', 'contingency_pct':'Imprévus (% du prix)',
+ 'sale_discount_pct':'Écart prix affiché → prix encaissé (%)', 'min_profit_eur':'ALERTE : marge mini (€)', 'min_roi_pct':'ALERTE : rentabilité mini (%)',
+ 'min_confidence':'ALERTE : confiance mini (0-100)', 'max_purchase_eur':'ALERTE : prix d\'achat maxi (€)', 'telegram_enabled':'Notifications Telegram' } %}
+<div class="card"><table>
+{% for k, v in s.items() %}<tr><td>{{ labels.get(k, k) }}</td><td class="small mute">{{ k }}</td><td class="r"><b>{{ v }}</b></td></tr>{% endfor %}
+</table></div>
+{% endblock %}

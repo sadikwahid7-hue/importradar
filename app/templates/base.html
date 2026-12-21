@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ImportRadar{% endblock %} · ImportRadar</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e5e7eb;--brand:#0f172a;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--ask:#1d4ed8;--askbg:#dbeafe}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}nav{background:var(--brand);color:#fff;padding:0 24px;display:flex;align-items:center;gap:24px;height:56px;position:sticky;top:0;z-index:5}
+nav .logo{font-weight:700;letter-spacing:-.02em;font-size:18px;text-decoration:none}nav .logo span{color:#60a5fa}
+nav a.l{color:#cbd5e1;text-decoration:none;font-size:14px}nav a.l:hover,nav a.l.on{color:#fff}
+nav .r{margin-left:auto;font-size:12px;color:#94a3b8;display:flex;gap:12px;align-items:center}
+main{max-width:1240px;margin:0 auto;padding:24px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 16px}h2{font-size:17px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}.kpi .k{color:var(--mute);font-size:13px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}.btn.s{padding:5px 10px;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.ask{background:var(--askbg);color:var(--ask)}.info{background:#f1f5f9;color:var(--mute)}
+.mute{color:var(--mute)}.small{font-size:13px}.r{text-align:right}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.deal{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:center;text-decoration:none}
+.deal img{width:200px;height:130px;object-fit:cover;border-radius:10px;background:#e2e8f0}
+@media(max-width:700px){.deal{grid-template-columns:1fr}.deal img{width:100%;height:190px}}
+.profit{font-size:22px;font-weight:700;letter-spacing:-.02em}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.score{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+pre{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.gal{display:flex;gap:8px;overflow-x:auto}.gal img{height:220px;border-radius:10px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="{{ root }}index.html">Import<span>Radar</span></a>
+  <a class="l {% if page == 'index.html' %}on{% endif %}" href="{{ root }}index.html">Affaires</a>
+  <a class="l {% if page == 'searches.html' %}on{% endif %}" href="{{ root }}searches.html">Recherches</a>
+  <a class="l {% if page == 'calc.html' %}on{% endif %}" href="{{ root }}calc.html">Calculateur</a>
+  <a class="l {% if page == 'settings.html' %}on{% endif %}" href="{{ root }}settings.html">Réglages</a>
+  <div class="r">Dernier scan : {{ last_scan|ago }}{% if paused %} · <span class="pill warn">alertes en pause</span>{% endif %}</div>
+</nav>
+<main>{% block body %}{% endblock %}</main>
+<script>
+// Statuts perso (favori, contacté, acheté, masqué) gardés dans ce navigateur
+const ST=JSON.parse(localStorage.getItem('ir_status')||'{}');
+function setStatus(id,st){ if(ST[id]===st) delete ST[id]; else ST[id]=st; localStorage.setItem('ir_status',JSON.stringify(ST)); applyStatus(); }
+function applyStatus(){ document.querySelectorAll('[data-st-btn]').forEach(b=>{b.classList.toggle('p',ST[b.dataset.id]===b.dataset.stBtn)}); if(window.onStatus) onStatus(); }
+document.addEventListener('DOMContentLoaded',applyStatus);
+</script>
+</body>
+</html>

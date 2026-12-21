@@ -1,0 +1,69 @@
+{% extends "base.html" %}{% block title %}Affaires{% endblock %}
+{% block body %}
+<div class="grid g4" style="margin-bottom:20px">
+  <div class="card kpi"><div class="k">Annonces analysées</div><div class="v">{{ stats.n }}</div></div>
+  <div class="card kpi"><div class="k">Affaires ≥ {{ settings.min_profit_eur|eur }}</div><div class="v pos">{{ stats.deals }}</div></div>
+  <div class="card kpi"><div class="k">Meilleure marge</div><div class="v">{{ stats.best|eur }}</div></div>
+  <div class="card kpi"><div class="k">Mode</div><div class="v" style="font-size:18px">{{ 'Pro (TVA)' if settings.buyer_mode == 'pro' else 'Particulier' }} · {{ settings.transport_mode }}</div></div>
+</div>
+<div class="toolbar" id="tb">
+  <span class="mute small">Trier :</span>
+  {% for k,l in [('score','Score'),('profit','Marge €'),('roi','Rentabilité %'),('seen','Plus récentes'),('price','Prix')] %}
+  <button class="btn s" data-sort="{{k}}">{{l}}</button>{% endfor %}
+  <span style="width:12px"></span>
+  <button class="btn s" data-filter="deals">Seulement les affaires</button>
+  <button class="btn s" data-filter="favorite">★ Favoris</button>
+  <button class="btn s" data-filter="hidden">Masquées</button>
+  <input id="q" placeholder="Rechercher (modèle, ville…)" style="max-width:240px;margin-left:auto">
+</div>
+<div class="grid" id="list">
+{% for r in rows %}{% set a = r.analysis %}{% set c = a.costs %}
+  <a class="card deal" href="deal/{{ r.id }}.html" data-id="{{ r.id }}" data-score="{{ a.score }}" data-profit="{{ c.profit }}"
+     data-roi="{{ c.roi_pct }}" data-seen="{{ r.first_seen }}" data-price="{{ r.price or 0 }}"
+     data-deal="{{ 1 if c.profit >= settings.min_profit_eur else 0 }}" data-text="{{ (r.title ~ ' ' ~ (r.car.city or ''))|lower }}">
+    <img src="{{ (r.car.images or [''])[0] }}" alt="" loading="lazy">
+    <div>
+      <div style="font-weight:650">{{ r.title }} <span class="pill warn" data-fav style="display:none">★</span></div>
+      <div class="mute small">{{ r.first_reg[:7] }} · {{ r.km|km }} km · {{ r.car.hp or '?' }} ch · {{ r.car.fuel_label or '' }} · {{ r.car.city or '' }} · {{ 'Pro' if r.car.seller_type=='dealer' else 'Particulier' }} · vu le {{ r.first_seen|ago }}</div>
+      <div class="small" style="margin-top:6px">Achat <b>{{ r.price|eur }}</b> → revente FR <b>{{ c.resale_price|eur }}</b> · frais {{ (c.total_cost - c.purchase_price)|eur }} · malus {{ c.malus|eur }}</div>
+      <div style="margin-top:6px">{% for f in a.red_flags[:3] %}<span class="pill bad">{{ f }}</span> {% endfor %}{% if a.co2_estimated %}<span class="pill warn">CO2 estimé</span>{% endif %}</div>
+    </div>
+    <div class="r">
+      <div class="profit {{ 'pos' if c.profit > 0 else 'neg' }}">{{ c.profit|eur }}</div>
+      <div class="small mute">{{ c.roi_pct }} % · négo {{ a.profit_after_nego|eur }}</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+        <div class="score" style="background:{{ '#15803d' if a.score>=60 else ('#ca8a04' if a.score>=35 else '#94a3b8') }}">{{ a.score }}</div>
+      </div>
+      <div class="small mute">confiance {{ a.confidence }}</div>
+    </div>
+  </a>
+{% else %}
+  <div class="card">Aucune annonce pour l'instant. Le bot passe automatiquement toutes les 15 minutes environ.</div>
+{% endfor %}
+</div>
+<script>
+let sortKey='score', filt='';
+const list=document.getElementById('list');
+function render(){
+  const q=document.getElementById('q').value.toLowerCase();
+  const cards=[...list.querySelectorAll('.deal')];
+  cards.sort((a,b)=> sortKey==='price' ? a.dataset.price-b.dataset.price : b.dataset[sortKey]-a.dataset[sortKey]);
+  cards.forEach(c=>{
+    const st=ST[c.dataset.id];
+    let show = filt==='hidden' ? st==='hidden' : st!=='hidden';
+    if(filt==='deals') show = show && c.dataset.deal==='1';
+    if(filt==='favorite') show = st==='favorite';
+    if(q) show = show && c.dataset.text.includes(q);
+    c.style.display=show?'':'none';
+    c.querySelector('[data-fav]').style.display = st==='favorite'?'':'none';
+    list.appendChild(c);
+  });
+  document.querySelectorAll('[data-sort]').forEach(b=>b.classList.toggle('p',b.dataset.sort===sortKey));
+  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('p',b.dataset.filter===filt));
+}
+document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{sortKey=b.dataset.sort;render()});
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filt=filt===b.dataset.filter?'':b.dataset.filter;render()});
+document.getElementById('q').oninput=render;
+window.onStatus=render;
+</script>
+{% endblock %}

@@ -1,0 +1,4373 @@
+{
+ "props": {
+  "pageProps": {
+   "marketplace": {
+    "domain": "autoscout24",
+    "country": {
+     "iso": "de",
+     "tld": "de"
+    },
+    "language": {
+     "iso": "de"
+    },
+    "etldPlusOne": "autoscout24.de",
+    "slug": "AS_de_DE"
+   },
+   "canonicalOrigin": "https://www.autoscout24.de",
+   "pageid": "detail",
+   "listingDetails": {
+    "id": "2a7e2540-7151-4136-ac73-27c96710b3e4",
+    "title": "BMW 320",
+    "searchResultType": "Organic",
+    "isDeliverable": false,
+    "description": "<strong>Sitzbezug</strong><br /><ul><li>Stoff-/Sensatec-Kombination Schwarz (SW)</li></ul> <br /><strong>Editionen und Pakete</strong><br /><ul><li>Ablagenpaket</li><li>ConnectedDrive Services (laufzeitgebundener Dienst)</li><li>ConnectedPackage Professional (laufzeitgebundener Dienst)</li><li>Innovationspaket</li></ul> <br /><strong>Antrieb, Fahrwerk</strong><br /><ul><li>Sport-Automatic Getriebe</li></ul> <br /><strong>Umwelt, Sicherheit</strong><br /><ul><li>Abgasnorm EU6 RDE II</li><li>Adaptiver LED-Scheinwerfer</li><li>Aktiver Fussgängerschutz</li><li>Beifahrerairbag-Deaktivierung</li><li>Driving Assistant</li><li>Fernlichtassistent</li><li>Innenspiegel, automatisch abblendend</li><li>Notbremsassistent</li><li>Reifen Druck Control</li><li>Warndreieck</li></ul> <br /><strong>Komfort, Innenausstattung</strong><br /><ul><li>Ambientes Licht</li><li>Außenspiegel elektr. anklappbar</li><li>Außenspiegel elektr. verstell- und heizbar</li><li>BMW Live Cockpit Plus</li><li>Bordcomputer</li><li>DAB-Tuner (Radioempfang digital)</li><li>Durchladeeinrichtung (Mittelarmlehne hinten)</li><li>Einparkhilfe selbstlenkendes System</li><li>Entfall berührungslose Betätigung Heckklappe</li><li>Fondkopfstützen klappbar</li><li>Gepäckraum-Abtrennung (Netz)</li><li>Geschwindigkeits-Regelanlage mit Bremsfunktion</li><li>Innen- und Aussenspiegel automatisch abblendend</li><li>Innenspiegel mit Abblendautomatik</li><li>Interieurleisten schwarz hochglaenzend</li><li>Keyless Entry</li><li>Klimaautomatic</li><li>Klimaautomatik 3-Zonen mit autom. Umluft-Control</li><li>Komfortzugang</li><li>Lederlenkrad</li><li>Lenkrad (Sport/Leder) mit Multifunktion</li><li>Licht- und Regensensor</li><li>Park-Distance-Control (PDC) vorn und hinten</li><li>Servolenkung Servotronic</li><li>Sitzheizung fuer Fahrer und Beifahrer</li><li>Sport-Lederlenkrad</li><li>Sportsitze</li><li>Sportsitze fuer Fahrer und Beifahrer</li><li>Start/Stop-Anlage (Funktion)</li><li>Widescreen Display</li></ul> <br /><strong>Fahrerassistenz</strong><br /><ul><li>Geschwindigkeitsregelung mit Bremsfunktion</li><li>Gesetzlicher Notruf</li><li>Head-Up Display</li><li>Parking Assistant</li><li>Rückfahrkamera</li><li>Spurwechselwarnung</li><li>TeleServices</li></ul> <br /><strong>Multimedia</strong><br /><ul><li>BMW Live Cockpit Professional (laufzeitgebundener Dienst)</li><li>DAB Tuner</li></ul> <br /><strong>Exterieur</strong><br /><ul><li>Anhängerzugvorrichtung mit schwenkbarem Kugelkopf</li><li>Dachreling</li></ul> <br /><strong>Räder</strong><br /><ul><li>17&quot; Leichtmetallräder V-Speiche 776</li><li>Radschraubensicherung</li></ul> <br /><strong>Individualumfänge</strong><br /><ul><li>BMW Individual Dachreling Hochglanz Shadow Line</li><li>BMW Individual Hochglanz Shadow Line</li></ul> <br /><strong>Sonstiges</strong><br /><ul><li>Ablage für Wireless Charging </li><li>Ablage-Paket</li><li>Active Guard Plus</li><li>Ambiente-Beleuchtung</li><li>Anhängerkupplung (Kugelkopf schwenkbar)</li><li>Außenausstattung: Shadow-Line Hochglanz</li><li>Blow by-Heizer</li><li>CO2-Umfang</li><li>Deutsch / Bordliteratur</li><li>Deutschland-Ausfuehrung</li><li>EU-spezifische Zusatzumfaenge</li><li>Fahrassistenz-System: Driving Assistant</li><li>Innenausstattung: Interieurleisten, schwarz hochglänzend</li><li>Innovations-Paket</li><li>Kältemittel</li><li>Kilometertacho</li><li>Komfortzugang (Öffnungs- und Schließsystem)</li><li>LM-Felgen 7,5x17 (V-Speiche 776, Ferric-Grau)</li><li>Metallic-Lackierung</li><li>Ölwartungsintervall 24 Monate/30.000 km</li><li>Parkassistent-Paket</li><li>Sitzheizung vorn</li><li>Sportsitze vorn</li><li>Steuerung Infotainment</li></ul> <br /><strong>Außenausstattung</strong><br /><ul><li>Dachreling Hochglanz Shadow-Line</li><li>Heckklappenbetätigung automatisch</li></ul> <br /><strong>Sicherheit/Umwelt</strong><br /><ul><li>Airbag Beifahrerseite abschaltbar</li><li>Airbag Fahrer-/Beifahrerseite</li><li>Anti-Blockier-System (ABS)</li><li>Bremsassistent</li><li>Dynamische Stabilitäts-Control (DSC)</li><li>Dynamische Stabilitäts-Control (DSC) mit erweiterter Umfang</li><li>Fahrassistenz-System: Active Guard Plus (Spurhalteassistent, Frontkollisionswarnung)</li><li>Fahrassistenz-System: Aufmerksamkeits-Assistent</li><li>Fahrassistenz-System: Speed-Limit-Anzeige</li><li>Fahrassistenz-System: Verkehrszeichenerkennung mit Speed Limit-Assistent</li><li>Geschwindigkeits-Begrenzeranlage (Speed Limit Device)</li><li>Kopf-Airbag-System hinten</li><li>Kopf-Airbag-System vorn</li><li>Otto-Partikelfilter (OPF)</li><li>Reifendruck-Kontrollsystem</li><li>Scheinwerfer LED</li><li>Seitenairbag hinten</li><li>Seitenairbag vorn</li><li>Service-System: Intelligenter Notruf inkl. TeleServices</li><li>Tagfahrlicht LED</li></ul>  <hr /><strong>Irrtümer und Zwischenverkauf vorbehalten.</strong>",
+    "ratings": {
+     "customerCulture": "de-DE",
+     "urlName": "https://www.autoscout24.de/haendler/autohaus-fetzer-gmbh/bewertungen",
+     "ratingsCount": 14,
+     "ratingsStars": 4.5,
+     "ratingsAverage": "4,4",
+     "recommendPercentage": 92,
+     "ratingsByCategory": [
+      {
+       "stars": 4.5,
+       "label": "Gesamteindruck"
+      },
+      {
+       "stars": 5,
+       "label": "Erreichbarkeit"
+      },
+      {
+       "stars": 4.5,
+       "label": "Zuverlässigkeit"
+      },
+      {
+       "stars": 4.5,
+       "label": "Angebotsbeschreibung"
+      },
+      {
+       "stars": 5,
+       "label": "Kaufprozess"
+      },
+      {
+       "stars": 5,
+       "label": "Beratung"
+      }
+     ]
+    },
+    "images": [
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_c8a20933-6270-45e4-936f-5260c5fd5a3e.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_a1423c64-654b-41d5-a08e-610e0ae5bb87.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_5a5f62b0-2faa-42a5-b012-52c13ccd15fc.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_2d84a31e-f36d-4a5c-a25c-0dca69e23448.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_b78cdcea-e121-4c2b-b9fc-e2d8139716b1.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_21766f43-c6a3-4aab-a3ac-bc5f98a6c6c9.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_1db18a4c-5454-4457-9598-0b8129a532a3.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_c4ad6fe8-23be-4fef-b14c-a3305e4991c0.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_be997e2a-2c9d-48b8-8de4-48399033bb25.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_b75a75ba-a197-48b2-b8b1-92a2c3a79787.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_a04ea626-cf3d-48db-b8cb-e3db2c7ee7ff.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_1940d0b7-1b58-4869-b543-5e47474e2df4.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_cbaf652c-a865-49ba-b4b6-810a0cb15c5d.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_f2b5ba91-0e33-4e24-885c-93c786da39e6.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_dbef6ecc-f906-4d0b-a56e-c551b028c0a8.jpg/1280x960.webp",
+     "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_d6b8e614-aea9-49e9-ba8b-e067ab73436c.jpg/1280x960.webp"
+    ],
+    "headerImage": "https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_c8a20933-6270-45e4-936f-5260c5fd5a3e.jpg/120x90.webp",
+    "youtubeLink": null,
+    "twinnerUrl": null,
+    "isCoverImagePlaceholder": false,
+    "coverImageAttractiveness": 0.1428992911717306,
+    "hasThreeSixtyContent": false,
+    "vehicleReport": null,
+    "partnerIntegrations": [
+     {
+      "partnerName": "Carfax",
+      "partnerType": "VehicleHistory",
+      "partnerUrl": "https://www.carfax.eu/de/partner/autoscout24-germany/1a35d7bf9937361cd6fe91d5002235f6d0fff2ae1ee74bb792a62d3cf6448d67",
+      "partnerUrlStage": null
+     }
+    ],
+    "threeSixty": null,
+    "prices": {
+     "isFinalPrice": false,
+     "public": {
+      "price": "€ 28.990",
+      "priceRaw": 28990,
+      "taxDeductible": true,
+      "negotiable": false,
+      "onRequestOnly": false,
+      "netPrice": "€ 24.361",
+      "netPriceRaw": 24361,
+      "vatRate": 19,
+      "category": 3,
+      "isCategoryAbsent": false,
+      "median": 28600,
+      "evaluationRanges": [
+       {
+        "minimum": null,
+        "maximum": 23900,
+        "category": 0
+       },
+       {
+        "minimum": 23901,
+        "maximum": 27400,
+        "category": 1
+       },
+       {
+        "minimum": 27401,
+        "maximum": 28700,
+        "category": 2
+       },
+       {
+        "minimum": 28701,
+        "maximum": 31200,
+        "category": 3
+       },
+       {
+        "minimum": 31201,
+        "maximum": 33900,
+        "category": 4
+       },
+       {
+        "minimum": 33901,
+        "maximum": 35900,
+        "category": 5
+       },
+       {
+        "minimum": 35901,
+        "maximum": null,
+        "category": 6
+       }
+      ]
+     },
+     "dealer": {
+      "price": "€ 28.990",
+      "priceRaw": 28990,
+      "taxDeductible": true,
+      "negotiable": false,
+      "onRequestOnly": false,
+      "netPrice": null,
+      "netPriceRaw": null,
+      "vatRate": 19,
+      "category": 3,
+      "isCategoryAbsent": false,
+      "median": 28600,
+      "evaluationRanges": [
+       {
+        "minimum": null,
+        "maximum": 23900,
+        "category": 0
+       },
+       {
+        "minimum": 23901,
+        "maximum": 27400,
+        "category": 1
+       },
+       {
+        "minimum": 27401,
+        "maximum": 28700,
+        "category": 2
+       },
+       {
+        "minimum": 28701,
+        "maximum": 31200,
+        "category": 3
+       },
+       {
+        "minimum": 31201,
+        "maximum": 33900,
+        "category": 4
+       },
+       {
+        "minimum": 33901,
+        "maximum": 35900,
+        "category": 5
+       },
+       {
+        "minimum": 35901,
+        "maximum": null,
+        "category": 6
+       }
+      ]
+     },
+     "suggestedRetail": null,
+     "popupUrl": "https://www.autoscout24.com/priceevaluation/price-label-explanation-page/2a7e2540-7151-4136-ac73-27c96710b3e4?culture=de-DE",
+     "error": null
+    },
+    "superDeal": null,
+    "price": {
+     "priceFormatted": "€ 28.990",
+     "priceEvaluation": 3,
+     "vatLabel": "inkl. MwSt.",
+     "isVatLabelLegallyRequired": false,
+     "netPriceWithVatLabel": "€ 24.361 exkl. MwSt.",
+     "priceSuperscriptString": "1",
+     "isConditionalPrice": false
+    },
+    "availability": {
+     "availabilityType": 1,
+     "rawFromDate": null,
+     "fromDate": null,
+     "inDays": null
+    },
+    "financingFlags": {
+     "showStageFinancingAmvLegendSpain": false
+    },
+    "vehicle": {
+     "licensePlate": null,
+     "carpassMileageUrl": null,
+     "makeId": 13,
+     "modelOrModelLineId": 1641,
+     "make": "BMW",
+     "model": "320",
+     "modelGroup": "3er",
+     "variant": "Touring",
+     "modelId": 1641,
+     "modelGroupIds": [
+      100038
+     ],
+     "modelGenerationId": 28,
+     "modelVariantId": 106,
+     "motorTypeId": 103,
+     "motorTypeName": "320",
+     "trimLineId": 196,
+     "modelVersionInput": "i Head-Up DAB LED RFK Komfortzg. Tempomat",
+     "modelVersionCustom": null,
+     "type": "Car",
+     "hsnTsn": "0005/085",
+     "mileageInKmRaw": 49600,
+     "mileageInKm": "49.600 km",
+     "firstRegistrationDateRaw": "2022-07-01",
+     "firstRegistrationDate": "07/2022",
+     "bodyType": "Kombi",
+     "bodyTypeId": 5,
+     "numberOfSeats": 5,
+     "numberOfDoors": 5,
+     "bodyColor": "Schwarz",
+     "bodyColorId": 11,
+     "bodyColorRaw": "Black",
+     "paintType": "Metallisch",
+     "bodyColorOriginal": "BLACK SAPPHIRE",
+     "engineHours": "",
+     "fuelDeliveryType": "",
+     "engineCoolingSystem": "",
+     "slideOutCount": null,
+     "chassisManufacturerName": "",
+     "exteriorMaterial": "",
+     "extendedLength": "",
+     "flooringMaterial": "",
+     "fridgePowerType": "",
+     "fridgeCapacity": "",
+     "waterTankCapacity": "",
+     "wasteTankCapacity": "",
+     "engineManufacturerName": "",
+     "axleSpread": "",
+     "brakeType": "",
+     "cabinAxleDistance": "",
+     "differentialRatio": "",
+     "frameType": "",
+     "rearAxleWeightRating": "",
+     "frontAxleWeightRating": "",
+     "trackDimension": "",
+     "skiStanceWidth": "",
+     "fuelCapacity": "",
+     "headCount": null,
+     "hullMaterial": null,
+     "steeringType": null,
+     "auxiliaryPower": null,
+     "engineMountingType": null,
+     "engineCount": null,
+     "isCabinClean": false,
+     "upholstery": "Stoff",
+     "upholsteryColor": "Schwarz",
+     "marketingDescription": "",
+     "controlModuleName": "",
+     "powerInKw": "135 kW",
+     "powerInHp": "184 PS",
+     "rawPowerInKw": 135,
+     "rawPowerInHp": 184,
+     "transmissionType": "Automatik",
+     "gears": null,
+     "cylinders": 4,
+     "driveTrain": "Heck",
+     "displacementInCCM": "1.998 cm³",
+     "rawDisplacementInCCM": 1998,
+     "cylinderCapacity": "1.998 cm³",
+     "rawCylinderCapacity": 1998,
+     "transmissionTypeId": "A",
+     "weight": "1.660 kg",
+     "hasParticleFilter": true,
+     "fuelCategory": {
+      "raw": "B",
+      "formatted": "Benzin"
+     },
+     "batteryOwnershipType": {
+      "raw": null,
+      "formatted": null
+     },
+     "batteryChargingTime": {
+      "raw": null,
+      "formatted": null
+     },
+     "electricRangeWithFallback": {
+      "raw": null,
+      "formatted": null
+     },
+     "electricRangeCity": {
+      "raw": null,
+      "formatted": null
+     },
+     "primaryFuel": {
+      "raw": 1,
+      "formatted": "Normal/Benzin 91"
+     },
+     "additionalFuel": [],
+     "fuelConsumptionCombined": {
+      "raw": null,
+      "formatted": "- (l/100 km)",
+      "isFallback": false
+     },
+     "fuelConsumptionUrban": {
+      "raw": null,
+      "formatted": null
+     },
+     "fuelConsumptionExtraUrban": {
+      "raw": null,
+      "formatted": null
+     },
+     "co2emissionInGramPerKmWithFallback": {
+      "raw": null,
+      "formatted": "- (g/km)",
+      "isFallback": false
+     },
+     "wltp": null,
+     "allFuelTypes": [
+      {
+       "raw": 1,
+       "formatted": "Normal/Benzin 91"
+      }
+     ],
+     "costModel": {
+      "co2CostsAverage": "3.612 € (bei einem angenommenen mittleren durchschnittlichen CO₂-Preis von 143 €/t)",
+      "co2CostsHigh": "5.577 € (bei einem angenommenen hohen durchschnittlichen CO₂-Preis von 220 €/t)",
+      "co2CostsLow": "1.521 € (bei einem angenommenen niedrigen durchschnittlichen CO₂-Preis von 60 €/t)",
+      "consumptionCosts": "1.962 €/Jahr",
+      "consumptionCostsYear": "2025",
+      "fuelPrice": "1,7440 €/l (Jahresdurchschnitt 2025)",
+      "vehicleTax": "214 €/Jahr"
+     },
+     "equipment": {
+      "comfortAndConvenience": [
+       {
+        "id": "3-Zonen-Klimaautomatik",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Armlehne",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Berganfahrassistent",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Einparkhilfe",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Einparkhilfe Rückfahrkamera",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Einparkhilfe selbstlenkendes System",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Einparkhilfe Sensoren hinten",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Einparkhilfe Sensoren vorne",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Elektrische Fensterheber",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Elektrische Heckklappe",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Elektrische Seitenspiegel",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Head-up display",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Lederlenkrad",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Lichtsensor",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Multifunktionslenkrad",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Navigationssystem",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Regensensor",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Schlüssellose Zentralverriegelung",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Sitzheizung",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Start/Stop-Automatik",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       },
+       {
+        "id": "Tempomat",
+        "categoryName": "Komfort",
+        "categoryId": "comfortAndConvenience"
+       }
+      ],
+      "entertainmentAndMedia": [
+       {
+        "id": "Bluetooth",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       },
+       {
+        "id": "Bordcomputer",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       },
+       {
+        "id": "DAB-Radio",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       },
+       {
+        "id": "Freisprecheinrichtung",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       },
+       {
+        "id": "Induktionsladen für Smartphones",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       },
+       {
+        "id": "MP3",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       },
+       {
+        "id": "Radio",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       },
+       {
+        "id": "Volldigitales Kombiinstrument",
+        "categoryName": "Unterhaltung/Media",
+        "categoryId": "entertainmentAndMedia"
+       }
+      ],
+      "extras": [
+       {
+        "id": "Alufelgen",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Ambientebeleuchtung",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Anhängerkupplung",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Dachreling",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "E10-geeignet",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Gepäckraumabtrennung",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Innenspiegel automatisch abblendend",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Partikelfilter",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Schaltwippen",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Sportsitze",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Sprachsteuerung",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       },
+       {
+        "id": "Touchscreen",
+        "categoryName": "Extras",
+        "categoryId": "extras"
+       }
+      ],
+      "safetyAndSecurity": [
+       {
+        "id": "Abstandswarner",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Antiblockiersystem",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Beifahrerairbag",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Blendfreies Fernlicht",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "ESP",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Fahrerairbag",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Fernlichtassistent",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Geschwindigkeits-begrenzungsanlage",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Isofix",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Kopfairbag",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Kurvenlicht",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "LED-Scheinwerfer",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "LED-Tagfahrlicht",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Müdigkeitswarnsystem",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Notbremsassistent",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Notrufsystem",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Reifendruckkontrollsystem",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Seitenairbag",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Servolenkung",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Spurhalteassistent",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Tagfahrlicht",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Totwinkel-Assistent",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Traktionskontrolle",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Verkehrszeichenerkennung",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Wegfahrsperre",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       },
+       {
+        "id": "Zentralverriegelung",
+        "categoryName": "Sicherheit",
+        "categoryId": "safetyAndSecurity"
+       }
+      ]
+     },
+     "environmentPkwEnVKV": null,
+     "environmentEuDirective": {
+      "description": null,
+      "formatted": "Euro 6d",
+      "label": "EURO6d",
+      "isFallback": false,
+      "co2EfficiencyClass": "EURO6d"
+     },
+     "environmentBImSchV35": null,
+     "originalMarket": null,
+     "legalCategories": [
+      "Gebraucht"
+     ],
+     "legalCategoriesRaw": [
+      "UsedVehicle"
+     ],
+     "hadAccident": false,
+     "damageConditions": [],
+     "newInspection": false,
+     "lastBeltServiceDate": null,
+     "lastTechnicalServiceDate": null,
+     "hasFullServiceHistory": false,
+     "nonSmoking": false,
+     "noOfPreviousOwners": 2,
+     "nextVehicleSafetyInspection": "07/2027",
+     "isRental": false,
+     "numberOfBeds": null,
+     "numberOfAxles": null,
+     "wheelBase": null,
+     "totalHeight": null,
+     "totalWidth": null,
+     "totalLength": null,
+     "maximumTowingWeight": null,
+     "grossVehicleWeight": null,
+     "payload": null,
+     "loadWidth": null,
+     "loadHeight": null,
+     "loadLength": null,
+     "loadVolume": null,
+     "productionYear": "2022",
+     "hasCarRegistration": false,
+     "offerType": "U",
+     "newDriverSuitable": null,
+     "rawData": {
+      "totalLength": null,
+      "engineHours": null,
+      "usageState": "U",
+      "productionDate": {
+       "formatted": "01/2022",
+       "raw": "2022-01-01"
+      },
+      "legalCategories": [
+       {
+        "formatted": "Gebraucht",
+        "raw": "UsedVehicle"
+       }
+      ],
+      "classification": {
+       "type": "Car",
+       "modelYear": null,
+       "make": {
+        "raw": 13,
+        "formatted": "BMW"
+       },
+       "model": {
+        "raw": 1641,
+        "formatted": "320"
+       },
+       "modelGroups": [
+        {
+         "raw": 100038,
+         "formatted": "3er"
+        }
+       ],
+       "modelGeneration": {
+        "raw": 28,
+        "formatted": "G20/G21/G80/G81"
+       },
+       "modelVariant": {
+        "raw": 106,
+        "formatted": "Touring"
+       },
+       "motorType": {
+        "raw": 103,
+        "formatted": "320"
+       },
+       "trimLine": {
+        "raw": 196
+       },
+       "modelVersionInput": "i Head-Up DAB LED RFK Komfortzg. Tempomat",
+       "modelVersionCustom": null,
+       "germanHsnTsn": {
+        "formatted": "0005/085"
+       }
+      },
+      "fuels": {
+       "isPluginHybrid": null,
+       "primary": {
+        "type": {
+         "raw": 1,
+         "formatted": "Normal/Benzin 91"
+        },
+        "consumption": {
+         "combinedWithFallback": {
+          "raw": null,
+          "formatted": "- (l/100 km)",
+          "isFallback": false
+         },
+         "urban": null,
+         "extraUrban": null
+        },
+        "co2emissionInGramPerKmWithFallback": {
+         "raw": null,
+         "formatted": "- (g/km)",
+         "isFallback": false
+        }
+       },
+       "additional": [],
+       "fuelCategory": {
+        "raw": "B",
+        "formatted": "Benzin"
+       },
+       "wltp": null,
+       "electricRangeWithFallback": null,
+       "electricRangeCity": null,
+       "allFuelTypes": [
+        {
+         "raw": 1,
+         "formatted": "Normal/Benzin 91"
+        }
+       ],
+       "battery": null
+      },
+      "engine": {
+       "engineDisplacementInCCM": {
+        "raw": 1998,
+        "formatted": "1.998 cm³"
+       },
+       "power": {
+        "kw": {
+         "raw": 135,
+         "formatted": "135 kW"
+        },
+        "hp": {
+         "raw": 184,
+         "formatted": "184 PS"
+        }
+       },
+       "transmissionType": {
+        "raw": "Automatic",
+        "formatted": "Automatik"
+       },
+       "numberOfCylinders": 4,
+       "cylinderCapacity": {
+        "raw": 1998,
+        "unit": "ccm",
+        "formatted": "1.998 cm³"
+       },
+       "numberOfGears": null,
+       "driveTrain": {
+        "formatted": "Heck"
+       }
+      },
+      "condition": {
+       "firstRegistrationDate": {
+        "raw": "2022-07-01",
+        "formatted": "07/2022"
+       },
+       "mileageInKm": {
+        "raw": 49600,
+        "formatted": "49.600 km"
+       },
+       "numberOfPreviousOwnersExtended": {
+        "raw": 2,
+        "formatted": "2 Fahrzeughalter"
+       },
+       "damage": {
+        "isCurrentlyDamaged": false,
+        "isRoadworthy": true,
+        "accidentFree": true,
+        "hasRepairedDamages": false,
+        "damageConditions": []
+       },
+       "nonSmoking": false,
+       "newInspection": false,
+       "isCabinClean": null,
+       "carpassMileageUrl": null
+      },
+      "bodyType": {
+       "formatted": "Kombi",
+       "raw": "StationWagon"
+      },
+      "bodyColor": {
+       "raw": "Black",
+       "formatted": "Schwarz"
+      },
+      "numberOfBeds": {
+       "raw": null,
+       "formatted": "- (Anzahl der Schlafplätze)"
+      },
+      "numberOfAxles": {
+       "raw": null,
+       "formatted": "- (Anzahl Achsen)"
+      },
+      "grossVehicleWeight": null,
+      "wheelBase": null,
+      "costModel": {
+       "co2Costs": {
+        "low": {
+         "basePrice": {
+          "raw": 60,
+          "formatted": "60 €/t"
+         },
+         "accumulated": {
+          "raw": 1521,
+          "formatted": "1.521 €"
+         }
+        },
+        "average": {
+         "basePrice": {
+          "raw": 142.5,
+          "formatted": "143 €/t"
+         },
+         "accumulated": {
+          "raw": 3612.375,
+          "formatted": "3.612 €"
+         }
+        },
+        "high": {
+         "basePrice": {
+          "raw": 220,
+          "formatted": "220 €/t"
+         },
+         "accumulated": {
+          "raw": 5577,
+          "formatted": "5.577 €"
+         }
+        }
+       },
+       "consumptionCosts": {
+        "raw": 1962,
+        "formatted": "1.962 €/Jahr"
+       },
+       "consumptionCostsYear": {
+        "raw": "2025-01-01",
+        "formatted": "2025"
+       },
+       "energyPrice": null,
+       "fuelPrice": {
+        "raw": 1.744,
+        "formatted": "1,7440 €/l"
+       },
+       "timeFrame": {
+        "start": {
+         "raw": "2027-01-01",
+         "formatted": "2027"
+        },
+        "end": {
+         "raw": "2036-01-01",
+         "formatted": "2036"
+        }
+       },
+       "vehicleTax": {
+        "raw": 214,
+        "formatted": "214 €/Jahr"
+       }
+      },
+      "numberOfDoors": 5,
+      "paintType": {
+       "formatted": "Metallisch"
+      },
+      "bodyColorOriginal": "BLACK SAPPHIRE",
+      "interior": {
+       "numberOfSeats": 5,
+       "upholstery": {
+        "formatted": "Stoff"
+       },
+       "upholsteryColor": {
+        "formatted": "Schwarz"
+       }
+      },
+      "emptyWeight": {
+       "formatted": "1.660 kg"
+      },
+      "totalHeight": null,
+      "totalWidth": null,
+      "maximumTowingWeight": null,
+      "payload": null,
+      "loadWidth": null,
+      "loadHeight": null,
+      "loadLength": null,
+      "loadVolume": null,
+      "hasCarRegistration": {
+       "raw": false
+      },
+      "environment": {
+       "particulateFilter": true,
+       "environmentLabelsWithFallback": [
+        {
+         "norm": "EU_Directive_70_220_EEC_LDV",
+         "description": null,
+         "formatted": "Euro 6d",
+         "label": "EURO6d",
+         "isFallback": false
+        }
+       ]
+      },
+      "equipment": {
+       "as24": [
+        {
+         "id": {
+          "raw": 242,
+          "formatted": "3-Zonen-Klimaautomatik"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 134,
+          "formatted": "Armlehne"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 137,
+          "formatted": "Berganfahrassistent"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 40,
+          "formatted": "Einparkhilfe"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 130,
+          "formatted": "Einparkhilfe Rückfahrkamera"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 131,
+          "formatted": "Einparkhilfe selbstlenkendes System"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 129,
+          "formatted": "Einparkhilfe Sensoren hinten"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 128,
+          "formatted": "Einparkhilfe Sensoren vorne"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 13,
+          "formatted": "Elektrische Fensterheber"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 139,
+          "formatted": "Elektrische Heckklappe"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 121,
+          "formatted": "Elektrische Seitenspiegel"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 123,
+          "formatted": "Head-up display"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 142,
+          "formatted": "Lederlenkrad"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 126,
+          "formatted": "Lichtsensor"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 114,
+          "formatted": "Multifunktionslenkrad"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 23,
+          "formatted": "Navigationssystem"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 127,
+          "formatted": "Regensensor"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 153,
+          "formatted": "Schlüssellose Zentralverriegelung"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 34,
+          "formatted": "Sitzheizung"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 113,
+          "formatted": "Start/Stop-Automatik"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 38,
+          "formatted": "Tempomat"
+         },
+         "equipmentCategory": {
+          "raw": "comfortAndConvenience",
+          "formatted": "Komfort"
+         }
+        },
+        {
+         "id": {
+          "raw": 122,
+          "formatted": "Bluetooth"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 41,
+          "formatted": "Bordcomputer"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 138,
+          "formatted": "DAB-Radio"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 124,
+          "formatted": "Freisprecheinrichtung"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 223,
+          "formatted": "Induktionsladen für Smartphones"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 43,
+          "formatted": "MP3"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 10,
+          "formatted": "Radio"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 224,
+          "formatted": "Volldigitales Kombiinstrument"
+         },
+         "equipmentCategory": {
+          "raw": "entertainmentAndMedia",
+          "formatted": "Unterhaltung/Media"
+         }
+        },
+        {
+         "id": {
+          "raw": 15,
+          "formatted": "Alufelgen"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 219,
+          "formatted": "Ambientebeleuchtung"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 20,
+          "formatted": "Anhängerkupplung"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 27,
+          "formatted": "Dachreling"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 173,
+          "formatted": "E10-geeignet"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 226,
+          "formatted": "Gepäckraumabtrennung"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 225,
+          "formatted": "Innenspiegel automatisch abblendend"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 151,
+          "formatted": "Schaltwippen"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 117,
+          "formatted": "Sportsitze"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 156,
+          "formatted": "Sprachsteuerung"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 159,
+          "formatted": "Touchscreen"
+         },
+         "equipmentCategory": {
+          "raw": "extras",
+          "formatted": "Extras"
+         }
+        },
+        {
+         "id": {
+          "raw": 232,
+          "formatted": "Abstandswarner"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 1,
+          "formatted": "Antiblockiersystem"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 3,
+          "formatted": "Beifahrerairbag"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 214,
+          "formatted": "Blendfreies Fernlicht"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 42,
+          "formatted": "ESP"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 2,
+          "formatted": "Fahrerairbag"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 189,
+          "formatted": "Fernlichtassistent"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 227,
+          "formatted": "Geschwindigkeits-begrenzungsanlage"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 125,
+          "formatted": "Isofix"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 46,
+          "formatted": "Kopfairbag"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 118,
+          "formatted": "Kurvenlicht"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 140,
+          "formatted": "LED-Scheinwerfer"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 141,
+          "formatted": "LED-Tagfahrlicht"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 146,
+          "formatted": "Müdigkeitswarnsystem"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 148,
+          "formatted": "Notbremsassistent"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 149,
+          "formatted": "Notrufsystem"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 150,
+          "formatted": "Reifendruckkontrollsystem"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 32,
+          "formatted": "Seitenairbag"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 12,
+          "formatted": "Servolenkung"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 157,
+          "formatted": "Spurhalteassistent"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 115,
+          "formatted": "Tagfahrlicht"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 158,
+          "formatted": "Totwinkel-Assistent"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 31,
+          "formatted": "Traktionskontrolle"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 162,
+          "formatted": "Verkehrszeichenerkennung"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 26,
+          "formatted": "Wegfahrsperre"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        },
+        {
+         "id": {
+          "raw": 17,
+          "formatted": "Zentralverriegelung"
+         },
+         "equipmentCategory": {
+          "raw": "safetyAndSecurity",
+          "formatted": "Sicherheit"
+         }
+        }
+       ]
+      },
+      "alloyWheelInches": null,
+      "originalMarket": null,
+      "maintenance": {
+       "nextVehicleSafetyInspection": {
+        "formatted": "07/2027"
+       },
+       "lastBeltServiceDate": null,
+       "hasFullServiceHistory": {
+        "raw": false
+       },
+       "lastTechnicalServiceDate": null
+      },
+      "newDriverSuitable": null
+     }
+    },
+    "identifier": {
+     "offerReference": "005709",
+     "legacyId": null,
+     "crossReferenceId": "BmwHo-7409091"
+    },
+    "seals": null,
+    "location": {
+     "countryCode": "DE",
+     "zip": "73329",
+     "city": "Kuchen",
+     "street": "Hauptstr. 17",
+     "latitude": 48.63141,
+     "longitude": 9.80632
+    },
+    "seller": {
+     "id": 5386289,
+     "sellId": 200427,
+     "leasingMarktIsCustomerZipCodeRequired": null,
+     "isDealer": true,
+     "type": "Dealer",
+     "companyName": "Autohaus Fetzer GmbH",
+     "contactName": "Jürgen Holz",
+     "logo": {
+      "small": {
+       "href": "https://prod.pictures.autoscout24.net/dealer-info/5386289-original-839303c5-33f9-4073-884b-180be5382f65.jpg/resize/100x50%3E/quality/90"
+      },
+      "big": {
+       "href": "https://prod.pictures.autoscout24.net/dealer-info/5386289-original-839303c5-33f9-4073-884b-180be5382f65.jpg/resize/200x100%3E/quality/90"
+      }
+     },
+     "links": {
+      "infoPage": "https://www.autoscout24.de/haendler/autohaus-fetzer-gmbh/ueber-uns",
+      "imprint": "https://www.autoscout24.de/haendler/autohaus-fetzer-gmbh/impressum",
+      "stockLink": "https://www.autoscout24.de/haendler/autohaus-fetzer-gmbh?atype=C"
+     },
+     "phones": [
+      {
+       "phoneType": "Office",
+       "formattedNumber": "+49 (0)733 - 1936461600",
+       "callTo": "+497331936461600"
+      },
+      {
+       "phoneType": "Office",
+       "formattedNumber": "+49 (0)7331 - 98860",
+       "callTo": "+49733198860"
+      }
+     ],
+     "dealer": {
+      "maxImages": null,
+      "isSMSLeadsEnabled": false,
+      "culture": "de-DE",
+      "isFreespeeCallTrackingEnabled": true,
+      "isBestPricedDealer": false,
+      "tieredPricingPackage": null,
+      "autoMatchPackage": null,
+      "hasMyVehiclesRecommenderCarousel": false,
+      "similarVehiclesRecommenderTop": false,
+      "superbranding": null,
+      "covidServices": null,
+      "openingHours": {
+       "department": "Verkauf",
+       "state": "open",
+       "statusLabel": "Geöffnet",
+       "infoLabel": "Schließt um 18:00"
+      },
+      "openingHoursRaw": [
+       {
+        "department": "Verkauf",
+        "timetable": [
+         [
+          800,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          800,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          800,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          800,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          800,
+          1200,
+          1300,
+          1700
+         ],
+         [],
+         []
+        ]
+       },
+       {
+        "department": "Service",
+        "timetable": [
+         [
+          700,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          700,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          700,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          700,
+          1200,
+          1300,
+          1800
+         ],
+         [
+          700,
+          1200,
+          1300,
+          1700
+         ],
+         [],
+         []
+        ]
+       }
+      ],
+      "homepageUrl": null,
+      "googleRatings": null,
+      "customerSince": 2008,
+      "region": null,
+      "nationwideListingsData": null
+     }
+    },
+    "whatsappNumber": "+49 (0)173 - 6782442",
+    "webPage": "https://www.autoscout24.de/angebote/bmw-3er-i-head-up-dab-led-rfk-komfortzg-tempomat-benzin-schwarz-cat_ma13gr100038ge28va106mt103tr196-2a7e2540-7151-4136-ac73-27c96710b3e4",
+    "status": "Active",
+    "leasingDetails": null,
+    "warranty": null,
+    "warrantyExists": false,
+    "ocsInfo": {
+     "__typename": "NotOcs"
+    },
+    "financingAndInsurance": {
+     "buttonWithFinance": [
+      {
+       "id": null,
+       "location": "Stage",
+       "productType": "Procheck24",
+       "stage": {
+        "rate": 413.31028515858975,
+        "link": {
+         "url": "https://www.autoscout24.de/financeboost-consumer?guid=2a7e2540-7151-4136-ac73-27c96710b3e4&variant=funnel&downpayment=0&duration=84&subId=dp_web_stage&pid=55bd95b6-1274-4ea4-b5fb-56b617d97d6d&ptcId=true",
+         "caption": "",
+         "text": "mtl. finanzieren",
+         "tracking": {
+          "linkId": "procheck24-stage-widget",
+          "linkGroup": {
+           "click": "dp-finance-click",
+           "impr": "dp-finance-impr"
+          }
+         }
+        }
+       },
+       "overlay": {
+        "price": {
+         "raw": 28990,
+         "formatted": "€ 28.990,-",
+         "translation": {
+          "value": "Barzahlungspreis"
+         }
+        },
+        "pageTitle": {
+         "value": "Finanzierungsbeispiel"
+        },
+        "rate": {
+         "raw": 413.31028515858975,
+         "formatted": "€ 413,-",
+         "translation": {
+          "value": "Monatliche Rate"
+         }
+        },
+        "staticTexts": null,
+        "financingDisclaimer": {
+         "linear": {
+          "value": "<BANK_NAME>・repräsentatives Beispiel (§ 17 Abs. 6 PAngV): 2/3 aller Kunden erhalten <INTEREST> eff. Jahreszins・<DEBIT_INTEREST> fester Sollzins p.a.・Gesamtbetrag <TOTAL_AMOUNT>・Nettodarlehen <CREDIT_AMOUNT>・<DURATION> Raten・mtl. <RATE>・Bonität vorausgesetzt・Der Finanzierungsservice ist für die Nutzer unverbindlich und kostenlos."
+         },
+         "balloon": null,
+         "additional": null
+        },
+        "duration": {
+         "raw": 84,
+         "formatted": "84 Monate",
+         "translation": {
+          "value": "Laufzeit"
+         }
+        },
+        "creditAmount": {
+         "raw": 28990,
+         "formatted": "€ 28.990,-",
+         "translation": {
+          "value": "Nettodarlehen"
+         }
+        },
+        "interest": {
+         "raw": 5.39,
+         "formatted": "5,39 %",
+         "translation": {
+          "value": "Effektiver Jahreszins"
+         }
+        },
+        "debitInterest": {
+         "raw": 5.26,
+         "formatted": "5,26 %",
+         "translation": {
+          "value": "Sollzins geb. p.a."
+         }
+        },
+        "totalAmount": {
+         "raw": 34718.063953321536,
+         "formatted": "€ 34.718,06",
+         "translation": {
+          "value": "Bruttodarlehensbetrag"
+         }
+        },
+        "offerDuration": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "deposit": {
+         "raw": 0,
+         "formatted": "€ 0,-",
+         "translation": {
+          "value": "Anzahlung"
+         }
+        },
+        "disclaimer": {
+         "value": "2/3 aller Kunden erhalten 5,39 % eff. Jahreszins・5,26 % fester Sollzins p.a.・Gesamtbetrag € 34.718,06・Nettodarlehen € 28.990,-・84 Raten・mtl. € 413,31"
+        },
+        "bank": {
+         "value": "Kreditvermittlung durch CHECK24 Vergleichsportal Finanzen GmbH, Trappentreustr. 1-3, 80339 München."
+        },
+        "balloon": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "firstInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "finalInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "automobileLiability": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "jsonData": null,
+        "proxyOffering": null,
+        "serviceFee": {
+         "raw": null,
+         "formatted": "-",
+         "translation": {
+          "value": ""
+         }
+        },
+        "durations": null,
+        "loanThreshold": null,
+        "buttons": [
+         {
+          "value": {
+           "text": "Jetzt Angebote vergleichen",
+           "url": "https://www.autoscout24.de/financeboost-consumer?guid=2a7e2540-7151-4136-ac73-27c96710b3e4&variant=funnel&downpayment=0&duration=84&subId=dp_web_stage&pid=55bd95b6-1274-4ea4-b5fb-56b617d97d6d&ptcId=true",
+           "tracking": {
+            "linkId": "procheck24-stage-overlay",
+            "linkGroup": {
+             "click": "dp-finance-click",
+             "impr": "dp-finance-impr"
+            }
+           }
+          }
+         }
+        ],
+        "partiallyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "fullyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "check24Disclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "extendedDisclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "stage": {
+         "rate": null,
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "hasLowestInterestRate": null
+       }
+      },
+      {
+       "id": null,
+       "location": "Slice",
+       "productType": "Procheck24",
+       "stage": {
+        "rate": 413.31028515858975,
+        "link": {
+         "url": "https://www.autoscout24.de/financeboost-consumer?guid=2a7e2540-7151-4136-ac73-27c96710b3e4&variant=funnel&downpayment=0&duration=84&subId=dp_web_slice&pid=55bd95b6-1274-4ea4-b5fb-56b617d97d6d&ptcId=true",
+         "caption": "",
+         "text": "mtl. finanzieren",
+         "tracking": {
+          "linkId": "procheck24-slice-widget",
+          "linkGroup": {
+           "click": "dp-finance-click",
+           "impr": "dp-finance-impr"
+          }
+         }
+        }
+       },
+       "overlay": {
+        "price": {
+         "raw": 28990,
+         "formatted": "€ 28.990,-",
+         "translation": {
+          "value": "Barzahlungspreis"
+         }
+        },
+        "pageTitle": {
+         "value": "Finanzierungsbeispiel"
+        },
+        "rate": {
+         "raw": 413.31028515858975,
+         "formatted": "€ 413,-",
+         "translation": {
+          "value": "Monatliche Rate"
+         }
+        },
+        "staticTexts": null,
+        "financingDisclaimer": {
+         "linear": {
+          "value": "<BANK_NAME>・repräsentatives Beispiel (§ 17 Abs. 6 PAngV): 2/3 aller Kunden erhalten <INTEREST> eff. Jahreszins・<DEBIT_INTEREST> fester Sollzins p.a.・Gesamtbetrag <TOTAL_AMOUNT>・Nettodarlehen <CREDIT_AMOUNT>・<DURATION> Raten・mtl. <RATE>・Bonität vorausgesetzt・Der Finanzierungsservice ist für die Nutzer unverbindlich und kostenlos."
+         },
+         "balloon": null,
+         "additional": null
+        },
+        "duration": {
+         "raw": 84,
+         "formatted": "84 Monate",
+         "translation": {
+          "value": "Laufzeit"
+         }
+        },
+        "creditAmount": {
+         "raw": 28990,
+         "formatted": "€ 28.990,-",
+         "translation": {
+          "value": "Nettodarlehen"
+         }
+        },
+        "interest": {
+         "raw": 5.39,
+         "formatted": "5,39 %",
+         "translation": {
+          "value": "Effektiver Jahreszins"
+         }
+        },
+        "debitInterest": {
+         "raw": 5.26,
+         "formatted": "5,26 %",
+         "translation": {
+          "value": "Sollzins geb. p.a."
+         }
+        },
+        "totalAmount": {
+         "raw": 34718.063953321536,
+         "formatted": "€ 34.718,06",
+         "translation": {
+          "value": "Bruttodarlehensbetrag"
+         }
+        },
+        "offerDuration": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "deposit": {
+         "raw": 0,
+         "formatted": "€ 0,-",
+         "translation": {
+          "value": "Anzahlung"
+         }
+        },
+        "disclaimer": {
+         "value": "2/3 aller Kunden erhalten 5,39 % eff. Jahreszins・5,26 % fester Sollzins p.a.・Gesamtbetrag € 34.718,06・Nettodarlehen € 28.990,-・84 Raten・mtl. € 413,31"
+        },
+        "bank": {
+         "value": "Kreditvermittlung durch CHECK24 Vergleichsportal Finanzen GmbH, Trappentreustr. 1-3, 80339 München."
+        },
+        "balloon": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "firstInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "finalInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "automobileLiability": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "jsonData": null,
+        "proxyOffering": null,
+        "serviceFee": {
+         "raw": null,
+         "formatted": "-",
+         "translation": {
+          "value": ""
+         }
+        },
+        "durations": null,
+        "loanThreshold": null,
+        "buttons": [
+         {
+          "value": {
+           "text": "Jetzt Angebote vergleichen",
+           "url": "https://www.autoscout24.de/financeboost-consumer?guid=2a7e2540-7151-4136-ac73-27c96710b3e4&variant=funnel&downpayment=0&duration=84&subId=dp_web_slice&pid=55bd95b6-1274-4ea4-b5fb-56b617d97d6d&ptcId=true",
+           "tracking": {
+            "linkId": "procheck24-slice-overlay",
+            "linkGroup": {
+             "click": "dp-finance-click",
+             "impr": "dp-finance-impr"
+            }
+           }
+          }
+         }
+        ],
+        "partiallyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "fullyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "check24Disclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "extendedDisclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "stage": {
+         "rate": null,
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "hasLowestInterestRate": null
+       }
+      }
+     ],
+     "buttonWithInsurance": [
+      {
+       "id": null,
+       "location": "Stage",
+       "productType": "Check24",
+       "stage": {
+        "rate": null,
+        "link": {
+         "url": "https://www.check24.de/kfz-versicherung/versicherungsangebot/?wpset=autoscout24_kfz_01&image=IMAGE_URL&make=BMW&model=320&cpref=dp_stage_widget_fallback&AUFBAUART=KOMBI&ERSTZUL=072022&HERST=BMW&MODELL=BMWBMW3&KRAFTST=BENZIN&LEIST=135&ZUST=GEBR",
+         "caption": "",
+         "text": "Kfz-Versicherungen vergleichen",
+         "tracking": {
+          "linkId": "check24-fb-stage-widget",
+          "linkGroup": {
+           "click": "dp-finance-click",
+           "impr": "dp-finance-impr"
+          }
+         }
+        }
+       },
+       "overlay": {
+        "price": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "pageTitle": {
+         "value": "KFZ-Versicherung"
+        },
+        "rate": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "staticTexts": [
+         {
+          "value": "über 330 Tarife im Vergleich"
+         },
+         {
+          "value": "eVB sofort online"
+         },
+         {
+          "value": "15-facher Testsieger"
+         }
+        ],
+        "financingDisclaimer": null,
+        "duration": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "creditAmount": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "interest": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "debitInterest": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "totalAmount": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "offerDuration": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "deposit": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "disclaimer": {
+         "value": null
+        },
+        "bank": {
+         "value": null
+        },
+        "balloon": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "firstInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "finalInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "automobileLiability": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "jsonData": null,
+        "proxyOffering": null,
+        "serviceFee": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "durations": null,
+        "loanThreshold": null,
+        "buttons": [
+         {
+          "value": {
+           "text": "Jetzt vergleichen",
+           "url": "https://www.check24.de/kfz-versicherung/versicherungsangebot/?wpset=autoscout24_kfz_01&image=IMAGE_URL&make=BMW&model=320&cpref=dp_stage_widget_fallback&AUFBAUART=KOMBI&ERSTZUL=072022&HERST=BMW&MODELL=BMWBMW3&KRAFTST=BENZIN&LEIST=135&ZUST=GEBR",
+           "tracking": {
+            "linkId": "check24-fb-stage-overlay",
+            "linkGroup": {
+             "click": "dp-finance-click",
+             "impr": "dp-finance-impr"
+            }
+           }
+          }
+         }
+        ],
+        "partiallyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "fullyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "check24Disclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "extendedDisclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "stage": {
+         "rate": null,
+         "link": {
+          "url": "https://www.check24.de/kfz-versicherung/versicherungsangebot/?wpset=autoscout24_kfz_01&image=IMAGE_URL&make=BMW&model=320&cpref=dp_stage_widget_fallback&AUFBAUART=KOMBI&ERSTZUL=072022&HERST=BMW&MODELL=BMWBMW3&KRAFTST=BENZIN&LEIST=135&ZUST=GEBR",
+          "caption": "",
+          "text": "Kfz-Versicherungen vergleichen",
+          "tracking": {
+           "linkId": "check24-fb-stage-widget",
+           "linkGroup": {
+            "click": "dp-finance-click",
+            "impr": null
+           }
+          }
+         }
+        },
+        "hasLowestInterestRate": null
+       }
+      },
+      {
+       "id": null,
+       "location": "Slice",
+       "productType": "Check24",
+       "stage": {
+        "rate": null,
+        "link": {
+         "url": "https://www.check24.de/kfz-versicherung/versicherungsangebot/?wpset=autoscout24_kfz_01&image=IMAGE_URL&make=BMW&model=320&cpref=dp_slice_widget_fallback&AUFBAUART=KOMBI&ERSTZUL=072022&HERST=BMW&MODELL=BMWBMW3&KRAFTST=BENZIN&LEIST=135&ZUST=GEBR",
+         "caption": "",
+         "text": "NEU 28 Tage bequem versichert mit",
+         "tracking": {
+          "linkId": "check24-fb-slice-widget",
+          "linkGroup": {
+           "click": "dp-finance-click",
+           "impr": "dp-finance-impr"
+          }
+         }
+        }
+       },
+       "overlay": {
+        "price": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "pageTitle": {
+         "value": "KFZ-Versicherung"
+        },
+        "rate": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "staticTexts": [
+         {
+          "value": "über 330 Tarife im Vergleich"
+         },
+         {
+          "value": "eVB sofort online"
+         },
+         {
+          "value": "15-facher Testsieger"
+         }
+        ],
+        "financingDisclaimer": null,
+        "duration": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "creditAmount": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "interest": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "debitInterest": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "totalAmount": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "offerDuration": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "deposit": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "disclaimer": {
+         "value": null
+        },
+        "bank": {
+         "value": null
+        },
+        "balloon": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "firstInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "finalInstallment": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "automobileLiability": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "jsonData": null,
+        "proxyOffering": null,
+        "serviceFee": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "durations": null,
+        "loanThreshold": null,
+        "buttons": [
+         {
+          "value": {
+           "text": "Jetzt vergleichen",
+           "url": "https://www.check24.de/kfz-versicherung/versicherungsangebot/?wpset=autoscout24_kfz_01&image=IMAGE_URL&make=BMW&model=320&cpref=dp_slice_widget_fallback&AUFBAUART=KOMBI&ERSTZUL=072022&HERST=BMW&MODELL=BMWBMW3&KRAFTST=BENZIN&LEIST=135&ZUST=GEBR",
+           "tracking": {
+            "linkId": "check24-fb-slice-overlay",
+            "linkGroup": {
+             "click": "dp-finance-click",
+             "impr": "dp-finance-impr"
+            }
+           }
+          }
+         }
+        ],
+        "partiallyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "fullyComprehensive": {
+         "raw": null,
+         "formatted": null,
+         "translation": null
+        },
+        "check24Disclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "extendedDisclaimer": {
+         "text": {
+          "value": null
+         },
+         "link": {
+          "url": null,
+          "caption": null,
+          "text": null,
+          "tracking": {
+           "linkId": null,
+           "linkGroup": {
+            "click": null,
+            "impr": null
+           }
+          }
+         }
+        },
+        "stage": {
+         "rate": null,
+         "link": {
+          "url": "https://www.check24.de/kfz-versicherung/versicherungsangebot/?wpset=autoscout24_kfz_01&image=IMAGE_URL&make=BMW&model=320&cpref=dp_slice_widget_fallback&AUFBAUART=KOMBI&ERSTZUL=072022&HERST=BMW&MODELL=BMWBMW3&KRAFTST=BENZIN&LEIST=135&ZUST=GEBR",
+          "caption": "",
+          "text": "NEU 28 Tage bequem versichert mit",
+          "tracking": {
+           "linkId": "check24-fb-slice-widget",
+           "linkGroup": {
+            "click": "dp-finance-click",
+            "impr": null
+           }
+          }
+         }
+        },
+        "hasLowestInterestRate": null
+       }
+      }
+     ],
+     "buttonWithLeasing": []
+    },
+    "trackingParams": {
+     "classified_recency": "new",
+     "classified_makeId": 13,
+     "classified_makeTxt": "bmw",
+     "classified_modelID": 1641,
+     "classified_modelGroupID": 100038,
+     "classified_modelTxt": "320",
+     "classified_mileage": 49600,
+     "classified_power": 135,
+     "classified_price": 28990,
+     "classified_fueltype": "b",
+     "classified_transmission": "a",
+     "classified_equipment": "242,134,137,40,130,131,129,128,13,139,121,123,142,126,114,23,127,153,34,113,38,122,41,138,124,223,43,10,224,15,219,20,27,173,226,225,151,117,156,159,232,1,3,214,42,2,189,227,125,46,118,140,141,146,148,149,150,32,12,157,115,158,31,162,26,17",
+     "classified_offerType": "u",
+     "classified_prevOwners": 2,
+     "classified_doors": 5,
+     "classified_seats": 5,
+     "classified_customer_type": "d",
+     "classified_customerID": "5386289",
+     "classified_zipcode": "73329",
+     "classified_year": "2022",
+     "classified_capacity": 1998,
+     "classified_bodyType": 5,
+     "classified_carSegment": "stationwagon,mediumclass",
+     "classified_country": "D",
+     "classified_emissionStandard": 8,
+     "classified_tier": "t50",
+     "classified_applied_tier": "t50",
+     "classified_images_threesixty": "standard",
+     "classified_exclusiveOffer": "false",
+     "classified_leadsRange": "zero",
+     "classified_imageContent": "no-placeholder|0.1428992911717306",
+     "classified_isSmyleEligible": "true",
+     "classified_ownershipModels": "tr",
+     "seals": ""
+    },
+    "appliedAdTier": "T50",
+    "adTier": "T50",
+    "specialConditions": [],
+    "hasPremiumListingTreatment": true,
+    "adTargetingString": "{\"mia\":\"true\",\"leasing\":\"false\",\"seg\":\"stationwagon,mediumclass\",\"did\":\"5386289\",\"stmil\":\"49600\",\"gear\":\"A\",\"make\":\"13\",\"stmak\":\"BMW\",\"model\":\"1641\",\"stmod\":\"320\",\"cost\":\"28990\",\"stmon\":\"7\",\"styea\":\"2022\",\"ad\":\"dealer\",\"vat\":\"1\",\"art\":\"5\",\"carby\":\"0\",\"fr\":\"10\",\"stccm\":\"1998\",\"buyonline\":\"false\",\"stkw\":\"135\",\"sthp\":\"184\",\"equi\":\"128,129,1,130,2,3,131,134,137,138,10,139,140,12,141,13,142,15,17,146,148,20,149,150,23,151,153,26,27,156,157,158,31,159,32,34,162,38,41,42,43,173,46,189,214,219,223,224,225,226,227,232,113,242,114,115,117,118,121,122,123,124,125,126,127,53,40\",\"miles\":\"3\",\"img\":\"https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_c8a20933-6270-45e4-936f-5260c5fd5a3e.jpg/720x540.webp\",\"price\":\"5\",\"rnd\":\"61\",\"ECO\":\"YES\",\"tsn\":\"085\",\"fuel\":\"B\",\"kenteken\":\"false\",\"hsn\":\"0005\",\"acc\":\"U\",\"hp\":\"7\",\"mgroupid\":\"100038\",\"type\":\"U\",\"atsd\":\"\",\"zip\":\"DE73329\",\"zip2\":\"73329\",\"articleType\":\"C\",\"OEMRelations\":\"13\"}",
+    "statistics": {
+     "leadsRange": "Zero"
+    },
+    "imgAltText": "BMW 320 i Head-Up DAB LED RFK Komfortzg. Tempomat Schwarz",
+    "createdTimestampWithOffset": "2026-12-21T11:56:13.488Z",
+    "vehicleType": "ice",
+    "isNonPluginHybrid": false,
+    "isTrending": false,
+    "searchTrackingParams": [
+     {
+      "key": "boost_level",
+      "value": "t50"
+     },
+     {
+      "key": "applied_boost_level",
+      "value": "t50"
+     },
+     {
+      "key": "relevance_adjustment",
+      "value": "organic"
+     },
+     {
+      "key": "boosting_product",
+      "value": "none"
+     }
+    ],
+    "dpvStatistics": {
+     "interaction": 0,
+     "favorites": 0
+    },
+    "articleType": "car",
+    "isNew": true,
+    "descriptionFormat": "safe-html"
+   },
+   "isDealerAllowListed": false,
+   "togglingInfo": {
+    "automatch-for-private-and-golite": false,
+    "carfax_without_logo": false,
+    "cpt-directsale-dp": true,
+    "cpt-spanish-stage-financing-amvlegend-dp": false,
+    "cpt-disable-ad-request-detailpage": true,
+    "disable-ads-and-tracking": true,
+    "disable-ads-search-funnel": false,
+    "disable-osa-lazy-loading": false,
+    "disable-tracking-search-funnel": true,
+    "abtest-307-consistent-cta-label": true,
+    "abtest-380-mia-uplift-counterfactual-experiment": false,
+    "abtest-516-show-appbanner-on-mobile-share": true,
+    "abtest-536-favorite-button-variations": false,
+    "enable-abtest-547-declutter-list-page-card": true,
+    "enable-abtest-560-declutter-list-page-card": false,
+    "enable-abtest-575": true,
+    "abtest-638_add_check24_logo_to_dp_slice": true,
+    "enable-abtest-796-ai-vehicle-highlights": false,
+    "enable-abtest-796-highlights-survey": true,
+    "abtest-840-check24-insurance-slice-cta": true,
+    "abtest-857-model-scoped-search-de": true,
+    "enable-abtest-relaxed-filters-carousel-canada": false,
+    "cpt-integrate-addefend-at": true,
+    "enable-ai-core-chatbot": true,
+    "enable-amira-voice-call-flow": false,
+    "enable-aps-duplicate-fix": false,
+    "enable-autohebdo-ads": false,
+    "enable-branded-out-of-page-autotrader-ca-ad": false,
+    "enable-autotrader-ca-ads": false,
+    "conw-1434-browser-optin-new-dp": false,
+    "psc-2472-carfax-lead-phone-number": false,
+    "cp-enable-carfax-eu": true,
+    "cp-check24-fallback-new-wording": true,
+    "enable-cls-data-dog-logging": false,
+    "enable-companion-local": false,
+    "enable-companion-prod": false,
+    "enable-companion-staging": false,
+    "enable-compare-for-funnel": false,
+    "enable-compare-for-funnel-desktop": true,
+    "enable-conditional-price-badges-be-ca": false,
+    "enable-conditional-price-badges-de": false,
+    "cpt-enable-consentmanager-cmp-ca": false,
+    "cpt-test-consentmanager-search-funnel": false,
+    "cpt-consentmanager-tcf-stub-only": false,
+    "enable-content-banner-smart-ads": true,
+    "cpt-main-lead-form-financing-toggle": true,
+    "fn-791-enable-trader-deal-builder": false,
+    "detail-page-dealer-rating-new-experience": true,
+    "enable-dealer-voice-call": false,
+    "amvd-484-desktop-whatsapp": false,
+    "detail-page-tiered-pricing-carousel": true,
+    "dualprice-feature-at": false,
+    "dualprice-feature-be": false,
+    "dualprice-feature-de": true,
+    "dualprice-feature-es": false,
+    "dualprice-feature-nl": false,
+    "electric-vehicle-experience": true,
+    "enable-email-input-trade-in": true,
+    "enable-eti-lead-sending-for-ca": false,
+    "enable-favorite-dealer-consent": false,
+    "favorite-leads": true,
+    "favorite-leads-new-design": true,
+    "favorite-leads-new-fields": true,
+    "fn-2260-enable-feedback-sticky-button": false,
+    "cpt-as24-search-funnel-preapproval-api-call": true,
+    "enable-freespee-extra-logs": false,
+    "ugaa-4437-fuse-login-dialog": true,
+    "enable-gallery-ad-refresh": true,
+    "enable-injected-js-errors-logging": false,
+    "enable-inp-data-dog-logging": false,
+    "insurance-integration-in-the-afterlead-email": false,
+    "enable-kaisa-call-tracker-ca": false,
+    "enable-lcp-data-dog-logging": false,
+    "li-model-group": false,
+    "lm-automatch": false,
+    "lm-automatch-on-as24-purchase": false,
+    "enable-lms-carfax-lead-routing": false,
+    "enable-lms-dealers-lead-routing": false,
+    "enable-lms-lead-routing": false,
+    "enable-lms-private-lead-routing": false,
+    "enable-lms-sms-lead-routing": false,
+    "enable-lms-whitelisted-dealers-lead-routing": false,
+    "enable-ls-api-v2-staging-traffic": false,
+    "nwl-mvp-golive": true,
+    "enable-national-listings-ui-changes": false,
+    "feedbackform-detailpage-feature": true,
+    "see-1969-display-new-conditions": true,
+    "cpt-new-detail-page-ad-replacement": true,
+    "new-price-labels-translations": false,
+    "enable-nl-blokweg-dealer-dashboard-buyer-insights": false,
+    "enable-nl-dtc-dealer-dashboard-buyer-insights": false,
+    "enable-noop-route-metric-collection": false,
+    "ocs-smyle-checkout-core-listing-poc": false,
+    "enable-optimizely-search-conversion-kpis": false,
+    "enable-price-evaluation-ca": false,
+    "enable-price-history-link": true,
+    "enable-relaxed-filters-detail-position": true,
+    "enable-save-search-ca": false,
+    "enable-seo-tools-debug": false,
+    "enable-service-box-new-sizes": false,
+    "cpt-show-carfax-insurance-dp-stage-italy": false,
+    "enable-smart-ads": true,
+    "enable-sms-lead-provisioning": false,
+    "conw-detail-page-superbranding-enable": true,
+    "superdeal-rebranding": false,
+    "enable-superlisting-effective-lease-estimate": true,
+    "as24-search-funnel-enable-survey-placeholder": true,
+    "enable-td-insurance": false,
+    "enable-td-insurance-mobile-new-design": true,
+    "enable-td-insurance-province-check": true,
+    "cs-include-test-listings": false,
+    "tnd-257-improved-leasing-experience": true,
+    "enable-total-boost-test-in-europe": false,
+    "enable-trade-in-ingress-and-price-estimation-for-ca": false,
+    "enable-trade-in-ingress-and-price-estimation-for-ca-v2": false,
+    "enable-trade-in-filter": true,
+    "enable-trade-in-ingress-and-price-estimation-for-all-markets": false,
+    "enable-trade-in-ingress-and-price-estimation-for-nl": false,
+    "enable-trade-in-lead-variant-for-ca": false,
+    "enable-trader-leads-shadow-traffic": false,
+    "ugaa-3963-trending-label-listing": true,
+    "enable-ttfb-data-dog-logging": false,
+    "conw-1759-twinner-integration": true,
+    "enable-understitial-ad-size": true,
+    "ls-api-extra-logs": false,
+    "vkh-drill-down-hybrid-mode": false,
+    "sp-enable-vkh-drill-down-scoped-search": false,
+    "enable-vkh-drill-down-v2": true,
+    "enable-whatsapp-chat-intro": false,
+    "execute-favorites-merge": false,
+    "ugaa-3428-popularity-fake-door": true,
+    "fetch-dpv-statistics-from-ls-api": true,
+    "force-abtest-547-560-variation-1": false,
+    "force-abtest-547-560-variation-2": false,
+    "force-abtest-575-variation-1": false,
+    "force-abtest-796-variation-1": false,
+    "force-abtest-840-variation": false,
+    "force-enable-amira-voice-call-flow": false,
+    "force-enable-dealer-voice-call": false,
+    "force-gone-page": false,
+    "force-relaxed-filters-carousel-canada-view-test": false,
+    "ugact-1081-navigation-redesign": true,
+    "lead_form_dd_trace": true,
+    "leasing-detail-page-italy": false,
+    "leasing-lm-lead-form": true,
+    "sfp-enable-hard-reload-on-invariant-next-js-error": true,
+    "sfp-822-use-list-page-url-parser": true,
+    "enable-vkh-generated-listing-titles": false,
+    "web-search-mask-v3": true,
+    "showcar-tracking-enable": false,
+    "top-recommender-lite-package-dealers": false,
+    "tracking-sdk-gtm-enable": false,
+    "ugaa-4148-enable-mmmv-query-format": true
+   },
+   "cultureInfo": {
+    "isoCulture": "de-DE",
+    "tld": "de",
+    "country": "de"
+   },
+   "userSession": {
+    "visitorId": "da99dab5-6e1f-4209-9516-9270ebefa16f",
+    "isLoggedIn": false,
+    "hasConsentCookie": false
+   },
+   "backUrl": "/",
+   "searchQuery": null,
+   "loggedInCustomerTypeId": "",
+   "translations": {
+    "classified.leadform.buyerInsightAgreement": "Um eine individuellere Beratung zu erhalten, willige ich ein, dass AutoScout24 GmbH dem Händler nutzungsbasierte Informationen übermittelt, wie z.B. meine Fahrzeuginteressen und Suchverhalten.",
+    "classified.leadform.buyerInsights.SearchBehavior": "Suchverhalten",
+    "classified.leadform.buyerInsights.budgetEstimate": "Geschätztes Budget",
+    "classified.leadform.buyerInsights.contactedPrivateSeller": "Private Verkäufer kontaktiert",
+    "classified.leadform.buyerInsights.daysRelative": "vor [0] Tagen",
+    "classified.leadform.buyerInsights.favorites": "Zum Merkzettel hinzugefügt",
+    "classified.leadform.buyerInsights.hoursRelative": "vor [0] Stunden",
+    "classified.leadform.buyerInsights.justNow": "Soeben",
+    "classified.leadform.buyerInsights.lastRequest": "Letzte Anfrage",
+    "classified.leadform.buyerInsights.lastSearchLocation": "Letzter Suchort",
+    "classified.leadform.buyerInsights.leadCustomerProfile": "Lead+ Kundenprofil für eine bessere Beratung",
+    "classified.leadform.buyerInsights.lessThanAWeek": "Weniger als eine Woche",
+    "classified.leadform.buyerInsights.mostClicks": "Am meisten geklickt",
+    "classified.leadform.buyerInsights.no": "Nein",
+    "classified.leadform.buyerInsights.none": "Keiner",
+    "classified.leadform.buyerInsights.preferredContactMethod": "Bevorzugte Kontaktmethode",
+    "classified.leadform.buyerInsights.searchingSince": "Sucht aktiv seit",
+    "classified.leadform.buyerInsights.totalRequests": "Gesendete Anfragen insgesamt",
+    "classified.leadform.buyerInsights.vehicleSearch": "Fahrzeugsuche",
+    "classified.leadform.buyerInsights.weeks": "Wochen",
+    "classified.leadform.buyerInsights.weeksRelative": "vor [0] Wochen",
+    "classified.leadform.buyerInsights.yes": "Ja",
+    "classified.leadform.dataDisclaimer": "Ich möchte von der AutoScout24 GmbH und den mit ihr verbundenen Unternehmen per E-Mail <a href=\"https://www.autoscout24.de/unternehmen/werbeeinwilligung/\" target=\"_blank\" rel=\"noreferrer\">personalisierte Werbung</a> in Bezug auf den Fahrzeugkauf und -verkauf erhalten.",
+    "classified.leadform.defaultComment": "Guten Tag,\n  \nich interessiere mich für Ihr Fahrzeug. Kontaktieren Sie mich bitte.\n\nMit freundlichen Grüßen",
+    "classified.leadform.lm.defaultComment": "Guten Tag,\n  \nich interessiere mich für Ihr Angebot. Kontaktieren Sie mich bitte.\n\nMit freundlichen Grüßen",
+    "classified.leadform.recommendationsDisclaimer": "Wir verwenden Deine E-Mail-Adresse gemäß unseren <a href=\"https://www.autoscout24.de/unternehmen/datenschutz/\" target=\"_blank\" rel=\"noreferrer\">Datenschutzbestimmungen</a>, z.B. für Fahrzeug-Empfehlungen ähnlich Deiner Suche. Wenn Du keine weiteren Fahrzeug-Empfehlungen mehr erhalten willst, kannst Du jederzeit <a href=\"mailto:widerspruch@autoscout24.de\">hier</a> widersprechen.",
+    "classified.leadform.responseMeasurementDisclaimer": "Mit dem Klick auf „E-Mail senden“ willige ich ein, dass AutoScout24 GmbH meine Nachricht zwischenspeichert, an den Händler sowie ggf. seine Kooperationspartner weiterleitet und bestimmte Performance-Parameter des Händlers zur Verbesserung des Kundenerlebnisses erfasst. AutoScout24 GmbH verwendet die E-Mail-Adresse gemäß ihren <a href=\"https://www.autoscout24.de/unternehmen/datenschutz/\" target=\"_blank\" rel=\"noreferrer\">Datenschutzbestimmungen</a>.\n<br /><br />\nIch kann meine Einwilligung jederzeit <a href=\"mailto:widerspruch@autoscout24.de\" rel=\"noreferrer\">widerrufen</a>.",
+    "classified.leadform.tradeInDisclaimer": "Ja, ich möchte mein Fahrzeug in Zahlung geben und bin damit einverstanden, von der AutoScout24 GmbH E-Mails über den Verkauf meines Fahrzeugs zu erhalten.",
+    "classified.leasingmarkt.leadform.dataDisclaimer": "Mit dem Klick auf „E-Mail senden“ willige ich ein, dass die LeasingMarkt.de GmbH meine Nachricht vorübergehend speichert, an den Händler und ggf. dessen Kooperationspartner weiterleitet und bestimmte Leistungsparameter des Händlers zur Verbesserung des Kundenerlebnisses erfasst. Die LeasingMarkt.de GmbH verwendet die E-Mail-Adresse gemäß ihrer <a href=\"https://www.autoscout24.de/unternehmen/datenschutz/\" target=\"_blank\" rel=\"noreferrer\">Datenschutzrichtlinie</a>.\n\n<br /><br />Ich kann meine Einwilligung jederzeit <a href=\"mailto:widerspruch@autoscout24.de\" rel=\"noreferrer\">widerrufen</a>.",
+    "classified.leasingmarkt.leadform.termsDisclaimer": "Ich stimme den <a href=\"https://www.leasingmarkt.de/allgemeine-geschaeftsbedingungen/\" target=\"_blank\" rel=\"noreferrer\">AGB</a> und der <a href=\"https://www.leasingmarkt.de/datenschutz/\" target=\"_blank\" rel=\"noreferrer\">Datenschutzerklärung</a> der LeasingMarkt.de GmbH zu und bin mit der Verarbeitung, Nutzung, sowie der Weiterleitung meiner Daten an die LeasingMarkt.de GmbH sowie dem LeasingMarkt.de Partnerhändler {0} zwecks Kontaktaufnahme einverstanden.",
+    "detailPage.ev.batteryOwnership": "Batteriebesitz",
+    "detailPage.ev.chargingTimeFrom10To80": "Ladezeit von 10% bis 80%",
+    "detailPage.ev.electric": "Elektrisch",
+    "detailPage.ev.electricRange": "Elektrische Reichweite",
+    "detailPage.ev.electricRangePhev": "Elektrische Reichweite (EAER)",
+    "detailPage.ev.fastChargingFrom10To80": "Schnellladen 10%-80%",
+    "detailPage.ev.governmentBonus": "Umweltbonus",
+    "detailPage.ev.hybrid": "Hybrid",
+    "detailPage.ev.inCity": "innerorts",
+    "detailPage.ev.included": "Inklusive",
+    "detailPage.ev.priceAlreadyDiscounted": "Preis bereits rabattiert",
+    "detailPage.ev.rented": "Gemietet",
+    "detailPage.ev.upTo": "Bis",
+    "detailPage.ev.withoutBattery": "Nicht enthalten",
+    "detailPage.fraudReport.failureMessage": "Deine Nachricht konnte nicht verschickt werden.",
+    "detailPage.fraudReport.successMessage": "Deine Nachricht wurde erfolgreich verschickt.",
+    "detailPage.leasing.targetGroupBoth": "Privat/Gewerblich",
+    "detailPage.leasing.targetGroupBusiness": "Gewerblich",
+    "detailPage.leasing.targetGroupPrivate": "Privat",
+    "detailpage.NwlCheckoutCta.benefits.delivery": "Lieferung deutschlandweit",
+    "detailpage.NwlCheckoutCta.benefits.quality": "Geprüfte Qualität",
+    "detailpage.NwlCheckoutCta.benefits.warranty": "12 Monate Garantie",
+    "detailpage.NwlCheckoutCta.checkoutButton": "Zum Onlinekauf",
+    "detailpage.NwlCheckoutCta.headline": "Online kaufen von AutoScout24 Smyle",
+    "detailpage.NwlCheckoutCta.lightbox.benefits.delivery": "Deutschlandweite Lieferung",
+    "detailpage.NwlCheckoutCta.lightbox.benefits.insurance": "Zulassung & Versicherung (optional)",
+    "detailpage.NwlCheckoutCta.lightbox.benefits.payment": "Flexible Zahlungsarten",
+    "detailpage.NwlCheckoutCta.lightbox.benefits.quality": "Qualitätsprüfung vor Lieferung",
+    "detailpage.NwlCheckoutCta.lightbox.benefits.title": "Kaufe dieses Auto online von AutoScout24 Smyle und profitiere von einem umfangreichen Service-Paket.",
+    "detailpage.NwlCheckoutCta.lightbox.benefits.warranty": "12 Monate Garantie",
+    "detailpage.NwlCheckoutCta.lightbox.moreInfo": "Mehr erfahren",
+    "detailpage.NwlCheckoutCta.lightbox.step1": "Auf “Zum Onlinekauf” klicken",
+    "detailpage.NwlCheckoutCta.lightbox.step2": "Services auswählen",
+    "detailpage.NwlCheckoutCta.lightbox.step3": "€ 199,- anzahlen und Restbetrag nach Kaufbestätigung überweisen oder Auto bequem finanzieren",
+    "detailpage.NwlCheckoutCta.lightbox.step4": "Wunschauto fahrbereit vor die Haustüre geliefert bekommen. Die Lieferzeit dauert aktuell ca. 4-8 Wochen ab Kauf.",
+    "detailpage.NwlCheckoutCta.lightbox.stepsTitle": "So geht der Onlinekauf mit 14 Tage Widerrufsrecht:",
+    "detailpage.automatch.checkboxText": "Ich erlaube den Händlern dieser Fahrzeuge mich zu kontaktieren.",
+    "detailpage.automatch.text": "Meine Anfrage automatisch an weitere Händler mit ähnlichen Autos senden.",
+    "detailpage.automatch.title": "3 ähnliche Fahrzeuge gefunden",
+    "detailpage.automatch.tooltip": "{0} kontaktiert in den nächsten 24 Stunden bis zu 3 Händler, die ähnliche Autos wie dieses anbieten (Marke, Modell, Preis, Kilometerstand etc.). Damit dir diese Händler ihre Autos anbieten können, geben wir deine angegebenen  Kontaktdaten an die Händler weiter.",
+    "detailpage.b2b.leadform.defaultComment": "Hallo,\nich bin Autohändler und interessiere mich für dieses Fahrzeug. Ich habe noch ein paar Fragen und freue mich auf Ihre Rückmeldung.\n\nViele Grüße,",
+    "detailpage.b2b.leadform.emailLabel": "Ihre E-Mail-Adresse",
+    "detailpage.b2b.leadform.intro.body": "Nutzen Sie dieses Formular, um den Verkäufer zu kontaktieren, bevor Sie ein Angebot abgeben.",
+    "detailpage.b2b.leadform.intro.question": "Benötigen Sie zuerst weitere Informationen?",
+    "detailpage.b2b.leadform.makeOfferBanner": "Doch bereit, ein Angebot abzugeben?",
+    "detailpage.b2b.leadform.makeOfferBannerCta": "Angebot abgeben",
+    "detailpage.b2b.leadform.makeOfferBannerSuffix": "mit Secure Trading für einen sicheren Handel zwischen Händlern.",
+    "detailpage.b2b.leadform.messageHelper": "Haben Sie bereits konkrete Fragen? Ändern Sie dazu einfach die Standardnachricht.",
+    "detailpage.b2b.leadform.messageLabel": "Nachricht an den Verkäufer",
+    "detailpage.b2b.leadform.nameLabel": "Ihr Name",
+    "detailpage.b2b.leadform.phoneLabel": "Ihre Telefonnummer (optional)",
+    "detailpage.b2b.leadform.sendEmail": "E-Mail senden",
+    "detailpage.b2b.leadform.success.body": "Eine Kopie dieser Nachricht wurde an {0} gesendet.",
+    "detailpage.b2b.leadform.success.close": "Schließen",
+    "detailpage.b2b.leadform.success.gotIt": "Verstanden",
+    "detailpage.b2b.leadform.success.title": "Ihre Nachricht ist unterwegs!",
+    "detailpage.b2b.leadform.title": "Anbieter kontaktieren",
+    "detailpage.b2b.makeOffer": "Angebot abgeben",
+    "detailpage.b2b.offerThroughAutoproff": "Sie schließen Ihre Angebotsabgabe auf AutoProff ab und genießen alle Secure Trading-Vorteile.",
+    "detailpage.b2b.price.netSuffix": "Netto",
+    "detailpage.b2b.price.vatDeductible": "MwSt.",
+    "detailpage.b2b.price.vatMarginScheme": "diff. besteuert §25a UStG",
+    "detailpage.b2b.secureTrading.badge": "Secure Trading",
+    "detailpage.b2b.secureTrading.intro": "Kaufangebote für Secure-Trading-Fahrzeuge werden von der Angebotsabgabe bis zur Lieferung durch AutoProff unterstützt.",
+    "detailpage.b2b.secureTrading.managedLogistics.description": "Unterstützung bei der Abwicklung des internationalen Fahrzeugkaufs",
+    "detailpage.b2b.secureTrading.managedLogistics.title": "Transport & internationaler Service:",
+    "detailpage.b2b.secureTrading.poweredBy": "Powered by AutoProff, Teil der AutoScout24-Familie.",
+    "detailpage.b2b.secureTrading.safePayments.description": "Einfacher und sicherer Zahlungsprozess direkt über AutoProff",
+    "detailpage.b2b.secureTrading.safePayments.title": "Sichere Bezahlung:",
+    "detailpage.b2b.secureTrading.title": "Warum Secure Trading?",
+    "detailpage.b2b.secureTrading.verifiedDealers.description": "Von geprüften und vertrauenswürdigen Händlern kaufen",
+    "detailpage.b2b.secureTrading.verifiedDealers.title": "Verifizierte Händler:",
+    "detailpage.b2b.source": "Marktplatz",
+    "detailpage.backToList": "Zurück zur Fahrzeugliste",
+    "detailpage.basicDetails.availability": "Verfügbarkeit",
+    "detailpage.basicDetails.availabilityFrom": "Verfügbar ab",
+    "detailpage.basicDetails.availableInNDays": "in {0} Tagen ab Bestellung",
+    "detailpage.basicDetails.availableInOneDay": "in {0} Tag ab Bestellung",
+    "detailpage.basicDetails.bodyColor": "Außenfarbe",
+    "detailpage.basicDetails.bodyType": "Karosserieform",
+    "detailpage.basicDetails.driveTrain": "Antriebsart",
+    "detailpage.basicDetails.modelCode": "Schlüsselnummer",
+    "detailpage.basicDetails.numberOfDoors": "Türen",
+    "detailpage.basicDetails.numberOfSeats": "Sitzplätze",
+    "detailpage.basicDetails.offerReference": "Angebotsnummer",
+    "detailpage.basicDetails.offerType": "Zustand",
+    "detailpage.basicDetails.originalMarket": "Länderversion",
+    "detailpage.basicDetails.title": "Basisdaten",
+    "detailpage.basicDetails.upholsteryColor": "Farbe der Innenausstattung",
+    "detailpage.basicDetails.vehicleType": "Fahrzeugart",
+    "detailpage.basicDetails.warranty": "Garantie",
+    "detailpage.buywithconfidence.benefits.moreInfoLink": "Mehr erfahren",
+    "detailpage.buywithconfidence.carpasscopy": "Erhalten Sie sofort die komplette Dokumentation zu diesem Fahrzeug: Laufleistung, Emissionswerte, Zustand des Fahrzeugs... Alles auf einen Blick! Weitere Informationen finden Sie auf",
+    "detailpage.buywithconfidence.reports": "Erst prüfen. Dann entscheiden.",
+    "detailpage.buywithconfidence.title": "Mit Vertrauen kaufen",
+    "detailpage.buywithconfidence.warranty": "Garantien und Zertifizierungen",
+    "detailpage.colorAndUpholstery.bodyColor": "Außenfarbe",
+    "detailpage.colorAndUpholstery.bodyColorOriginal": "Farbe laut Hersteller",
+    "detailpage.colorAndUpholstery.paintType": "Lackierung",
+    "detailpage.colorAndUpholstery.title": "Farbe und Innenausstattung",
+    "detailpage.colorAndUpholstery.upholstery": "Innenausstattung",
+    "detailpage.colorAndUpholstery.upholsteryColor": "Farbe der Innenausstattung",
+    "detailpage.contact.speaks": "Spricht",
+    "detailpage.ctas.call": "Anrufen",
+    "detailpage.ctas.callSeller": "Anbieter anrufen",
+    "detailpage.ctas.email": "E-Mail",
+    "detailpage.ctas.leasingMarkt": "Leasing anfragen",
+    "detailpage.ctas.shownumber": "Nummer anzeigen",
+    "detailpage.dealer.customerSince": "Anbieter auf AutoScout24 seit {0}",
+    "detailpage.dealerRatings.accessibility": "Informationen zu Händlerbewertungen",
+    "detailpage.dealerRatings.rating": "Bewertung",
+    "detailpage.dealerRatings.ratings": "Bewertungen",
+    "detailpage.dealerRatings.recommendations": "Weiterempfehlungen",
+    "detailpage.dealerRatings.stars.five": "Sterne",
+    "detailpage.dealerRatings.stars.one": "Stern",
+    "detailpage.dealerRatings.stars.twoToFour": "Sterne",
+    "detailpage.dealerRatings.stars.zero": "Sterne",
+    "detailpage.dealerVoiceCall.assistantOfDealer": "Der digitale Assistent von {dealerName}",
+    "detailpage.dealerVoiceCall.defaultDealerName": "Ihrem Anbieter",
+    "detailpage.dealerVoiceCall.endCall": "Auflegen",
+    "detailpage.dealerVoiceCall.languageHint": "Sprich einfach in deiner Sprache.",
+    "detailpage.dealerVoiceCall.status.connected": "Verbunden",
+    "detailpage.dealerVoiceCall.status.ending": "Anruf wird beendet",
+    "detailpage.dealerVoiceCall.status.error": "Anruf nicht möglich",
+    "detailpage.dealerVoiceCall.status.sent": "Anruf beendet",
+    "detailpage.dealerVoiceCall.status.starting": "Verbindung wird aufgebaut",
+    "detailpage.dealerclassifieds.title": "Weitere Fahrzeuge des Anbieters",
+    "detailpage.energyDetails.co2Costs": "Mögliche CO₂-Kosten über die nächsten 10 Jahre (15.000 km/Jahr)",
+    "detailpage.energyDetails.co2efficiency": "CO₂-Effizienz",
+    "detailpage.energyDetails.co2emissions": "CO₂-Emissionen",
+    "detailpage.energyDetails.co2emissions.graph": "CO₂-Emissionsdiagramm mit einer Skala von 10 Stufen von A+ (beste) bis G (schlechteste)",
+    "detailpage.energyDetails.consumptionCosts": "Energiekosten bei 15.000 km Jahresfahrleistung",
+    "detailpage.energyDetails.consumptionDischarged": "Kraftstoffverbrauch bei entladener Batterie",
+    "detailpage.energyDetails.efficiencyClassDescription": "Auf der Grundlage der gemessenen CO₂-Emissionen unter Berücksichtigung der Masse des Fahrzeugs ermittelt.",
+    "detailpage.energyDetails.electricConsumption": "Stromverbrauch",
+    "detailpage.energyDetails.electricConsumptionPhev": "Stromverbrauch bei rein elektrischem Antrieb",
+    "detailpage.energyDetails.electricityPrice": "Strompreis",
+    "detailpage.energyDetails.emissionsClass": "Schadstoffklasse",
+    "detailpage.energyDetails.energyConsumption": "Energieverbrauch",
+    "detailpage.energyDetails.energyEfficiencyClass": "Energieeffizienzklasse",
+    "detailpage.energyDetails.enviromentalBadge": "Umweltplakette",
+    "detailpage.energyDetails.fuel": "Kraftstoff",
+    "detailpage.energyDetails.fuelConsumption": "Kraftstoffverbrauch",
+    "detailpage.energyDetails.fuelPrice": "Kraftstoffpreis",
+    "detailpage.energyDetails.otherFuels": "Anderer Energieträger",
+    "detailpage.energyDetails.particulateFilter": "Partikelfilter",
+    "detailpage.energyDetails.title": "Energieverbrauch",
+    "detailpage.energyDetails.vehicleTax": "Kraftfahrzeugsteuer",
+    "detailpage.equipment.comfort": "Komfort",
+    "detailpage.equipment.entertainmentAndMedia": "Unterhaltung/Media",
+    "detailpage.equipment.extras": "Extras",
+    "detailpage.equipment.safety": "Sicherheit",
+    "detailpage.equipment.title": "Ausstattung",
+    "detailpage.error.title": "Angebote bei AutoScout24",
+    "detailpage.fraudReport.link": "Inserat melden",
+    "detailpage.fuelcostscalculator.costs.currency": "€ ",
+    "detailpage.fuelcostscalculator.costs.title": "Deine voraussichtlichen Kosten pro Jahr:",
+    "detailpage.fuelcostscalculator.mileage.input.placeholder": "0 km/Jahr",
+    "detailpage.fuelcostscalculator.mileage.title": "Wie viele Kilometer fährst du durchschnittlich im Jahr?",
+    "detailpage.fuelcostscalculator.terms": "Wir berechnen die Kosten basierend auf dem kombinierten Verbrauch und dem durchschnittlichen Kraftstoffpreis der letzten\n6 Monate. \nDie voraussichtlichen Kosten sind lediglich eine Schätzung, die dich bei deiner Kaufentscheidung unterstützen kann.",
+    "detailpage.fuelcostscalculator.title": "Spritkosten berechnen",
+    "detailpage.gonePage.moreOfThese": "Weitere {0}",
+    "detailpage.gonePage.newSearch": "Neue Suche starten",
+    "detailpage.gonePage.title": "Dieses Fahrzeug ist leider nicht mehr verfügbar.",
+    "detailpage.insurance.slice.buttontext": "Jetzt Versicherungen vergleichen",
+    "detailpage.integrations.check24.label": "Kfz-Versicherungvergleich",
+    "detailpage.integrations.edf.label": "Finanzierungsoption",
+    "detailpage.integrations.financeboostplus.label": "Finanzierungsoption",
+    "detailpage.integrations.financeboostpreapproval.label": "Finanzierungsoption",
+    "detailpage.integrations.finanzcheck.label": "Autokreditvergleich",
+    "detailpage.integrations.santandergermany.label": "Autokreditvergleich",
+    "detailpage.leadform.emailError": "Bitte gib eine gültige E-Mail ein.",
+    "detailpage.leadform.emailLabel": "Deine E-Mail",
+    "detailpage.leadform.emailPlaceholder": "z.B. max.mustermann@beispiel.de",
+    "detailpage.leadform.firstNameError": "Bitte gib deinen Vornamen ein.",
+    "detailpage.leadform.firstNameLabel": "Dein Vorname",
+    "detailpage.leadform.firstNamePlaceholder": "z.B. Max",
+    "detailpage.leadform.gender.female": "Frau",
+    "detailpage.leadform.gender.male": "Herr",
+    "detailpage.leadform.lastNameError": "Bitte gib deinen Nachnamen ein.",
+    "detailpage.leadform.lastNameLabel": "Dein Nachname",
+    "detailpage.leadform.lastNamePlaceholder": "z.B. Mustermann",
+    "detailpage.leadform.lm.automatch.as24.checkboxText": "Ich erlaube einem Händler von LeasingMarkt.de, mich zum Leasing eines ähnlichen Autos zu kontaktieren.",
+    "detailpage.leadform.lm.automatch.as24.gender": "Wie möchtest du angesprochen werden?",
+    "detailpage.leadform.lm.automatch.as24.phoneLabel": "Telefonnummer für den Leasinghändler (Pflichtfeld)",
+    "detailpage.leadform.lm.automatch.as24.title": "Lease ein ähnliches Auto ab {0}/Monat",
+    "detailpage.leadform.lm.automatch.checkboxText": "Ich erlaube dem Händler, mich zu kontaktieren.",
+    "detailpage.leadform.lm.automatch.informationLabel": "Informationen zu Ähnliches Fahrzeug gefunden",
+    "detailpage.leadform.lm.automatch.title": "Ähnliches Fahrzeug gefunden",
+    "detailpage.leadform.lm.automatch.tooltip": "LeasingMarkt.de vermittelt Ihre Anfrage zusätzlich an einen Händler mit einem ähnlichen Fahrzeug (Marke, Modell, Rate, Laufzeit, Kilometerleistung etc.). Damit der Händler Sie kontaktieren kann, übermitteln wir Ihre Kontaktdaten an diesen Händler.",
+    "detailpage.leadform.lm.messageHtmlError": "Bitte entferne alle Formatierungen und gib deine Nachricht als reinen Text ein.",
+    "detailpage.leadform.lm.messageTooLongError": "Deine Nachricht darf höchstens 3.000 Zeichen lang sein.",
+    "detailpage.leadform.lm.zipcodeInvalid": "Bitte geben Sie eine gültige Postleitzahl ein",
+    "detailpage.leadform.lm.zipcodeLabel": "Postleitzahl",
+    "detailpage.leadform.lm.zipcodeRequired": "Ihre Postleitzahl muss ausgefüllt werden",
+    "detailpage.leadform.messageError": "Bitte gib eine Nachricht ein.",
+    "detailpage.leadform.messageLabel": "Deine Nachricht",
+    "detailpage.leadform.messageMaxLengthError": "Die Nachricht ist zu lang.",
+    "detailpage.leadform.nameLabel": "Dein Name",
+    "detailpage.leadform.namePlaceholder": "z.B. Max Mustermann",
+    "detailpage.leadform.phoneLabel": "Deine Telefonnummer (optional)",
+    "detailpage.leadform.phoneLabel.text": "Damit der Verkäufer deine Fragen schneller beantworten kann.",
+    "detailpage.leadform.phoneNumberError": "Bitte gib eine gültige Telefonnummer ein.",
+    "detailpage.leadform.phoneNumberError.filled": "Bitte gib deine Telefonnummer ein.",
+    "detailpage.leadform.phonePlaceholder": "z.B. +49 1234 5678910",
+    "detailpage.leadform.sendEmail": "E-Mail senden",
+    "detailpage.leadform.senderError": "Bitte gib deinen Namen ein.",
+    "detailpage.leadfriction.message": "Dieses Fahrzeug ist stark nachgefragt und möglicherweise bereits verkauft. Möchtest du trotzdem den Verkäufer kontaktieren?",
+    "detailpage.leadfriction.sendemailCTA": "Ja, E-Mail senden",
+    "detailpage.leasing.additionalInformation": "Zusätzliche Informationen",
+    "detailpage.leasing.available": "Verfügbar",
+    "detailpage.leasing.availableNow": "Sofort verfügbar",
+    "detailpage.leasing.benefits.bestPrice": "Top-Preis",
+    "detailpage.leasing.benefits.certifiedCarDealers": "Geprüfte Autohändler",
+    "detailpage.leasing.benefits.favourableLeasingRates": "Zu günstigen Leasingraten",
+    "detailpage.leasing.benefits.forPrivateAndBusinessCustomers": "Für Privat- & Gewerbekunden",
+    "detailpage.leasing.benefits.latestModelsFromAllBrands": "Aktuelle Modelle – neu & gebraucht",
+    "detailpage.leasing.configurator.combined": "Passen Sie Ihr Angebot an",
+    "detailpage.leasing.configurator.downPayment": "Anzahlung",
+    "detailpage.leasing.configurator.duration": "Vertragslaufzeit",
+    "detailpage.leasing.configurator.mileage": "Fahrleistung pro Jahr",
+    "detailpage.leasing.configurator.oneTimePayment": "Sonderzahlung",
+    "detailpage.leasing.configurator.title": "Passen Sie Ihr Angebot an",
+    "detailpage.leasing.contractType": "Vertragsart",
+    "detailpage.leasing.debitInterest": "Sollzins geb. p.a.",
+    "detailpage.leasing.deposit": "Anzahlung",
+    "detailpage.leasing.duration": "Laufzeit",
+    "detailpage.leasing.effectiveInterestRate": "Effektiver Jahreszins",
+    "detailpage.leasing.enquiry": "Leasing anfragen",
+    "detailpage.leasing.estimatedPrice.description": "Leasingrate ist ein Schätzwert basierend auf vergleichbaren Angeboten für dieses Modell. Kontaktiere den Anbieter, um ein individuelles Angebot zu erhalten.",
+    "detailpage.leasing.finalInstallment": "Schlussrate",
+    "detailpage.leasing.generalData": "Allgemeine Daten",
+    "detailpage.leasing.individual": "Individuell: Ganz nach deinen Wünschen.",
+    "detailpage.leasing.inexpensive": "Günstig: Leasing rechnet sich.",
+    "detailpage.leasing.leasingBenefits": "Vorteile für Leasing im Überblick",
+    "detailpage.leasing.leasingFactor": "Leasingfaktor",
+    "detailpage.leasing.loanBrokerage": "Kreditvermittlung durch",
+    "detailpage.leasing.mileage": "Fahrleistung",
+    "detailpage.leasing.monthlyCosts": "Monatliche Kosten",
+    "detailpage.leasing.monthlyInstallment": "Monatliche Rate",
+    "detailpage.leasing.moreKmCosts": "Mehr-km Kosten",
+    "detailpage.leasing.moreLeasingDetails": "Mehr Leasing-Details",
+    "detailpage.leasing.netLoan": "Nettodarlehen",
+    "detailpage.leasing.noLeasingPrice.description": "Die meisten Modelle, ob neu oder gebraucht, sind auch im Leasing verfügbar. Du möchtest dieses Auto leasen? Kontaktiere den Anbieter, um mehr Details zu erfahren.",
+    "detailpage.leasing.oneTimeCosts": "Einmalige Kosten",
+    "detailpage.leasing.onlyAvailableAsLease": "Nur als Leasing verfügbar",
+    "detailpage.leasing.popupText": "Das angezeigte Fahrzeug ist ein Angebot von LeasingMarkt.de, dem Leasing-Experten der AutoScout24-Familie. Zusammen bieten wir dir das größte Online-Leasing-Angebot in Deutschland!",
+    "detailpage.leasing.reducedKmPayment": "Minder-km Vergütung",
+    "detailpage.leasing.safe": "Sicher: Schon im Voraus planen.",
+    "detailpage.leasing.targetGroup": "Zielgruppe",
+    "detailpage.leasing.tip.headline": "TIPP",
+    "detailpage.leasing.tip.text": "Diese Rechnung ist beispielhaft - Du kannst mit dem Händler deine Wunschrate besprechen und ein individuelles Leasingangebot vereinbaren.",
+    "detailpage.leasing.title": "Exclusives Leasingangebot von",
+    "detailpage.leasing.total": "Gesamt, einmalig",
+    "detailpage.leasing.totalLeaseAmount": "Leasinggesamtbetrag",
+    "detailpage.leasing.whyLease": "Warum Leasing",
+    "detailpage.leasing.whyLeaseText": "Geld sparen und flexibel bleiben: Profitiere von günstigen Monatsraten bei frei wählbarer Vertragslaufzeit. Du zahlst nur für die Nutzung des Autos.",
+    "detailpage.listingHistory.accidentstatus": "Fahrzeugzustand",
+    "detailpage.listingHistory.fullServiceHistory": "Scheckheftgepflegt",
+    "detailpage.listingHistory.generalInspection": "HU",
+    "detailpage.listingHistory.hadAccident": "Unfallfahrzeug",
+    "detailpage.listingHistory.lastBeltServiceDate": "Letzter Zahnriemenwechsel",
+    "detailpage.listingHistory.lastServiceDate": "Letzte Inspektion",
+    "detailpage.listingHistory.nonSmokingVehicle": "Nichtraucherfahrzeug",
+    "detailpage.listingHistory.previousOwners": "Fahrzeughalter",
+    "detailpage.listingHistory.taxiOrRental": "Taxi oder Mietwagen",
+    "detailpage.listingHistory.title": "Fahrzeughistorie",
+    "detailpage.lmleadform.emailLabel": "Deine E-Mail",
+    "detailpage.lmleadform.gender": "Deine Anrede",
+    "detailpage.lmleadform.phoneLabel": "Deine Telefonnummer",
+    "detailpage.meta.description": "Finde jetzt deinen {0} {1} {2} in {3}: {4} | {5} | {6} | {7} | {8} - Bei Autoscout24, dem europaweit größten Online-Automarkt.\n",
+    "detailpage.meta.description.europeanLeader": "– Bei AutoScout24, dem europaweit größten Online-Automarkt.",
+    "detailpage.meta.description.findyour": "Finde jetzt deinen",
+    "detailpage.meta.title": "{0} {1} {2} in {3} {4} in {5} für {6}",
+    "detailpage.meta.title.ot_used": "{0} {1} {2} in {3} {4} in {5} für {6}",
+    "detailpage.notification.acceptTermsAndConditions": "Bitte stimme den AGB und der Datenschutzerklärung zu.",
+    "detailpage.notification.addedToFavorites": "Das Fahrzeug wurde zum Merkzettel hinzugefügt.",
+    "detailpage.notification.confirmTradeIn": "Bitte bestätige, dass du ein Fahrzeug für die Inzahlungnahme besitzt.",
+    "detailpage.notification.leadFormFailure": "Deine Nachricht konnte nicht verschickt werden.",
+    "detailpage.notification.leadFormSuccess": "Deine Nachricht wurde erfolgreich verschickt.",
+    "detailpage.notification.removedFromFavorites": "Das Fahrzeug wurde vom Merkzettel entfernt.",
+    "detailpage.overview.mileage": "Kilometerstand",
+    "detailpage.overview.seller": "Verkäufer",
+    "detailpage.pagination.next": "Nächstes",
+    "detailpage.pagination.prev": "Vorheriges",
+    "detailpage.popularity.section.body": "um Interaktionen und Favoriten zu sehen",
+    "detailpage.popularity.section.title": "Beliebtheit",
+    "detailpage.popularity.statistics.favorites": "Favoriten",
+    "detailpage.popularity.statistics.interaction": "Interaktionen",
+    "detailpage.popularity.statistics.login_text": "Registriere oder melde dich an,",
+    "detailpage.price.conditionalBadge.label": "Bedingter Preis",
+    "detailpage.price.conditionalBadge.tooltip": "Der angegebene Preis kann an spezifische Bedingungen des Verkäufers gebunden sein. Alle Details findest du in der Fahrzeugbeschreibung des Inserats.",
+    "detailpage.priceEvaluation.description": "Die Preisbewertung gibt Aufschluss über das Preis-Leistungs-Verhältnis eines Angebots verglichen mit ähnlichen Fahrzeugmodellen, die innerhalb der letzten 14 Monate inseriert wurden. Die Marktpreis-Berechnung basiert auf einem intelligenten Algorithmus, in den über 10 Mio. Datensätze und mehr als 70 Kriterien einfließen. Generell gehen wir bei allen Angeboten von einem guten Fahrzeug-Zustand aus.",
+    "detailpage.priceEvaluation.expensivePrice": "Hoher Preis",
+    "detailpage.priceEvaluation.explanation.this": "diesen",
+    "detailpage.priceEvaluation.explanation.thisClassified": "dieses Auto",
+    "detailpage.priceEvaluation.explanation.title": "Preisbewertung für",
+    "detailpage.priceEvaluation.fairPrice": "Fairer Preis",
+    "detailpage.priceEvaluation.fairPrice.new": "Fairer Preis",
+    "detailpage.priceEvaluation.goodPrice": "Guter Preis",
+    "detailpage.priceEvaluation.goodPrice.new": "Guter Preis",
+    "detailpage.priceEvaluation.linkDescription": "Informationen zur Preisbewertung",
+    "detailpage.priceEvaluation.somewhatExpensivePrice": "Erhöhter Preis",
+    "detailpage.priceEvaluation.title": "Preisbewertung",
+    "detailpage.priceEvaluation.tooltip.label": "Dieses Angebot",
+    "detailpage.priceEvaluation.veryGoodPrice": "Sehr guter Preis",
+    "detailpage.priceEvaluation.veryGoodPrice.new": "Sehr guter Preis",
+    "detailpage.recommendations.co2emissions": "CO2-Emissionen",
+    "detailpage.recommendations.title": "Ähnliche Fahrzeuge",
+    "detailpage.safetrade.banner.infoLabel": "Mehr über SafeTrade",
+    "detailpage.safetrade.banner.text": "Noch sicherer mit SafeTrade bezahlen",
+    "detailpage.safetrade.modal.buyerLabel": "Für Käufer:",
+    "detailpage.safetrade.modal.buyerText": "Du hast volle Sicherheit bei deinem Kauf. Deine Zahlung wird sicher verwahrt, bis du das Fahrzeug erfolgreich erhalten und bestätigt hast. Wird die Transaktion abgebrochen, wird deine Zahlung sicher zurückerstattet.",
+    "detailpage.safetrade.modal.costsCap": "Die Gebühr ist auf 100 € begrenzt.",
+    "detailpage.safetrade.modal.costsFee": "Es wird eine pauschale Gebühr von 0,5 % des finalen Verkaufspreises erhoben.",
+    "detailpage.safetrade.modal.costsIntro": "AutoScout24 erhebt eine kleine Gebühr, um Käufern und Verkäufern während der Transaktion maximale Sicherheit und Schutz zu bieten. Dabei setzen wir auf ein einfaches und transparentes Preismodell:",
+    "detailpage.safetrade.modal.costsMin": "Es gilt eine Mindestgebühr von 10 €.",
+    "detailpage.safetrade.modal.costsPayer": "Standardmäßig zahlt der Käufer die Gebühr.",
+    "detailpage.safetrade.modal.costsSellerOption": "Der Verkäufer kann jedoch entscheiden, die Kosten zu übernehmen oder während der Verhandlung zu teilen.",
+    "detailpage.safetrade.modal.costsTitle": "Kosten",
+    "detailpage.safetrade.modal.fairTransaction": "SafeTrade bietet beiden Seiten die faire, sichere und transparente Fahrzeugtransaktion, die du von AutoScout24 erwartest.",
+    "detailpage.safetrade.modal.howItWorksTitle": "So funktioniert SafeTrade:",
+    "detailpage.safetrade.modal.importantPoint1": "Nur Fahrzeuge, die auf AutoScout24 inseriert sind, können SafeTrade nutzen.",
+    "detailpage.safetrade.modal.importantPoint2": "Fahrzeuge, die außerhalb der Plattform verkauft werden, können nicht über SafeTrade abgewickelt werden.",
+    "detailpage.safetrade.modal.importantPoint3": "Zahlungen werden sicher verwahrt, bis du die erfolgreiche Fahrzeugübergabe bestätigst.",
+    "detailpage.safetrade.modal.importantPoint4": "Wird eine Transaktion abgebrochen, wird deine Zahlung innerhalb von 24 Stunden zurückerstattet.",
+    "detailpage.safetrade.modal.importantTitle": "Wichtig zu wissen zu AutoScout24-SafeTrade",
+    "detailpage.safetrade.modal.intro": "Der AutoScout24-SafeTrade-Prozess ermöglicht es dir, dein Traumfahrzeug mit voller Sicherheit zu kaufen, denn deine Sicherheit hat für uns oberste Priorität. SafeTrade ist der sicherste Weg, um auf AutoScout24 zu kaufen: Deine Zahlung wird geschützt und finanzielle Risiken sowie Betrug werden minimiert.",
+    "detailpage.safetrade.modal.poweredByText": "AutoScout24 SafeTrade wird von <a href=\"https://payproff.com/en/about-us/\" target=\"_blank\" rel=\"noopener noreferrer\">PayProff A/S</a>, unserem regulierten Zahlungspartner, bereitgestellt. PayProff A/S ist von der <a href=\"https://virksomhedsregister.finanstilsynet.dk/virksomhed-under-tilsyn-en.html?v=30F336FD-6CE2-EC11-A2DB-005056907186\" target=\"_blank\" rel=\"noopener noreferrer\">dänischen Finanzaufsicht (DFSA) lizenziert</a>. Als neutraler Dritter unterstützt PayProff die sichere Zahlungsabwicklung und stellt sicher, dass die Transaktion von Anfang bis Ende geschützt ist.",
+    "detailpage.safetrade.modal.poweredByTitle": "Powered by PayProff",
+    "detailpage.safetrade.modal.securityText": "Zu deinem Schutz solltest du immer darauf achten, dass Transaktions-E-Mails von einer offiziellen @autoscout24.com-Adresse stammen. Der Verkäufer kann den Prozess starten, aber die formelle Einladung und die Zahlungsanweisungen kommen ausschließlich von uns.",
+    "detailpage.safetrade.modal.securityTitle": "Wichtiger Sicherheitshinweis",
+    "detailpage.safetrade.modal.sellerLabel": "Für Verkäufer:",
+    "detailpage.safetrade.modal.sellerText": "Der vollständige Kaufbetrag ist vor der Fahrzeugübergabe im SafeTrade-Konto gesichert und sichtbar.",
+    "detailpage.safetrade.modal.step1": "Einige dich mit dem Verkäufer auf den Kauf.",
+    "detailpage.safetrade.modal.step2": "Teile dem Verkäufer mit, dass du die Transaktion über SafeTrade abwickeln möchtest.",
+    "detailpage.safetrade.modal.step3": "Der Verkäufer startet den Prozess in seinem Konto.",
+    "detailpage.safetrade.modal.step4": "Du erhältst eine offizielle Einladungs-E-Mail direkt von AutoScout24.",
+    "detailpage.safetrade.modal.step5": "Bestätige deine Angaben und deine Identität im SafeTrade-Portal.",
+    "detailpage.safetrade.modal.step6": "Akzeptiere die Zahlung und überweise den Betrag auf das sichere SafeTrade-Konto.",
+    "detailpage.safetrade.modal.step7": "Bestätige die Fahrzeugübergabe, sobald du das Auto erhalten hast.",
+    "detailpage.safetrade.modal.step8": "Die Zahlung wird erst nach deiner Bestätigung an den Verkäufer freigegeben.",
+    "detailpage.safetrade.modal.title": "AutoScout24 SafeTrade: Sichere Zahlung bis zur Fahrzeugübergabe",
+    "detailpage.sellerNotes.title": "Fahrzeugbeschreibung",
+    "detailpage.sellingingress.description": "Inseriere dein Auto oder verkaufe es an einen AutoScout24-Partner",
+    "detailpage.sellingingress.link": "https://www.autoscout24.de/auto-verkaufen/?genlnk=detail-page&genlnkorigin=de-selling-ingress",
+    "detailpage.sellingingress.moreInfo": "Mehr zum Autoverkauf",
+    "detailpage.sellingingress.question": "Hast du ein Auto zu verkaufen?",
+    "detailpage.sellingingress.sellNow": "Jetzt verkaufen",
+    "detailpage.sellingingress.subtitle": "Erst das aktuelle Auto verkaufen?",
+    "detailpage.sellingingress.title": "Autoverkauf",
+    "detailpage.seolinks.anchor.make.used": "Gebrauchtwagen",
+    "detailpage.seolinks.anchor.model.used": "gebraucht",
+    "detailpage.seolinks.groupnames.moreDetails": "Mehr Details",
+    "detailpage.seolinks.groupnames.offers": "Angebote",
+    "detailpage.seolinks.groupnames.similarModels": "Alternative Modelle",
+    "detailpage.shared.axles": "Achsen",
+    "detailpage.shared.beds": "Betten",
+    "detailpage.shared.contactSeller": "Anbieter kontaktieren",
+    "detailpage.shared.contractSection": "Weniger anzeigen",
+    "detailpage.shared.deliveryInGermany": "Lieferung deutschlandweit",
+    "detailpage.shared.expandSection": "Mehr anzeigen",
+    "detailpage.shared.firstRegistration": "Erstzulassung",
+    "detailpage.shared.firstRegistrationPlaceholder": "Jahr",
+    "detailpage.shared.for": "für",
+    "detailpage.shared.fuel": "Kraftstoff",
+    "detailpage.shared.grossWeight": "zul. Gesamtgewicht",
+    "detailpage.shared.hasCarRegistration": "Pkw Zulassung",
+    "detailpage.shared.makePlaceholder": "Bitte wählen",
+    "detailpage.shared.message": "Nachricht",
+    "detailpage.shared.mileage": "Kilometerstand",
+    "detailpage.shared.mileagePlaceholder": "Bitte eingeben",
+    "detailpage.shared.monthly": "mtl.",
+    "detailpage.shared.power": "Leistung",
+    "detailpage.shared.priceNegotiable": "Verhandlungsbasis",
+    "detailpage.shared.prodctionDate": "Baujahr",
+    "detailpage.shared.requiredFields": "Pflichtfelder",
+    "detailpage.shared.sellerType.dealer": "Händler",
+    "detailpage.shared.sellerType.onlineDealer": "Online-Händler",
+    "detailpage.shared.sendEmail": "E-Mail senden",
+    "detailpage.shared.transmissionType": "Getriebe",
+    "detailpage.shared.writeEmail": "E-Mail schreiben",
+    "detailpage.shared.writeMessage": "Nachricht schreiben",
+    "detailpage.slice.finance.calculator.months": "Monate",
+    "detailpage.slice.finance.calculator.price": "Kaufen",
+    "detailpage.slice.finance.dealer": "Exklusives Finanzierungsangebot von",
+    "detailpage.slice.finance.edf.cta": "Finanzierung unverbindlich anfragen",
+    "detailpage.slice.finance.edf.disclaimer": "Kreditvermittlung durch",
+    "detailpage.slice.finance.edf.rate": "Finanzierung anfragen",
+    "detailpage.slice.finance.financeboost.cta": "Finanzierung berechnen",
+    "detailpage.slice.finance.financeboost.disclaimer": "{0}・2/3 aller Kunden erhalten {1} eff. Jahreszins・{2} fester Sollzins p.a.・Gesamtbetrag {3}・Nettodarlehen {4}・{5} Raten・mtl. {6}",
+    "detailpage.slice.finance.financeboost.disclaimer.baloon": "・mit einer Schlussrate von {0}",
+    "detailpage.slice.finance.financeboost.from": "ab",
+    "detailpage.slice.finance.financeboost.imprint": "・Weitere Informationen findest du im",
+    "detailpage.slice.finance.financeboost.imprint.cta": "Impressum des Händlers",
+    "detailpage.slice.finance.financeboost.interest": "bei {0} eff. Jahreszins",
+    "detailpage.slice.finance.financeboost.month": "Monate",
+    "detailpage.slice.finance.financeboost.rate": "Finanzierung berechnen",
+    "detailpage.slice.finance.financeboost.title": "Händlerfinanzierung",
+    "detailpage.slice.finance.financeboostplus.cta": "Finanzierung berechnen",
+    "detailpage.slice.finance.financeboostplus.disclaimer": "Kreditvermittlung durch",
+    "detailpage.slice.finance.financeboostplus.rate": "Finanzierung berechnen",
+    "detailpage.slice.finance.financeboostpreapproval.cta": "Finanzierung berechnen",
+    "detailpage.slice.finance.financeboostpreapproval.rate": "mtl. finanzieren",
+    "detailpage.slice.finance.finanzcheck.cta": "Jetzt vergleichen",
+    "detailpage.slice.finance.finanzcheck.rate": "Autokredit vergleichen",
+    "detailpage.slice.finance.from": "ab",
+    "detailpage.slice.finance.loanCompare.duration": "Laufzeit",
+    "detailpage.slice.finance.loanCompare.finanzcheck.amount": "Kreditbetrag",
+    "detailpage.slice.finance.loanCompare.procheck24.amount": "Anzahlung",
+    "detailpage.slice.finance.loanCompare.procheck24.downpayment.err.max": "Mit dieser Anzahlung überschreitest du das max. Kreditvolumen von € 150.000,-.",
+    "detailpage.slice.finance.loanCompare.procheck24.downpayment.err.min": "Das Kreditvolumen muss mindestens € 500,- betragen.",
+    "detailpage.slice.finance.loanCompare.title": "Dein Autokreditvergleich",
+    "detailpage.slice.finance.lowestInterestTag.annualInterestRate": "Jahreszins",
+    "detailpage.slice.finance.lowestInterestTag.topInterestRate": "Top Zins",
+    "detailpage.slice.finance.monthlyFinance": "mtl. finanzieren",
+    "detailpage.slice.finance.monthlyInsurance": "mtl. versichern",
+    "detailpage.slice.finance.procheck24.cta": "Jetzt vergleichen",
+    "detailpage.slice.finance.procheck24.downPayment.errMsg": "Die Anzahlung ist höher als der Kaufpreis.",
+    "detailpage.slice.finance.procheck24.rate": "monatlich finanzieren",
+    "detailpage.slice.finance.santandergermany.cta": "Finanzierung berechnen",
+    "detailpage.slice.finance.santandergermany.rate": "Finanzierung berechnen",
+    "detailpage.slice.finance.tipp.headline": "TIPP",
+    "detailpage.slice.finance.tipp.text": "Diese Rechnung ist beispielhaft - Sie können mit dem Händler Ihre Wunschrate besprechen und eine individuelle. Finanzierung vereinbaren.",
+    "detailpage.slice.finance.tipp.text.invite": " ",
+    "detailpage.slice.finance.title": "Finanzierung",
+    "detailpage.slice.finanzcheck.edf.cta": "Finanzierung unverbindlich anfragen",
+    "detailpage.slice.insurance.cta": "Jetzt vergleichen",
+    "detailpage.slice.insurance.cta.fallback.moto": "Versicherung vergleichen",
+    "detailpage.slice.insurance.cta.fallback.new": "Kfz-Versicherung vergleichen",
+    "detailpage.slice.insurance.from": "ab",
+    "detailpage.slice.insurance.highlights.headline": "Kfz-Versicherung vergleichen",
+    "detailpage.slice.insurance.highlights.headline.new": "NEU 28 Tage bequem versichert mit",
+    "detailpage.slice.insurance.highlights.subtitle": "Versicherungsbeispiele",
+    "detailpage.slice.insurance.title": "Versicherung",
+    "detailpage.slice.integrations.check24.variation.cta.fallback1": "1. Daten eingeben",
+    "detailpage.slice.integrations.check24.variation.cta.fallback1.Variation1": "Bis zu € 850 bei der \nKfz-Versicherung sparen",
+    "detailpage.slice.integrations.check24.variation.cta.fallback1.Variation2": "Daten eingeben & Vergleichsergebnis erhalten",
+    "detailpage.slice.integrations.check24.variation.cta.fallback1.new": "1. Daten eingeben & Vergleichsergebnis erhalten",
+    "detailpage.slice.integrations.check24.variation.cta.fallback2": "2. Tarif finden",
+    "detailpage.slice.integrations.check24.variation.cta.fallback2.Variation1": "Über 330 Tarife vergleichen & den passenden Tarif finden",
+    "detailpage.slice.integrations.check24.variation.cta.fallback2.Variation2": "Angebote vergleichen & passenden Tarif finden",
+    "detailpage.slice.integrations.check24.variation.cta.fallback2.new": "2. Angebote vergleichen & passenden Tarif finden",
+    "detailpage.slice.integrations.check24.variation.cta.fallback3": "3. Direkt online abschließen",
+    "detailpage.slice.integrations.check24.variation.cta.fallback3.Variation1": "Bestes \nVergleichsportal für Kfz-Versicherungen in Deutschland",
+    "detailpage.slice.integrations.check24.variation.cta.fallback3.Variation2": "Direkt online abschließen & eVB für die Zulassung erhalten",
+    "detailpage.slice.integrations.check24.variation.cta.fallback3.new": "3. Direkt online abschließen & eVB für die Zulassung erhalten",
+    "detailpage.slice.integrations.check24.variation.thumbnail.make.model": "Diesen {0} {1} jetzt versichern?",
+    "detailpage.smyle.contactUs.justCallUsAt": "Ruf uns einfach an unter:",
+    "detailpage.smyle.contactUs.message": "Hallo, mein Name ist Jo und freu mich dir bei deinen Fragen weiterhelfen zu dürfen!",
+    "detailpage.smyle.contactUs.phoneNumber": "+49 (0) 89 444 563 800",
+    "detailpage.smyle.contactUs.sendQuestion": "Frage schicken",
+    "detailpage.smyle.contactUs.sendQuestionMessage": "Oder schicke uns deine Frage und lass uns wissen, wie wir dich kontaktieren dürfen.",
+    "detailpage.smyle.contactUs.title": "So erreichst du unsere smyle Online-Autokauf Experten ",
+    "detailpage.smyle.contactUs.workingHours": "Mo–Fr von 09:00 bis 19:00 Uhr und Sa von 09:00 bis 15:00 Uhr. ",
+    "detailpage.smyle.leadForm.acceptDisclaimer": "Ich möchte auf meine Interessen zugeschnittene Angebote und Neuigkeiten der AutoScout24 GmbH und AutoScout24 smyle GmbH per E-Mail erhalten. Ich kann diese <a href=\"https://www.autoscout24.de/unternehmen/werbeeinwilligung/\" target=\"_blank\">Einwilligung</a> jederzeit mit Wirkung für die Zukunft widerrufen.",
+    "detailpage.smyle.leadForm.confirmation.emailConfirmation": "Wir antworten Ihnen spätestens innerhalb des nächsten Werktags auf Ihre Frage und freuen uns Ihnen weiterhelfen zu dürfen.",
+    "detailpage.smyle.leadForm.confirmation.generalFormConfirmation": "Vielen Dank für Ihre Anfrage zu AutoScout24 smyle.",
+    "detailpage.smyle.leadForm.confirmation.period": "Zeitraum: ",
+    "detailpage.smyle.leadForm.confirmation.weAreHappyToHelp": "Wir freuen uns, Ihnen bei Ihren Fragen helfen zu dürfen und rufen Sie wie gewünscht an:",
+    "detailpage.smyle.leadForm.confirmation.yourQuestion": "Ihre Frage: ",
+    "detailpage.smyle.leadForm.contactMethod.email": "E-Mail",
+    "detailpage.smyle.leadForm.contactMethod.phoneCall": "Telefonanruf",
+    "detailpage.smyle.leadForm.contactMethodLabel": "Wie dürfen wir dich kontaktieren?",
+    "detailpage.smyle.leadForm.disclaimer": "Wir verwenden Deine E-Mail-Adresse gemäß unseren <a target=\"_blank\" href=\"https://www.autoscout24.de/unternehmen/datenschutz/\">Datenschutzbestimmungen</a>, z.B. für Fahrzeug-Empfehlungen ähnlich deiner Suche. Widerspruch hiergegen ist jederzeit möglich.",
+    "detailpage.smyle.leadForm.emailAddress": "Deine E-Mail-Adresse",
+    "detailpage.smyle.leadForm.emailAddress.placeholder": "z.B. max.mustermann@example.de",
+    "detailpage.smyle.leadForm.phoneContactTime": "Wann möchtest du telefonieren?",
+    "detailpage.smyle.leadForm.phoneContactTime.disclaimer": "Mo-Fr von 09:00 bis 18:00 Uhr und Sa von 09:00 bis 15:00 Uhr.",
+    "detailpage.smyle.leadForm.phoneContactTime.placeholder": "z.B. 11.03.2021 - 10:00-10:15",
+    "detailpage.smyle.leadForm.phoneLabel": "Deine Telefonnummer",
+    "detailpage.smyle.leadForm.preferredLanguage": "Bevorzugte Sprache für die Kommunikation",
+    "detailpage.smyle.leadForm.preferredLanguage.english": "Englisch",
+    "detailpage.smyle.leadForm.preferredLanguage.german": "Deutsch",
+    "detailpage.smyle.leadForm.send": "Abschicken",
+    "detailpage.smyle.leadForm.specialQuestions.label": "Hast du bereits eine spezielle Frage?",
+    "detailpage.smyle.leadForm.specialQuestions.placeholder": "Damit wir uns vorbereiten können",
+    "detailpage.smyle.leadForm.validations.emailAddress": "Bitte gib eine gültige E-Mail ein.",
+    "detailpage.smyle.leadForm.validations.maxLength": "Zu viele Ziffern",
+    "detailpage.smyle.leadForm.validations.minLength": "Zu wenig Ziffern.",
+    "detailpage.smyle.leadForm.validations.numbersAndSpecialCharNotAllowed": "Sonderzeichen oder Zahlen sind nicht erlaubt.",
+    "detailpage.smyle.leadForm.validations.onlyNumbersAllowed": "Es sind nur Zahlen erlaubt.",
+    "detailpage.smyle.leadForm.validations.phone": "Bitte geben Sie eine gültige Telefonnummer ein.",
+    "detailpage.smyle.leadForm.validations.phoneContactTime": "Bitte gib den Zeitraum an, an dem wir dich anrufen dürfen.",
+    "detailpage.smyle.lightbox.advantages.delivery": "Deutschlandweite Lieferung",
+    "detailpage.smyle.lightbox.advantages.insurance": "Zulassung & Versicherung",
+    "detailpage.smyle.lightbox.advantages.payment": "Flexible Bezahlung",
+    "detailpage.smyle.lightbox.advantages.qa": "Qualitätsprüfung",
+    "detailpage.smyle.lightbox.advantages.title": "smyle-Vorteile",
+    "detailpage.smyle.lightbox.cancellation.content": "Innerhalb von 14 Tagen kannst du das Fahrzeug ohne Angabe von Gründen kostenlos wieder von uns abholen lassen und erhältst dein Geld zurück - auch die Lieferkosten.",
+    "detailpage.smyle.lightbox.cancellation.title": "14 Tage Widerrufsrecht",
+    "detailpage.smyle.lightbox.footer.backToCar": "Zurück zum Auto",
+    "detailpage.smyle.lightbox.footer.continue": "Weiter zur Bestellung",
+    "detailpage.smyle.lightbox.footer.support": "Jo, unser Online-Autokauf Experte, unterstützt dich gerne bei Fragen und beim Kaufprozess.",
+    "detailpage.smyle.lightbox.footer.support.imageAlt": "Kundendienst",
+    "detailpage.smyle.lightbox.heroSection.imageAlt": "Kauf dein Traumauto online",
+    "detailpage.smyle.lightbox.heroSection.title": "Sicher online kaufen",
+    "detailpage.smyle.lightbox.howTo.address": "Lieferadresse angeben",
+    "detailpage.smyle.lightbox.howTo.checkOrder": "Bestellung prüfen",
+    "detailpage.smyle.lightbox.howTo.payment": "Zahlungsart auswählen",
+    "detailpage.smyle.lightbox.howTo.services": "Services auswählen",
+    "detailpage.smyle.lightbox.howTo.title": "Und so geht’s:",
+    "detailpage.smyle.service.ratings.tooltip": "Bewertungen unserer Käufer auf Trustpilot",
+    "detailpage.smyle.service.section.buyOnlineButton": "Online kaufen",
+    "detailpage.smyle.service.section.buyThroughDealers": "Über Händler kaufen",
+    "detailpage.smyle.service.section.contactButton": "Kontakt",
+    "detailpage.smyle.service.section.optionA": "Option A",
+    "detailpage.smyle.service.section.title": "Online kaufen mit",
+    "detailpage.smyle.service.section.titleInfoLink": "Was ist das?",
+    "detailpage.smyle.service.section.titleService": "Service",
+    "detailpage.smyle.service.section.wrapperTitle": "Option B",
+    "detailpage.smyle.service.tags.cancellation": "14 Tage Widerrufsrecht ",
+    "detailpage.smyle.service.tags.cancellationTooltip": "Online kaufen ohne Risiko mit gesetzlichem Widerrufsrecht.",
+    "detailpage.smyle.service.tags.delivery": "Lieferung deutschlandweit - € 199 ",
+    "detailpage.smyle.service.tags.deliveryTooltip": "Egal wo das Auto steht - smyle liefert es vor deine Haustüre.",
+    "detailpage.smyle.service.tags.financing": "Finanzierung",
+    "detailpage.smyle.service.tags.financingTooltip": "Mit unserem Finanzierungsangebot kannst du flexibel deine Raten wählen.",
+    "detailpage.smyle.service.tags.insurance": "Versicherung",
+    "detailpage.smyle.service.tags.insuranceTooltip": "Im Service inbegriffen: Du fährst einfach los dank vorläufiger Kfz-Haftpflicht- und Vollkaskoversicherung.",
+    "detailpage.smyle.service.tags.quality": "Geprüfte Qualität ",
+    "detailpage.smyle.service.tags.qualityTooltip": "Du findest bei AutoScout24 smyle nur qualitätsgeprüfte Gebrauchtwagen.",
+    "detailpage.smyle.service.tags.registration": "Zulassung",
+    "detailpage.smyle.service.tags.registrationTooltip": "Keine Behördengänge für dich - smyle lässt dein Auto mit deinem Wunschkennzeichen zu.",
+    "detailpage.smyle.unavailablePurchaseLightbox.contactDealer": "Bitte lass den Händler wissen, dass du Interesse an diesem Auto hast.",
+    "detailpage.smyle.unavailablePurchaseLightbox.title": "Dieses Auto kann leider nicht online gekauft werden.",
+    "detailpage.smylerecommendation.gotocar": "Weiter zum Auto",
+    "detailpage.smylerecommendation.qualityheader": "Geprüft, versichert und zugelassen – direkt zu dir nach Hause geliefert!",
+    "detailpage.smylerecommendation.similaroffers": "Ähnliches AutoScout24 smyle-Angebot",
+    "detailpage.specialConditions.moreInfo": "Mehr Informationen",
+    "detailpage.specialConditions.title": "Sonderkonditionen",
+    "detailpage.stage.finance.from": "ab",
+    "detailpage.stage.insurance.from": "ab",
+    "detailpage.stage.leasing.from": "ab",
+    "detailpage.stageTradeIn.addDetails": "Jetzt Fahrzeugdaten hinzufügen",
+    "detailpage.stageTradeIn.alternativeOffers": "alternative Angebote",
+    "detailpage.stageTradeIn.alternativeOffers.dealers": "von lokalen Händlern oder Privatkäufern.",
+    "detailpage.stageTradeIn.alternativeOffers.find": "Erhalte",
+    "detailpage.stageTradeIn.delete": "Löschen",
+    "detailpage.stageTradeIn.details": "Du kannst Geld sparen, wenn du dein aktuelles Auto in Zahlung gibst",
+    "detailpage.stageTradeIn.edit": "Bearbeiten",
+    "detailpage.stageTradeIn.email": "E-Mail Adresse",
+    "detailpage.stageTradeIn.emailDisclaimer": "Mir ist bekannt, dass die AutoScout24 Gruppe meine vorstehend angegebenen Daten an den von mir ausgewählten AutoScout24-Händler zur Kontaktaufnahme bezüglich der Vertragsanbahnung und gegebenenfalls der Vertragsdurchführung weiterleitet. Mir ist weiterhin bekannt, dass die AutoScout24 Gruppe mich gegebenenfalls zu Einzelheiten des Kaufs kontaktiert. Mit dem Klick auf „Inzahlungnahme-Preis schätzen“ akzeptiere ich die AGB der AutoScout24 Gruppe.",
+    "detailpage.stageTradeIn.emailPlaceholder": "E-Mail Adresse",
+    "detailpage.stageTradeIn.mileage": "Kilometerstand",
+    "detailpage.stageTradeIn.priceEstimationSection.description": "Der endgültige Preis ist abhängig vom Zustand deines Autos und wird vor Ort vom Händler eingeschätzt.",
+    "detailpage.stageTradeIn.priceEstimationSection.description.error": "Leider hat die Schätzung des Inzahlungname-Preises nicht geklappt. Fahre ohne Schätzung fort oder versuche es erneut.",
+    "detailpage.stageTradeIn.priceEstimationSection.descriptionFirstHighlight": " abhängig vom Zustand deines Autos ",
+    "detailpage.stageTradeIn.priceEstimationSection.descriptionFirstRegular": "Der endgültige Preis ist",
+    "detailpage.stageTradeIn.priceEstimationSection.descriptionSecondHighlight": " vom Händler eingeschätzt. ",
+    "detailpage.stageTradeIn.priceEstimationSection.descriptionSecondRegular": "und wird vor Ort",
+    "detailpage.stageTradeIn.priceEstimationSection.maxPriceInformation": "Geschätzter Höchstpreis",
+    "detailpage.stageTradeIn.priceEstimationSection.minPriceInformation": "Geschätzter Mindestpreis",
+    "detailpage.stageTradeIn.priceEstimationSection.title": "Geschätzter Inzahlungnahme-Preis für dein Auto",
+    "detailpage.stageTradeIn.priceEstimationSection.title.error": "Es ist ein technischer Fehler aufgetreten",
+    "detailpage.stageTradeIn.priceEstimationTitle": "Inzahlungnahme-Preis",
+    "detailpage.stageTradeIn.savedCar": "Du hast dieses Fahrzeug hinzugefügt:",
+    "detailpage.stageTradeIn.summary": "Inzahlungnahme",
+    "detailpage.stageTradeIn.title": "Inzahlungnahme",
+    "detailpage.stageTradeIn.title.vehicleDetails": "Fahrzeugdaten für Inzahlungnahme",
+    "detailpage.stageTradeIn.year": "Erstzulassung",
+    "detailpage.stageTradeIn.yourVehicle": "Deine Fahrzeugdaten",
+    "detailpage.stagearea.addToFavorites": "Merken",
+    "detailpage.stagearea.addedToFavorites": "Gemerkt",
+    "detailpage.stagearea.dealer.linkoutText": "Zur Homepage des Händlers",
+    "detailpage.stagearea.dealer.vehicleFrom": "Ein Fahrzeug von",
+    "detailpage.stagearea.extendedpricehistory.abovemarket.title": "über Marktwert",
+    "detailpage.stagearea.extendedpricehistory.belowmarket.title": "unter Marktwert",
+    "detailpage.stagearea.extendedpricehistory.marketavg.label": "Marktdurchschnitt",
+    "detailpage.stagearea.extendedpricehistory.marketavg.title": "im Marktwert",
+    "detailpage.stagearea.extendedpricehistory.modal.nodata.description": "Wir haben nicht genügend vergleichbare Fahrzeuge, um eine zuverlässige Preiseinschätzung zu erstellen.",
+    "detailpage.stagearea.extendedpricehistory.modal.nodata.title": "Keine Angabe",
+    "detailpage.stagearea.extendedpricehistory.modal.title": "Preisinformationen",
+    "detailpage.stagearea.extendedpricehistory.priceinfo.title": "Preisverlauf anzeigen",
+    "detailpage.stagearea.extendedpricehistory.totalreduction": "Preisnachlass insgesamt",
+    "detailpage.stagearea.favoriteIcon.tooltipText": "Merke dir dieses Fahrzeug und bekomme spannende Updates, zum Beispiel wenn der Preis sinkt.",
+    "detailpage.stagearea.finance.integrations.cta": "Finanzierung anfragen",
+    "detailpage.stagearea.integrations.check24.cta": "Versicherungen vergleichen",
+    "detailpage.stagearea.integrations.check24.cta.fallback.moto": "Motorrad-Versicherungen vergleichen",
+    "detailpage.stagearea.integrations.check24.cta.fallback.new": "Kfz-Versicherungen vergleichen",
+    "detailpage.stagearea.integrations.check24austriainsurance.cta": "Versicherungen vergleichen",
+    "detailpage.stagearea.integrations.check24austriainsurance.cta.fallback.moto": "Motorrad-Versicherungen vergleichen",
+    "detailpage.stagearea.integrations.check24austriainsurance.cta.fallback.new": "Kfz-Versicherungen vergleichen",
+    "detailpage.stagearea.integrations.cofidisfrench.cta": "Finanzierung vergleichen",
+    "detailpage.stagearea.integrations.edf.cta": "Finanzierung anfragen",
+    "detailpage.stagearea.integrations.financeboost.cta": "Finanzierung berechnen",
+    "detailpage.stagearea.integrations.financeboostplus.cta": "Finanzierung berechnen",
+    "detailpage.stagearea.integrations.financeboostpreapproval.cta": "Finanzierung berechnen",
+    "detailpage.stagearea.integrations.finanzcheck.cta": "Finanzierung berechnen",
+    "detailpage.stagearea.integrations.finanzcheck.variant.cta": "finanzieren",
+    "detailpage.stagearea.integrations.insurance.monthly": "mtl.",
+    "detailpage.stagearea.integrations.procheck24.cta": "Finanzierung berechnen",
+    "detailpage.stagearea.integrations.santandergermany.cta": "Finanzierung berechnen",
+    "detailpage.stagearea.integrations.shared.monthly": "mtl.",
+    "detailpage.stagearea.onlinecarsale.locationInfo": "Auto online kaufen und nach Hause geliefert bekommen",
+    "detailpage.stagearea.pricehistory.currentPrice": "Aktueller Preis",
+    "detailpage.stagearea.pricehistory.description": "Mit diesen Infos kannst du die Preise für das Fahrzeug besser einschätzen und fundierte Entscheidungen treffen.",
+    "detailpage.stagearea.pricehistory.error": "Der Preisverlauf konnte derzeit nicht geladen werden. Bitte versuche es später erneut.",
+    "detailpage.stagearea.pricehistory.linkText": "Preisverlauf",
+    "detailpage.stagearea.pricehistory.originalPrice": "Ausgangspreis",
+    "detailpage.stagearea.pricehistory.priceChange": "Preisänderung",
+    "detailpage.stagearea.pricehistory.title": "Preisverlauf",
+    "detailpage.stagearea.printButtonLabel": "Drucken",
+    "detailpage.stagearea.santandergermany.check24.cta": "Unverbindlich anfragen",
+    "detailpage.stagearea.vehicleEnquiry": "Fahrzeug anfragen",
+    "detailpage.technicalDetails.cylinders": "Zylinder",
+    "detailpage.technicalDetails.displacement": "Hubraum",
+    "detailpage.technicalDetails.gears": "Gänge",
+    "detailpage.technicalDetails.loadHeight": "Laderaumhöhe",
+    "detailpage.technicalDetails.loadLength": "Laderaumlänge",
+    "detailpage.technicalDetails.loadVolume": "Ladevolumen",
+    "detailpage.technicalDetails.loadWidth": "Laderaumbreite",
+    "detailpage.technicalDetails.payload": "Nutzlast",
+    "detailpage.technicalDetails.title": "Technische Daten",
+    "detailpage.technicalDetails.totalHeight": "Gesamthöhe",
+    "detailpage.technicalDetails.totalLength": "Gesamtlänge",
+    "detailpage.technicalDetails.totalWidth": "Gesamtbreite",
+    "detailpage.technicalDetails.towingWeight": "zul. Zuggewicht",
+    "detailpage.technicalDetails.weight": "Leergewicht",
+    "detailpage.technicalDetails.wheelbase": "Radstand",
+    "detailpage.threeSixty.startButton": "Jetzt starten",
+    "detailpage.tradeIn.addCarButton": "Fahrzeugdaten hinzufügen",
+    "detailpage.tradeIn.addCarNonBinding": "Ich möchte mein Auto in Zahlung geben (unverbindlich).",
+    "detailpage.tradeIn.backButton": "Daten verwerfen",
+    "detailpage.tradeIn.bodyType": "Karosserieform",
+    "detailpage.tradeIn.button": "Speichern",
+    "detailpage.tradeIn.continueButton": "Weiter zum Kontaktformular",
+    "detailpage.tradeIn.days": "Tag(en)",
+    "detailpage.tradeIn.description": "Gib die Basisdaten des Autos ein, das du in Zahlung geben möchtest. Die Daten werden automatisch an den Anbieter übermittelt, wenn du eine E-Mail sendest.",
+    "detailpage.tradeIn.description.text": "Einfach Fahrzeugdaten speichern und die Daten später mit nur einem Klick in E-Mails an Händler anhängen. Je mehr Daten du angibst, desto besser kann der Händler den Wert deines Autos einschätzen.",
+    "detailpage.tradeIn.description.text.priceEstimation": "Basierend auf deinen Angaben und vergleichbaren Fahrzeugen schätzen wir für dich kostenlos einen unverbindlichen Inzahlungnahme-Preis.",
+    "detailpage.tradeIn.disclaimer.text": "Du kannst deine Fahrzeugdaten anschließend auf jeder Fahrzeug-Detailseite anpassen.",
+    "detailpage.tradeIn.disclaimer.text.priceEstimation": "Angaben werden gespeichert und können jederzeit ins Kontaktformular übernommen werden.",
+    "detailpage.tradeIn.disclaimer.text.priceEstimation.error": "Leider können wir für diese Fahrzeugdaten keinen Inzahlungnahme-Preis schätzen. Bitte fahre ohne Schätzung fort.",
+    "detailpage.tradeIn.estimatePrice.button": "Inzahlungnahme-Preis schätzen",
+    "detailpage.tradeIn.extendedTitle": "Inzahlungnahme: Kaufen und verkaufen in nur einem Schritt",
+    "detailpage.tradeIn.fuelType": "Kraftstoff",
+    "detailpage.tradeIn.header": "Dein Fahrzeug",
+    "detailpage.tradeIn.hours": "Stunde(n)",
+    "detailpage.tradeIn.label": "Ich habe Interesse daran, mein Auto in Zahlung zu geben.",
+    "detailpage.tradeIn.make": "Marke",
+    "detailpage.tradeIn.minutes": "Minute(n)",
+    "detailpage.tradeIn.model": "Modell",
+    "detailpage.tradeIn.modelLine": "Ausstattungslinie",
+    "detailpage.tradeIn.month": "Monat",
+    "detailpage.tradeIn.placeholder": "Bitte wählen",
+    "detailpage.tradeIn.power": "Leistung",
+    "detailpage.tradeIn.powerUnits.hp": "PS",
+    "detailpage.tradeIn.priceEstimateTime": "Zuletzt aktualisiert: Vor ",
+    "detailpage.tradeIn.priceEstimation": "Die Berechnung basiert auf vergleichbaren Fahrzeugen aus der deutschen AutoScout24-Datenbank mit einer modelltypischen Ausstattung und einem für das Fahrzeugalter normalen Zustand. Stand {0}. Alle Angaben ohne Gewähr. Mit dem Klick auf \"Weiter zum Kontaktformular\" erkläre ich mich einverstanden, von der AutoScout24 GmbH E-Mails zum Verkauf meines Fahrzeugs zu erhalten.",
+    "detailpage.tradeIn.saveForLaterButton": "Fahrzeugdaten für später speichern",
+    "detailpage.tradeIn.savedata.button": "Daten speichern",
+    "detailpage.tradeIn.sellingOption.backButton": "Zurück zur Fahrzeugübersicht",
+    "detailpage.tradeIn.sellingOption.priceTitle": "Geschätzter Preis für dein Auto",
+    "detailpage.tradeIn.sellingOption.redirectButton": "Zu den Verkaufsmöglichkeiten",
+    "detailpage.tradeIn.sellingOption.title": "Deine Daten wurden für später gespeichert!",
+    "detailpage.tradeIn.sellingOption.unifiedFlowDescription": "Erstelle ein Inserat auf dem AutoScout24 Marktplatz oder vereinbare über AutoScout24 einen Termin mit einem Händler in deiner Nähe, der dir das Auto direkt abkauft.",
+    "detailpage.tradeIn.sellingOption.unifiedFlowTitle": "Möchtest du dein Auto doch erst nur verkaufen?",
+    "detailpage.tradeIn.title": "Inzahlungnahme",
+    "detailpage.tradeIn.transmission": "Getriebe",
+    "detailpage.tradeIn.tryAgainButton": "Erneut versuchen",
+    "detailpage.tradeIn.year": "Jahr",
+    "detailpage.tradeInSection.description": "Kaufe und verkaufe bequem in nur einem Schritt!",
+    "detailpage.tradeInSection.subtitle": "Dein altes Auto in Zahlung geben?",
+    "detailpage.vehicleHighlights.close": "Schließen",
+    "detailpage.vehicleHighlights.disclaimer": "KI-generiert aus AutoScout24-Daten. Bitte Details prüfen.",
+    "detailpage.vehicleHighlights.headline": "Fahrzeug-Highlights",
+    "detailpage.vehiclereport.carfax.cta": "Diesen {0} jetzt prüfen",
+    "detailpage.vehiclereport.carfax.description": "Mit dem Online-Fahrzeugcheck von CARFAX siehst du in wenigen Minuten, ob für diesen {0} gemeldete Vorschäden, eine Importhistorie oder weitere relevante Hinweise vorliegen. <strong>So weißt du mehr, bevor du dich entscheidest.</strong>",
+    "detailpage.vendorDetails.closed": "Geschlossen",
+    "detailpage.vendorDetails.closingAt": "Schließt um",
+    "detailpage.vendorDetails.closingSoon": "Schließt bald",
+    "detailpage.vendorDetails.contact": "Kontakt",
+    "detailpage.vendorDetails.impressum": "Impressum/Datenschutz",
+    "detailpage.vendorDetails.information": "Details zum Anbieter",
+    "detailpage.vendorDetails.moreFromThisVendor": "Alle Fahrzeuge des Anbieters",
+    "detailpage.vendorDetails.open": "Geöffnet",
+    "detailpage.vendorDetails.openingSoon": "Öffnet bald",
+    "detailpage.vendorDetails.opensAt": "Öffnet um",
+    "detailpage.vendorDetails.seeAllLink": "Mehr",
+    "detailpage.vendorDetails.seeAllStock": "Alle anzeigen",
+    "detailpage.vendorDetails.title": "Verkäufer",
+    "detailpage.whatsapp.body": "Kontaktiere den Anbieter per Chat oder Videoanruf.",
+    "detailpage.whatsapp.button": "Zu WhatsApp",
+    "detailpage.whatsapp.message": "Guten Tag, ich interessiere mich für folgendes Fahrzeug. {0}. Kontaktieren Sie mich bitte.",
+    "detailpage.whatsapp.title": "WhatsApp-Nachricht",
+    "searchfilters.sellerandseals.seals.defaultSealLabel": "Zertifiziert",
+    "shared.accessibility.ariaLabelClearSuggestions": "Auswahl löschen",
+    "shared.accessibility.ariaLabelHideSuggestions": "Vorschläge ausblenden",
+    "shared.accessibility.ariaLabelShowSuggestions": "Vorschläge anzeigen",
+    "shared.accessibility.ariaLabelSortListLink": "Liste sortieren Link",
+    "shared.accessibility.opensInNewTab": "öffnet sich in einem neuen Fenster",
+    "shared.accessibility.search.noSuggestions": "Keine Vorschläge gefunden",
+    "shared.accessibility.search.suggestionsFound": "{count} Vorschläge gefunden",
+    "shared.accessibility.searchfilters.activeFiltersCount": "Aktive Filter: {0}",
+    "shared.accessibility.searchfilters.allFiltersRemoved": "Alle Filter entfernt",
+    "shared.accessibility.searchfilters.removeFilter": "Filter {0} entfernen.",
+    "shared.accessibility.searchfilters.removeInvalidFilter": "Ungültigen Filter {0} entfernen.",
+    "shared.addToList": "Merken",
+    "shared.all": "Alle",
+    "shared.anonymousFuseModal.emailError": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "shared.anonymousFuseModal.emailPlaceholder": "E-Mail-Adresse",
+    "shared.anonymousFuseModal.emailVehicleMatches": "Updates abonniert",
+    "shared.anonymousFuseModal.fuse.subheading": "Erhalte eine E-Mail, wenn der Preis für dieses Fahrzeug sinkt, es stark gefragt oder nicht mehr verfügbar ist.",
+    "shared.anonymousFuseModal.fuse.subscribeButton": "Preisalarm aktivieren!",
+    "shared.anonymousFuseModal.fuse.title": "Fahrzeug gemerkt!",
+    "shared.anonymousFuseModal.genericError": "Leider ist etwas schiefgelaufen. Bitte versuche es später noch mal.",
+    "shared.anonymousFuseModal.newsletter.md": "Ich möchte von der AutoScout24 GmbH und den mit ihr verbundenen Unternehmen per E-Mail <a href=\"https://www.autoscout24.de/unternehmen/werbeeinwilligung/\">personalisierte Werbung</a> in Bezug auf den Fahrzeugkauf und -verkauf erhalten.",
+    "shared.anonymousFuseModal.privacypolicy.md": "AutoScout24 GmbH verwendet die E-Mail-Adresse gemäß ihren <a href=\"https://www.autoscout24.de/unternehmen/datenschutz/\">Datenschutzbestimmungen</a>. Ich kann meine Einwilligung jederzeit <a href=\"mailto:widerspruch@autoscout24.de\">widerrufen</a>.",
+    "shared.anonymousFuseModal.subheading": "Erhalte Updates, wenn der Preis sinkt oder es neue Infos zum Fahrzeug gibt.",
+    "shared.anonymousFuseModal.subscribeButton": "Fahrzeug-Updates abonnieren",
+    "shared.anonymousFuseModal.title": "Fahrzeug gemerkt",
+    "shared.back": "Zurück",
+    "shared.clientSideErr.backButton": "Zurück",
+    "shared.clientSideErr.homeButton": "Zur Startseite",
+    "shared.clientSideErr.message": "Beim Laden dieser Seite ist leider ein Fehler aufgetreten. Bitte versuche, die Seite neu zu laden oder geh zur letzten Seite.",
+    "shared.clientSideErr.reloadButton": "Seite neu laden",
+    "shared.clientSideErr.title": "Etwas ist schiefgelaufen!",
+    "shared.close": "Schließen",
+    "shared.combinedShortcut": "komb.",
+    "shared.compare.action.compare": "Vergleichen",
+    "shared.compare.action.goToPage": "Zum Vergleich",
+    "shared.compare.action.remove": "Fahrzeug vom Vergleich entfernen",
+    "shared.compare.action.reset": "Alle löschen",
+    "shared.compare.hint": "Bitte wähle mindestens 2 Fahrzeuge aus, um sie zu vergleichen.",
+    "shared.ctas.shownumber": "Nummer anzeigen",
+    "shared.deliveryInGermany": "Lieferung deutschlandweit",
+    "shared.deliveryNationwide": "Bundesweit verfügbar",
+    "shared.deliveryPossible": "Lieferung möglich",
+    "shared.environmentBonus": "Umweltbonus",
+    "shared.fav.lead.ask.me.again": "Beim nächsten Mal erneut fragen.",
+    "shared.fav.lead.cta": "Kontaktanfrage senden",
+    "shared.fav.lead.defaultComment": "Guten Tag,\n  \nich interessiere mich für Ihr Fahrzeug. Kontaktieren Sie mich bitte.\n\nMit freundlichen Grüßen",
+    "shared.fav.lead.form.askme.again.toggle.text": "Kontaktanfragen erneut vorschlagen",
+    "shared.fav.lead.form.buyer.name": "Interessent",
+    "shared.fav.lead.form.disclaimer": "Mit dem Klick auf „E-Mail senden“ willige ich ein, dass AutoScout24 GmbH meine Nachricht zwischenspeichert, an den Händler sowie ggf. seine Kooperationspartner weiterleitet und bestimmte Performance-Parameter des Händlers zur Verbesserung des Kundenerlebnisses erfasst. AutoScout24 GmbH verwendet die E-Mail-Adresse gemäß ihren <a href=\"https://www.autoscout24.de/unternehmen/datenschutz/\" target=\"_blank\" rel=\"noreferrer\">Datenschutzbestimmungen</a>.\n<br /><br />\nIch kann meine Einwilligung jederzeit <a href=\"mailto:widerspruch@autoscout24.de\" rel=\"noreferrer\">widerrufen</a>.",
+    "shared.fav.lead.form.email.field": "Deine E-Mail",
+    "shared.fav.lead.form.email.placeholder": "z.B. max.mustermann@beispiel.de",
+    "shared.fav.lead.form.error": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
+    "shared.fav.lead.form.message": "Guten Tag, \nich habe dieses Auto gerade zu meinen Favoriten hinzugefügt und wollte Sie wissen lassen, dass ich Interesse habe.\nKönnen Sie mir Bescheid geben, falls Sie den Preis anpassen?\nIch freue mich auf Ihre Kontaktaufnahme.\nDanke!\n\nMit freundlichen Grüßen",
+    "shared.fav.lead.form.name.error": "Bitte gib deinen Namen ein.",
+    "shared.fav.lead.form.name.field": "Dein Name",
+    "shared.fav.lead.form.name.placeholder": "z.B. Max Mustermann",
+    "shared.fav.lead.form.phone.error": "Bitte gib eine gültige Telefonnummer ein.",
+    "shared.fav.lead.form.phone.field": "Deine Telefonnummer (optional)",
+    "shared.fav.lead.form.phone.placeholder": "z.B. +49 1234 5678910",
+    "shared.fav.lead.form.succes.message": "Anfrage versendet!",
+    "shared.fav.lead.headline": "Bereit für den ersten Schritt?",
+    "shared.fav.lead.sub.headline": "Komme anderen Interessenten zuvor: Lass den Händler wissen, dass du Interesse an diesem Auto hast, damit er sich persönlich bei dir melden kann.",
+    "shared.fav.lead.success.heading": "Fahrzeug zum Merkzettel hinzugefügt",
+    "shared.favorite.addToFavorites": "Merken",
+    "shared.favorite.added": "Das Fahrzeug wurde zum Merkzettel hinzugefügt.",
+    "shared.favorite.addedToFavorites": "Gemerkt",
+    "shared.favorite.fuse.loggedinUsers.actionLightBox.button": "Ja, schickt mir Updates",
+    "shared.favorite.fuse.loggedinUsers.actionLightBox.firstBenefit": "es neue Infos zum Fahrzeug gibt",
+    "shared.favorite.fuse.loggedinUsers.actionLightBox.fourthBenefit": "das Fahrzeug verkauft wurde",
+    "shared.favorite.fuse.loggedinUsers.actionLightBox.head": "Möchtest du E-Mails erhalten, wenn:",
+    "shared.favorite.fuse.loggedinUsers.actionLightBox.secondBenefit": "der Preis sinkt",
+    "shared.favorite.fuse.loggedinUsers.actionLightBox.thirdBenefit": "sich die Nachfrage erhöht",
+    "shared.favorite.fuse.loggedinUsers.actionLightBox.title": "Das Fahrzeug wurde auf deinem Merkzettel gespeichert.",
+    "shared.favorite.fuse.loggedinUsers.thanksLightBox.message": "Ab jetzt bekommst du Updates per E-Mail zu deinen gemerkten Fahrzeugen.",
+    "shared.favorite.fuse.loggedinUsers.thanksLightBox.title": "Super!",
+    "shared.favorite.fuse.notLoggedinUsers.confirmationLightBox.message": "Ab jetzt bekommst du Updates per E-Mail zu deinen gemerkten Fahrzeugen.",
+    "shared.favorite.fuse.notLoggedinUsers.confirmationLightBox.title": "Danke für deine Anmeldung.",
+    "shared.favorite.fuse.notLoggedinUsers.loginDialog.overrideText.firstBenefit": "erreiche deinen Merkzettel auf jedem Gerät",
+    "shared.favorite.fuse.notLoggedinUsers.loginDialog.overrideText.head": "Melde dich jetzt an und:",
+    "shared.favorite.fuse.notLoggedinUsers.loginDialog.overrideText.secondBenefit": "erhalte Updates per E-Mail zu diesem Fahrzeug",
+    "shared.favorite.fuse.notLoggedinUsers.loginDialog.overrideText.title": "Das Fahrzeug wurde auf dem Merkzettel dieses Gerätes gespeichert.",
+    "shared.favorite.fuse.notLoggedinUsers.subscriptionLoginDialog.description": "Erstelle ein kostenloses Konto oder melde dich an, um Preisalarme und gemerkte Fahrzeuge auf jedem Gerät zu verwalten.",
+    "shared.favorite.fuse.notLoggedinUsers.subscriptionLoginDialog.title": "Preisalarm ist aktiv",
+    "shared.favorite.removed": "Das Fahrzeug wurde vom Merkzettel entfernt.",
+    "shared.favoriteIcon.tooltipText": "Merke dir dieses Fahrzeug für Updates, wenn der Preis sinkt.",
+    "shared.financedetail": "Finanzierungsdetails",
+    "shared.footnotes.buywithconfidence": "Auflistung auf Basis der Angaben vom Siegelanbieter.",
+    "shared.footnotes.co2EmissionLegalText": "Weitere Informationen zum offiziellen Kraftstoffverbrauch und den offiziellen spezifischen CO2-Emissionen neuer Personenkraftwagen können dem \"Leitfaden über den Kraftstoffverbrauch, die CO2-Emissionen und den Stromverbrauch neuer Personenkraftwagen\" entnommen werden, der an allen Verkaufsstellen und bei der Deutschen Automobil Treuhand GmbH unter www.dat.de unentgeltlich erhältlich ist. ",
+    "shared.footnotes.dealerPrice": "Händlerpreis",
+    "shared.footnotes.electricRange": "Herstellerangabe für Neufahrzeuge. Je nach Kilometerstand, Fahrverhalten, Batteriealter und Ladeverhalten kann die elektrische Reichweite bei Gebrauchtwagen deutlich abweichen.",
+    "shared.footnotes.finalPrice": "Öffentlicher Endpreis inklusive aller Gebühren und Steuern.",
+    "shared.footnotes.fuel": "Sie können weitere Informationen über den offiziellen Kraftstoffverbrauch und die offiziellen spezifischen CO₂-Emissionen neuer Personenkraftwagen dem Leitfaden über den Kraftstoffverbrauch und die CO₂-Emissionen neuer Personenkraftwagen entnehmen. Dieser Leitfaden ist unentgeltlich bei allen Verkaufsstellen und bei der Deutschen Automobil Treuhand GmbH unter www.dat.de erhältlich.",
+    "shared.footnotes.fuelFallback": "Die angegebenen Werte wurden nach dem vorgeschriebenen Messverfahren (gemäß Pkw-EnVKV in der jeweils geltenden Fassung) ermittelt. Die Angaben beziehen sich auf das angebotene Fahrzeugmodell und dienen Vergleichszwecken zwischen den verschiedenen Fahrzeugtypen.",
+    "shared.footnotes.fuelWithoutFallback": "Bei den angegebenen Daten handelt es sich um Circa-Angaben des Angebot-Erstellers. Die Werte können Erfahrungen zu diesem Modell darstellen oder aus anderen Quellen stammen.",
+    "shared.footnotes.monthlyRate": "Unter Raten verstehen wir den indikativen monatlichen Betrag bezogen auf das ausgeschriebene Finanzierungsbeispiel. Wir empfehlen dem Verbraucher, die Anzeige sorgfältig zu lesen. Der Verbraucher kann verschiedene Zahlungs- und/oder Finanzierungsformen bewerten, indem er den Werbetreibenden oder andere Finanzinstitute kontaktiert.",
+    "shared.footnotes.vatDeductible": "MwSt. ausweisbar",
+    "shared.from": "ab",
+    "shared.gallery.accessibility": "Fahrzeugfotogalerie",
+    "shared.gallery.favoriteSlide.addToFavorite": "Auf Merkzettel setzen",
+    "shared.gallery.favoriteSlide.content": "Merke dir dieses Fahrzeug und erhalte Updates, wenn der Preis sinkt.",
+    "shared.gallery.favoriteSlide.removeFromFavorite": "Vom Merkzettel entfernen",
+    "shared.gallery.favoriteSlide.title": "Noch unentschieden?",
+    "shared.goToOffer": "Zum Angebot",
+    "shared.here": "Hier",
+    "shared.home": "Startseite",
+    "shared.insurancedetail": "Kfz-Versicherungsdetails",
+    "shared.isTrending": "Sehr beliebt",
+    "shared.leasing.targetGroupBoth": "Privat/Gewerblich",
+    "shared.leasing.targetGroupBusiness": "Gewerblich",
+    "shared.leasing.targetGroupPrivate": "Privat",
+    "shared.leasingDetailsHere": "Leasingdetails hier",
+    "shared.leasingdetail": "financing details",
+    "shared.listItem.leasing.perMonthExclVat": "mtl. exkl. MwSt.",
+    "shared.listItem.leasing.registrationCost": "Zulassungskosten",
+    "shared.listItem.leasing.transferCost": "Überführungskosten",
+    "shared.monthlyNoAbbreviation": "monatlich",
+    "shared.new": "Neu",
+    "shared.next": "Weiter",
+    "shared.nwl.deliveryLabel.lightbox.confirm": "Ok, verstanden",
+    "shared.nwl.deliveryLabel.lightbox.explanation": "Lieferung ist möglich, indem Sie bei Ihrer Anfrage an den Händler einfach Ihr Interesse mitteilen und evtl. schon nach den möglichen Lieferkosten fragen. Als Alternative, klicken Sie auf “Zum Onlinekauf” und erfahren Sie von den Smyle-Lieferkosten innerhalb des Prozesses.",
+    "shared.nwl.deliveryNationwide.lightbox.explanation": "Dieses Fahrzeug ist bundesweit verfügbar. Teilen Sie uns bei Ihrer Anfrage gerne schon Ihren bevorzugten Händler mit.",
+    "shared.nwl.deliveryPossibleLabel": "Lieferung möglich",
+    "shared.nwlOnly.deliveryLabel.lightbox.explanation": "Lieferung ist möglich, indem Sie bei Ihrer Anfrage an den Händler einfach Ihr Interesse mitteilen und evtl. schon nach den möglichen Lieferkosten fragen.",
+    "shared.onlinecarsale.nationwideDelivery": "Lieferung deutschlandweit",
+    "shared.onlinecarsale.onlinePurchase": "Auto online kaufen",
+    "shared.otherMakes": "Andere Marken",
+    "shared.price.vatExcluded": "exkl. MwSt.",
+    "shared.price.vatIncluded": "inkl. MwSt.",
+    "shared.proposition.for": "für",
+    "shared.results": "Treffer",
+    "shared.search": "Suchen",
+    "shared.search_noun": "Suche",
+    "shared.sellerType.dealer": "Händler",
+    "shared.sellerType.privateSeller": "Privat",
+    "shared.share": "Teilen",
+    "shared.share.copied": "Link kopiert.",
+    "shared.share.dropDownTitle": "Angebot teilen",
+    "shared.share.dropdown.copyLink": "Link kopieren",
+    "shared.share.label": "Teilen",
+    "shared.share.mail.body": "Hallo,%0D%0A%0D%0A \nich habe bei AutoScout24 ein Fahrzeug gefunden, das dir gefallen könnte:%0D%0A%0D%0A \nFahrzeug%0D%0A \n________________________________________%0D%0A%0D%0A \nMarke: {0}%0D%0A \n{1} \n%0D%0A \nAlle Details zum Fahrzeug gibt%27s hier:%0D%0A \n%url%%0D%0A%0D%0A \nViele Grüße",
+    "shared.share.mail.body.monthlyLeasingRate": "Monatliche Leasing-Rate: {0}%0D%0A",
+    "shared.share.mail.body.price": "Preis: {0}%0D%0A",
+    "shared.share.mail.title": "Autoscout24.de - Fahrzeugempfehlung",
+    "shared.starrating.accessibility": "Sternebewertung {0} von {1}",
+    "shared.superdeal.rebrandingLabel": "SuperDeal",
+    "shared.superdealInfoText": "Dies war der niedrigste Preis, bevor er gesenkt wurde.",
+    "shared.survey.accessibility.closeButton": "Feedback-Umfrage schließen",
+    "shared.survey.complete": "Dein Feedback hilft uns, jeden Tag ein bisschen besser zu werden.",
+    "shared.survey.complete.thankyou": "Danke für deine Zeit!",
+    "shared.survey.detailpage.completeness": "Enthält diese Angebotsseite alle Informationen, die du benötigst?",
+    "shared.survey.detailpage.completeness.rating1": "Welche Informationen fehlen dir? (optional)",
+    "shared.survey.detailpage.completeness.rating2": "Welche Informationen fehlen dir? (optional)",
+    "shared.survey.detailpage.completeness.rating3": "Welche Informationen fehlen dir? (optional)",
+    "shared.survey.detailpage.completeness.rating4": "Welche Informationen fehlen dir? (optional)",
+    "shared.survey.detailpage.completeness.rating5": "Welche Informationen sind für dich besonders hilfreich? (optional)",
+    "shared.survey.detailpage.trust": "Wie vertrauenswürdig findest du dieses Angebot?\n",
+    "shared.survey.detailpage.trust.rating1": "Warum findest du dieses Angebot nicht vertrauenswürdig? (optional)",
+    "shared.survey.detailpage.trust.rating2": "Warum findest du dieses Angebot nicht vertrauenswürdig? (optional)",
+    "shared.survey.detailpage.trust.rating3": "Was fehlt dir, um dieses Angebot als vertrauenswürdig einzustufen? (optional)",
+    "shared.survey.detailpage.trust.rating4": "Was macht dieses Angebot für dich vertrauenswürdig? (optional)",
+    "shared.survey.detailpage.trust.rating5": "Was macht dieses Angebot für dich vertrauenswürdig? (optional)",
+    "shared.survey.freetext.label.rating3": "Was hat dir nicht so gut gefallen? (optional)",
+    "shared.survey.freetext.label.rating4": "Gibt es etwas, das wir besser machen können? (optional)",
+    "shared.survey.freetext.label.rating5": "Was hat dir besonders gut gefallen? (optional)",
+    "shared.survey.freetext.label.ratingLow": "Warum hat es dir bei uns nicht gefallen? (optional)",
+    "shared.survey.link": " Diese Befragung ist anonym. Bitte sende uns keine persönlichen Daten. Wenn du von uns Rückmeldung wünschst oder Hilfe benötigst, kontaktiere uns bitte über das <a href=\"https://www.autoscout24.de/unternehmen/kontakt/?genlnk=foot&genlnkorigin=de-all-all-home\"> Kontaktformular</a>.",
+    "shared.survey.listpage.satisfaction": "Wie gefällt dir unsere Suche?",
+    "shared.survey.listpage.satisfaction.rating1": "Was hat dir nicht so gut gefallen? (optional)",
+    "shared.survey.listpage.satisfaction.rating2": "Was hat dir nicht so gut gefallen? (optional)",
+    "shared.survey.listpage.satisfaction.rating3": "Was können wir aus deiner Sicht besser machen? (optional)",
+    "shared.survey.listpage.satisfaction.rating4": "Was können wir aus deiner Sicht besser machen? (optional)",
+    "shared.survey.listpage.satisfaction.rating5": "Das freut uns sehr! Was hat dir besonders gut gefallen? (optional)",
+    "shared.survey.satisfaction": "Wie zufrieden bist du mit dieser Seite?",
+    "shared.survey.sendButton": "Feedback senden\n",
+    "shared.survey.sendButton.accessibiity": "Bewerten Sie die Umfrage {0} von {1}",
+    "shared.survey.textarea": " Hier ist Platz für dein Feedback ...",
+    "shared.survey.usability": "Wie leicht fällt es dir, diese Seite zu nutzen?",
+    "shared.topMakes": "Top Marken",
+    "shared.units.gramsPerKm": "g/km",
+    "shared.vehicleDetails.electricRange": "Reichweite",
+    "shared.vehicleDetails.urban": "Ort",
+    "shared.yes": "Ja"
+   },
+   "adTargetingString": "{\"mia\":\"true\",\"leasing\":\"false\",\"seg\":\"stationwagon,mediumclass\",\"did\":\"5386289\",\"stmil\":\"49600\",\"gear\":\"A\",\"make\":\"13\",\"stmak\":\"BMW\",\"model\":\"1641\",\"stmod\":\"320\",\"cost\":\"28990\",\"stmon\":\"7\",\"styea\":\"2022\",\"ad\":\"dealer\",\"vat\":\"1\",\"art\":\"5\",\"carby\":\"0\",\"fr\":\"10\",\"stccm\":\"1998\",\"buyonline\":\"false\",\"stkw\":\"135\",\"sthp\":\"184\",\"equi\":\"128,129,1,130,2,3,131,134,137,138,10,139,140,12,141,13,142,15,17,146,148,20,149,150,23,151,153,26,27,156,157,158,31,159,32,34,162,38,41,42,43,173,46,189,214,219,223,224,225,226,227,232,113,242,114,115,117,118,121,122,123,124,125,126,127,53,40\",\"miles\":\"3\",\"img\":\"https://prod.pictures.autoscout24.net/listing-images/2a7e2540-7151-4136-ac73-27c96710b3e4_c8a20933-6270-45e4-936f-5260c5fd5a3e.jpg/720x540.webp\",\"price\":\"5\",\"rnd\":\"61\",\"ECO\":\"YES\",\"tsn\":\"085\",\"fuel\":\"B\",\"kenteken\":\"false\",\"hsn\":\"0005\",\"acc\":\"U\",\"hp\":\"7\",\"mgroupid\":\"100038\",\"type\":\"U\",\"atsd\":\"\",\"zip\":\"DE73329\",\"zip2\":\"73329\",\"articleType\":\"C\",\"OEMRelations\":\"13\",\"bad_traffic\":\"ok\",\"city\":\"Kuchen\"}",
+   "adConfig": {
+    "enableContentBanner2SmartAds": false,
+    "hideContentBanner2OnMobileOrTablet": true,
+    "galleryMRAdUnitName": "GalleryMR",
+    "showAdTextLinks": true,
+    "adUnitPathPrefix": "/21906995161/as24_de/Detailpage",
+    "adUnitPathSuffix": "",
+    "adLabelText": "Anzeige",
+    "galleryAdRefresh": {
+     "isEnabled": false,
+     "photoSwapCounterThreshold": 3,
+     "refreshDelay": 5000
+    },
+    "ads": {
+     "skyLeft": {
+      "sizeMaps": [
+       "size-map-1340x0=\"120x600\"",
+       "size-map-1400x0=\"120x600,160x600,160x601\"",
+       "size-map-1720x0=\"120x600,160x600,160x601,300x600,300x601\""
+      ]
+     },
+     "skyRight": {
+      "sizeMaps": [
+       "size-map-1340x0=\"120x600\"",
+       "size-map-1400x0=\"120x600,160x600,160x601\"",
+       "size-map-1720x0=\"120x600,160x600,160x601,300x600,300x601,600x1200\""
+      ]
+     },
+     "top": {
+      "sizeMaps": [
+       "size-map-0x0=\"\"",
+       "size-map-300x0=\"320x100, 300x250, fluid\"",
+       "size-map-730x0=\"728x90, fluid\"",
+       "size-map-1024x0=\"728x90,1x1, fluid\"",
+       "size-map-1025x0=\"728x90,1x1,800x250,970x90,970x250,980x90, fluid\"",
+       "size-map-1400x0=\"728x90,1x1,800x250,970x90,970x250,980x90,1000x250, fluid\"",
+       "size-map-1720x0=\"728x90,1x1,800x250,970x90,970x250,980x90,1000x250,1100x250, fluid\""
+      ]
+     },
+     "contentBanner1": {
+      "sizeMaps": [
+       "size-map-0x0=\"300x600,320x480,\"",
+       "size-map-300x0=\"300x150,300x250,320x150,320x250,320x240,320x100,300x600,320x480,fluid\"",
+       "size-map-768x0=\"300x250,728x90,fluid\"",
+       "size-map-1024x0=\"300x250,728x90,800x250,970x90,970x250,980x90,fluid\""
+      ]
+     },
+     "contentBanner2": {
+      "sizeMaps": [
+       "size-map-0x0=\"300x150,300x250,320x150,320x250,320x240,320x100,fluid\"",
+       "size-map-300x0=\"300x150,300x250,320x150,320x250,320x240,320x100,fluid\"",
+       "size-map-768x0=\"300x250,728x90,fluid\"",
+       "size-map-1024x0=\"300x250,728x90,800x250,970x250,980x90,fluid\""
+      ]
+     },
+     "textLogobox1": {
+      "sizeMaps": [
+       "size-map-1025x0=\"300x110,496x94,fluid\""
+      ],
+      "excludedTlds": [
+       "bg",
+       "cz",
+       "es",
+       "hr",
+       "hu",
+       "pl",
+       "ro",
+       "ru",
+       "se",
+       "tr",
+       "ua"
+      ]
+     },
+     "textLogobox2": {
+      "sizeMaps": [
+       "size-map-1025x0=\"300x110\""
+      ],
+      "excludedTlds": [
+       "bg",
+       "cz",
+       "es",
+       "hr",
+       "hu",
+       "pl",
+       "ro",
+       "ru",
+       "se",
+       "tr",
+       "ua"
+      ]
+     },
+     "textLink1": {
+      "sizeMaps": [
+       "size-map-1025x0=\"200x70\""
+      ],
+      "excludedTlds": [
+       "bg",
+       "cz",
+       "es",
+       "hr",
+       "hu",
+       "pl",
+       "ro",
+       "ru",
+       "se",
+       "tr",
+       "ua"
+      ]
+     },
+     "textLink2": {
+      "sizeMaps": [
+       "size-map-1025x0=\"200x70\""
+      ],
+      "excludedTlds": [
+       "bg",
+       "cz",
+       "es",
+       "hr",
+       "hu",
+       "pl",
+       "ro",
+       "ru",
+       "se",
+       "tr",
+       "ua"
+      ]
+     },
+     "textLink5": {
+      "sizeMaps": [
+       "size-map-1025x0=\"200x70\""
+      ],
+      "excludedTlds": [
+       "es",
+       "bg",
+       "ru",
+       "ro",
+       "se",
+       "pl",
+       "hr",
+       "cz",
+       "tr"
+      ]
+     },
+     "textLink6": {
+      "sizeMaps": [
+       "size-map-1025x0=\"200x70\""
+      ],
+      "excludedTlds": [
+       "es",
+       "bg",
+       "ru",
+       "ro",
+       "se",
+       "pl",
+       "hr",
+       "cz",
+       "tr"
+      ]
+     },
+     "galleryMR": {
+      "sizeMaps": [
+       "size-map-1024x0=\"300x250\""
+      ]
+     },
+     "galleryTextLink": {
+      "sizeMaps": [
+       "size-map-1024x0=\"200x70\""
+      ]
+     },
+     "galleryItem": {
+      "sizeMaps": [
+       "size-map-0x0=\"\"",
+       "size-map-320x0=\"300x250,320x240,fluid\"",
+       "size-map-768x0=\"540x405,300x250\""
+      ]
+     },
+     "stage": {
+      "sizeMaps": [
+       "size-map-0x0=\"200x70,300x70,400x70\""
+      ]
+     },
+     "serviceBox1": {
+      "sizeMaps": [
+       "size-map-0x0=\"fluid\""
+      ]
+     }
+    }
+   },
+   "fraudReportSuccess": false,
+   "fraudReportUnsuccess": false,
+   "optimizelyResults": {
+    "desktopWhatsapp": null,
+    "lmAutomatchOnAs24PurchaseExperiment": null,
+    "abTest307ConsistentEmailCtaLabel": null,
+    "abTest380MiaUpliftCounterfactualExperiment": null,
+    "abTest424IntroduceEmailCapturingToTradeinInDe": null,
+    "abTest516AppBannerWithDynamicLinkOnMobileShare": null,
+    "abTest547DeclutterListPageCard": null,
+    "abTest560DeclutterListPageCardIt": null,
+    "abTest632DeclutterListPageCardImpactOfCheck24": null,
+    "abTest575RedirectToAlpAfterCall": null,
+    "abTest638Check24LogoSlice": null,
+    "abTest740ComparisonFeature": null,
+    "abTest855RelaxedFiltersCarouselCanada": null,
+    "abTest857ModelScopedSearchDe": "abtest-857-baseline",
+    "abTest773ConditionalPriceBadgeDe": null,
+    "abTest840Check24InsuranceSliceCta": null
+   },
+   "query": {
+    "slug": [
+     "bmw-3er-i-head-up-dab-led-rfk-komfortzg-tempomat-benzin-schwarz-cat_ma13gr100038ge28va106mt103tr196-2a7e2540-7151-4136-ac73-27c96710b3e4"
+    ]
+   },
+   "pageTitle": "BMW 320 Kombi in Schwarz gebraucht in Kuchen für € 28.990",
+   "collectWebVitals": true,
+   "seoLinkData": [
+    {
+     "id": "moreDetails",
+     "groupName": "Mehr Details",
+     "links": [
+      {
+       "url": "https://www.autoscout24.de/auto/bmw/",
+       "anchorText": "BMW"
+      },
+      {
+       "url": "https://www.autoscout24.de/auto/bmw/bmw-3er/bmw-320/",
+       "anchorText": "BMW 320"
+      },
+      {
+       "url": "https://www.autoscout24.de/auto/technische-daten/bmw/320/",
+       "anchorText": "BMW 320 Technische Daten"
+      }
+     ]
+    },
+    {
+     "id": "offers",
+     "groupName": "Angebote",
+     "links": [
+      {
+       "url": "https://www.autoscout24.de/lst/bmw",
+       "anchorText": "BMW Gebrauchtwagen"
+      },
+      {
+       "url": "https://www.autoscout24.de/lst/bmw/320",
+       "anchorText": "BMW 320 gebraucht"
+      },
+      {
+       "url": "https://www.autoscout24.de/lst/bmw/320/re_2022",
+       "anchorText": "BMW 320 2022"
+      },
+      {
+       "url": "https://www.autoscout24.de/lst/bmw/320/bt_kombi",
+       "anchorText": "BMW 320 Kombi"
+      }
+     ]
+    },
+    {
+     "id": "similarModels",
+     "groupName": "Alternative Modelle",
+     "links": [
+      {
+       "anchorText": "BMW 3er Gebraucht",
+       "url": "https://www.autoscout24.de/lst/bmw/3er"
+      },
+      {
+       "anchorText": "BMW 5er Gebraucht",
+       "url": "https://www.autoscout24.de/lst/bmw/5er"
+      },
+      {
+       "anchorText": "BMW 2er Gebraucht",
+       "url": "https://www.autoscout24.de/lst/bmw/2er"
+      },
+      {
+       "anchorText": "BMW 1er Gebraucht",
+       "url": "https://www.autoscout24.de/lst/bmw/1er"
+      }
+     ]
+    }
+   ],
+   "isMobile": false,
+   "newTaxonomyAvailable": null,
+   "marketplaceFeatureToggles": {
+    "currentMarketplace": {
+     "domain": "autoscout24",
+     "country": {
+      "iso": "de",
+      "tld": "de"
+     },
+     "language": {
+      "iso": "de"
+     },
+     "etldPlusOne": "autoscout24.de",
+     "slug": "AS_de_DE"
+    },
+    "pagePrefix": "angebote",
+    "isTraderCaMarketplace": false,
+    "isOneMarketplace": false,
+    "useVkhTaxonomyTitle": false,
+    "showVkhGeneratedListingTitles": false,
+    "supportsAPathDetailUrl": false,
+    "footnotes": {
+     "fixedFootnotes": true,
+     "fuel": false,
+     "fuelFallback": false,
+     "fuelWithoutFallback": false,
+     "fuelDisclaimer": true,
+     "finalPrice": false,
+     "monthlyRate": true,
+     "insuranceNote": false,
+     "disclaimer": false
+    },
+    "hideAppBanner": false,
+    "adPlacements": {
+     "hideAds": false
+    },
+    "favoritesPage": {
+     "loggedInFavoriteUpdatesOptIn": false,
+     "login": true,
+     "showLoginTeaserByDefault": false,
+     "showMobileAppLink": false,
+     "enableOMSearchLink": false,
+     "showTransmissionType": false,
+     "hideFuelConsumption": false,
+     "triggerFinanceApiCall": true,
+     "showReducedTag": false
+    },
+    "shared": {
+     "showSealPill": true,
+     "conditionalPriceBadge": true,
+     "cmpConsentNotRequired": false,
+     "useConsentmanagerCanadaCMP": false,
+     "favoritesEnabled": true,
+     "useLmsLeadRouting": false,
+     "longTermRental": false,
+     "enableOmCombinedLeadsTracking": false,
+     "feedbackStickyButton": false,
+     "feedbackCard": false,
+     "legalDisclaimer": false,
+     "onlyRecommendationsDisclaimerHidden": true,
+     "priceEvaluation": true,
+     "isConversionTrackingOn": false,
+     "dealerOffer": true,
+     "fuse": true,
+     "anonymousFuse": true,
+     "anonymousSaveSearch": false,
+     "saveSearch": true,
+     "hidePriceEvaluationPopupAndFilter": false,
+     "showTraderReducedPrice": false,
+     "hideTraderSuperDealOverlayBadge": false,
+     "enableNewPriceLabel": false,
+     "showFavoriteButtonVehicleRecommender": false,
+     "useShowcarCardsOnDealerRecommender": false,
+     "enableProvinceCodeInLocation": false,
+     "hideRefineSearch": false,
+     "showDealbuilder": false,
+     "newOfferListItemLabel": true,
+     "trendingListing": true,
+     "popularityStatistics": true,
+     "dpvStatistics": true,
+     "msrpAndNewVehicle": false,
+     "cnrCategories": false,
+     "noPriceLabelEnabled": false,
+     "vehicleOverview": true,
+     "isKaisaCallTrackingEnabled": false
+    },
+    "filters": {
+     "flatVehicleConditionOptions": false,
+     "showNearlyNewVehicleCondition": true,
+     "geoLocatorButton": true,
+     "body": true,
+     "buyWithConfidence": true,
+     "defaultRadius100": false,
+     "isLocationMandatoryAndReordered": false,
+     "traderSortingKeys": false,
+     "sorting": {
+      "financeRate": true,
+      "leasingRate": true
+     },
+     "countries": true,
+     "superDeal": true,
+     "seller": true,
+     "hideDamagedVehicleFilterOnDealerList": false,
+     "isEngineTypeEnabled": false,
+     "isDriveTrainEnabled": false,
+     "provinceAndNationalBasedLocationSearch": false,
+     "traderVehicleCondition": false,
+     "isFreeTextPriceFilterEnabled": false,
+     "showModelTrimLabel": false,
+     "filterMakeModelChips": false,
+     "searchMask": {
+      "makeModelFilter": {
+       "supportsMultipleMakeModelSelections": true
+      },
+      "locationFilter": {
+       "isLocationMandatoryAndReordered": false
+      },
+      "priceFilter": {
+       "priceEvaluation": false,
+       "traderReducedPrice": false,
+       "superDeal": true,
+       "superDealText": true,
+       "superDealInfoLink": true,
+       "vatReportable": true,
+       "dollarPrice": false
+      },
+      "vehicleConditionFilter": {
+       "filterCounter": false,
+       "toggleOppositeNewUsed": false,
+       "supportsDamagedOption": false,
+       "supportsCpoOption": false
+      },
+      "environmentFilter": {
+       "emissionSticker": true
+      },
+      "exteriorColorAndPaintworkFilter": {
+       "paintworkFilter": true
+      },
+      "warrantyAndHistoryAndSealsFilter": {
+       "insuranceHuAu": true,
+       "accidentChip": false,
+       "seals": true,
+       "newAccidentFilter": true
+      },
+      "powerFilter": {
+       "newDriver": false,
+       "enableHPOnlyFilter": false
+      },
+      "fuelTypeFilter": {
+       "electricRange": true
+      },
+      "showEquipmentHelpText": false,
+      "shared": {
+       "frCaImperialUnits": false
+      }
+     }
+    },
+    "listItem": {
+     "showDistanceToListing": false,
+     "hideShareButton": false,
+     "alwaysRenderTitleAsLink": false,
+     "useSimplifiedVehicleDetails": false,
+     "showTraderJustListed": false
+    },
+    "listPage": {
+     "hideSavedSearchInRecommendations": false,
+     "socialLoginInSaveSearch": true,
+     "hideRecommendations": false,
+     "shouldRefetchForLowResults": true,
+     "allowPersonalizationCookiesWithoutCMP": false,
+     "saveSearchWithMarketplaceContext": false,
+     "saveSearchPrimaryIconWhite": false,
+     "showModelSeoLinks": true,
+     "deliverablesInTail": true,
+     "saveSearchDoiCheckbox": true,
+     "isCustomListPageEnabled": false,
+     "simplifiedNoResultsLayout": false,
+     "hideContentBannerAndSkies": false,
+     "reduceListPageContentbannersHeight": false,
+     "enableDealerPage": false,
+     "enableHreflang": false,
+     "showCityInDealerInfoTitle": false,
+     "deleteUnknownParameter": false,
+     "sortAndPageSize": false,
+     "extendedAdSlotRepetition": false,
+     "supportsDeclutteredListItem": true,
+     "saseAccountCreationModal": true,
+     "displaySortTextOnMobile": false,
+     "useListPageUrlParser": false,
+     "seoToolsEnhancedTax": false
+    },
+    "detailsPage": {
+     "useMarketplaceCatalogResearchLinks": false,
+     "markExternalLinks": false,
+     "showLicensePlate": false,
+     "immediateAvailability": true,
+     "showBestPricedDealerBadge": false,
+     "dealerLink": true,
+     "dealerStageAreaLinkOut": true,
+     "enableAutomatch": true,
+     "enableAutomatchForPrivateAndGoLiteSellers": false,
+     "sendLeadsToAutomatchApi": true,
+     "showInfoPageLink": true,
+     "showImprintLink": true,
+     "showVehicleCondition": false,
+     "showTraderJustListed": false,
+     "showTraderCpo": false,
+     "showTraderDealerRecommendations": false,
+     "showOMPFraudReport": false,
+     "hideSMSPhoneNumbers": false,
+     "amiraVoiceCallFlowEnabled": true,
+     "hideContactName": false,
+     "hideCustomerSince": false,
+     "contactHeading": true,
+     "contactSpeaksText": true,
+     "contactLanguagePills": false,
+     "enableTraderSeo": false,
+     "enableGalleryLeadForm": false,
+     "galleryMrRefreshEnabled": false,
+     "galleryMrRefreshNonEngagedEnabled": true,
+     "privacyAgreementCheckbox": true,
+     "privacyAgreementSection": true,
+     "showRatingsComponent": true,
+     "sellingIngress": true,
+     "enableBuyOrLeaseToggleInStage": true,
+     "showCylinderCapacity": false,
+     "isSimplifiedVehicleOverview": false,
+     "safeTrade": true,
+     "buyerInsights": true,
+     "basicPriceHistoryLink": false,
+     "extendedPriceHistoryLink": true,
+     "expandableDealerOpeningHours": false,
+     "singleLineDealerAddress": false,
+     "enablePriceAlertsSimilarListings": false,
+     "aiVehicleHighlights": true,
+     "showPriceDisclaimer": false,
+     "carfax": true,
+     "alternativeOffers": true
+    },
+    "showComparePageIntegrations": true,
+    "afterLeadPage": {
+     "showDealerTag": true,
+     "showDealerName": false,
+     "additionalCTA": false
+    }
+   },
+   "breadcrumbs": [
+    {
+     "url": "/",
+     "name": "shared.home"
+    },
+    {
+     "url": "/lst",
+     "name": "shared.search_noun"
+    },
+    {
+     "url": "/lst/bmw",
+     "name": "BMW"
+    },
+    {
+     "url": "/lst/bmw/3er",
+     "name": "3er"
+    },
+    {
+     "url": "https://www.autoscout24.de/angebote/bmw-3er-i-head-up-dab-led-rfk-komfortzg-tempomat-benzin-schwarz-cat_ma13gr100038ge28va106mt103tr196-2a7e2540-7151-4136-ac73-27c96710b3e4",
+     "name": "BMW 320 i Head-Up DAB LED RFK Komfortzg. Tempomat"
+    }
+   ],
+   "trafficAnalysisResult": "ok",
+   "hasConsentCookie": false,
+   "isInitialRequest": true
+  },
+  "__N_SSP": true
+ },
+ "page": "/details/[...slug]",
+ "query": {
+  "slug": [
+   "bmw-3er-i-head-up-dab-led-rfk-komfortzg-tempomat-benzin-schwarz-cat_ma13gr100038ge28va106mt103tr196-2a7e2540-7151-4136-ac73-27c96710b3e4"
+  ]
+ },
+ "buildId": "as24-search-funnel_main-20261219164345",
+ "assetPrefix": "/assets/as24-search-funnel",
+ "isFallback": false,
+ "isExperimentalCompile": false,
+ "dynamicIds": [
+  66280,
+  31960,
+  11477,
+  71601,
+  79007,
+  65971,
+  15508,
+  94369,
+  35160,
+  94746
+ ],
+ "gssp": true,
+ "scriptLoader": []
+}

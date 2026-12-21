@@ -1,0 +1,71 @@
+{% extends "base.html" %}{% block title %}Calculateur{% endblock %}
+{% block body %}
+<h1>Calculateur d'import</h1>
+<div class="card" style="margin-bottom:16px"><span class="small">Pour une annonce <b>AutoScout24.de</b>, le plus complet est d'envoyer <code>/analyse URL</code> au bot Telegram : tu reçois la fiche entière avec la revente estimée. Ce calculateur sert pour <b>mobile.de, Kleinanzeigen</b> ou n'importe quel garage. Il fonctionne directement dans ton navigateur.</span></div>
+<form id="f" class="card" onsubmit="event.preventDefault();calc()">
+<div class="grid g4">
+<div><label>Prix TTC (€)</label><input name="price" required></div>
+<div><label>Prix HT si affiché (€)</label><input name="price_net"></div>
+<div><label>1re immatriculation</label><input type="month" name="first_reg" required></div>
+<div><label>Kilométrage</label><input name="km" required></div>
+<div><label>Puissance (kW)</label><input name="kw" required></div>
+<div><label>CO2 WLTP (g/km, COC)</label><input name="co2"></div>
+<div><label>Masse en ordre de marche (kg)</label><input name="mass"></div>
+<div><label>Énergie</label><select name="fuel"><option value="petrol">Essence</option><option value="diesel">Diesel</option><option value="hybrid_petrol">Hybride essence</option><option value="hybrid_diesel">Hybride diesel</option><option value="electric">Électrique</option></select></div>
+<div><label>Hybride</label><select name="hybrid"><option value="">Non</option><option value="hev">HEV / micro</option><option value="phev">Rechargeable (&gt;50 km)</option></select></div>
+<div><label>Vendeur</label><select name="seller"><option value="dealer">Pro</option><option value="private">Particulier</option></select></div>
+<div><label>COC fourni ?</label><select name="coc"><option value="">Je ne sais pas</option><option value="yes">Oui</option><option value="no">Non</option></select></div>
+<div><label>Distance jusqu'à chez toi (km)</label><input name="distance" value="750"></div>
+<div><label>Prix de revente FR affiché (€)</label><input name="resale" required placeholder="cote La Centrale / LBC"></div>
+<div><label>Statut acheteur</label><select name="mode"><option value="particulier">Particulier</option><option value="pro">Pro (TVA)</option></select></div>
+<div><label><input type="checkbox" name="vat" style="width:auto"> MwSt. ausweisbar</label></div>
+</div>
+<div style="margin-top:12px"><button class="btn p">Calculer</button></div>
+</form>
+<div id="out" class="grid g2" style="margin-top:16px"></div>
+<script>
+const F={{ fdata|tojson }}, S={{ sdict|tojson }}, TODAY=new Date('{{ today }}');
+document.querySelector('[name=mode]').value=S.buyer_mode;
+const eur=v=>Math.round(v||0).toLocaleString('fr-FR').replace(/\u202f/g,' ')+' €';
+function months(d,on){let m=(on.getFullYear()-d.getFullYear())*12+on.getMonth()-d.getMonth(); if(on.getDate()<d.getDate())m--; return Math.max(m,0)}
+function decote(m){if(m<=0)return 0; for(const [u,p] of F.decote) if(m<=u) return p; return 100}
+function grid(d){const y=d.getFullYear(),mo=d.getMonth()+1;
+  if(y<2015)return null; if(y<=2016)return F.grids['2015']; if(y<=2019)return F.grids[String(y)];
+  if(y===2020)return F.grids[mo<=2?'2020a':'2020b']; if(y<=2023)return F.grids[String(y)];
+  if(y===2024||(y===2025&&mo<=2))return F.grids['2024']; if(y===2025)return F.grids['2025']; return F.grids['2026']}
+function gridAmount(g,co2){const gr=Math.round(co2); if(gr<g.start)return 0; const i=gr-g.start; return i<g.values.length?g.values[i]:g.cap}
+function massMalus(mass,y){const b=F.mass[String(Math.min(y,2026))]; if(!b||y<2022)return 0; let t=0;mass=Math.round(mass);
+  b.forEach(([lo,rate],i)=>{const hi=i+1<b.length?b[i+1][0]-1:1e6; if(mass>=lo)t+=(Math.min(mass,hi)-lo+1)*rate}); return t}
+function cheval(on){const maj=on<new Date('2026-03-01')?0:(on.getFullYear()===2026?14:12); return 54.95+maj}
+function calc(){
+  const f=Object.fromEntries(new FormData(document.getElementById('f'))); const n=k=>f[k]?parseFloat(String(f[k]).replace(/\s/g,'').replace(',','.')):null;
+  const [y,mo]=f.first_reg.split('-').map(Number), reg=new Date(y,mo-1,1), notes=[];
+  const m=months(reg,TODAY), dec=decote(m), elec=f.fuel==='electric', co2=elec?0:(n('co2')||0), kw=n('kw')||0;
+  if(!n('co2')&&!elec) notes.push('CO2 non renseigné : malus calculé à 0, à confirmer avec le COC.');
+  const g=grid(reg); let co2raw=(g&&!elec)?gridAmount(g,co2):0;
+  let mass=n('mass'), massraw=0; if(mass&&!elec){ if(f.hybrid==='hev')mass-=100; else if(f.hybrid==='phev')mass-=Math.min(200,0.15*mass); massraw=massMalus(mass,y) }
+  const cap=F.caps[String(y)]||(y>=2026?80000:1e9); const malus=Math.round(Math.min(co2raw+massraw,cap)*(100-dec)/100);
+  const cv=kw?Math.max(1,Math.round(co2/45+Math.pow(kw/40,1.6))):0; let ch=cheval(TODAY); if(m>=120){ch/=2;notes.push('10 ans ou plus : taxe régionale divisée par 2.')}
+  const cg=cv*ch+13.76, dist=n('distance')||750;
+  const transport=S.transport_mode==='camion'?S.truck_base_eur+S.truck_eur_per_km*dist:S.export_plates_eur+S.export_insurance_eur+S.export_kfz_tax_eur+S.train_ticket_eur+dist*(S.fuel_eur_per_km+S.tolls_eur_per_km*0.5);
+  const dealer=f.seller==='dealer'; const coc=f.coc==='yes'?0:(f.coc==='no'||!dealer?S.coc_eur:S.coc_eur/2);
+  const ct=m>48?S.ct_eur:0, prep=S.prep_base_eur+S.prep_per_year_eur*m/12, resale=(n('resale')||0)*(1-S.sale_discount_pct/100);
+  let purchase=n('price')||0, vat=0, basis='TTC'; const net=n('price_net'), newF=m<6||(n('km')||0)<6000;
+  if(f.mode==='pro'&&f.vat&&net){purchase=net;basis='HT (autoliquidation)';vat=resale-resale/1.2}
+  else if(f.mode==='pro'){const mg=Math.max(resale-purchase,0);vat=mg-mg/1.2;basis='TVA sur marge'}
+  else if(newF){const ht=net||purchase/1.19;vat=0.2*ht;purchase=ht;notes.push('NEUF FISCALEMENT (< 6 mois ou < 6 000 km) : TVA française 20 %.')}
+  const cont=purchase*S.contingency_pct/100;
+  const total=purchase+transport+coc+ct+S.vin_report_eur+cg+malus+prep+S.resale_fees_eur+cont+vat, profit=resale-total;
+  const row=(l,v,b)=>`<tr><${b?'th':'td'}>${l}</${b?'th':'td'}><${b?'th':'td'} class="r">${v}</${b?'th':'td'}></tr>`;
+  document.getElementById('out').innerHTML=`<div class="card"><h2>Résultat</h2><table>
+   ${row('Achat ('+basis+')',eur(purchase))}${row('Rapatriement ('+dist+' km)',eur(transport))}
+   ${row('Carte grise IDF ('+cv+' CV × '+ch.toFixed(2)+' €)',eur(cg))}
+   ${row('Malus ('+(g?g.label:'aucun')+', brut '+eur(co2raw)+' + masse '+eur(massraw)+', décote '+dec+' %)',eur(malus))}
+   ${row('COC · CT · VIN',eur(coc+ct+S.vin_report_eur))}${row('Préparation · revente · imprévus',eur(prep+S.resale_fees_eur+cont))}
+   ${vat?row('TVA française',eur(vat)):''}${row('Coût total',eur(total),1)}${row('Revente encaissée estimée',eur(resale))}
+   ${row('Marge nette',`<span class="${profit>0?'pos':'neg'}">${eur(profit)} (${total?(profit/total*100).toFixed(1):0} %)</span>`,1)}</table></div>
+   <div class="card"><h2>Points d'attention</h2>${notes.map(x=>`<div class="small" style="margin-bottom:6px"><span class="pill warn">!</span> ${x}</div>`).join('')||'<span class="small mute">Rien de particulier.</span>'}
+   <p class="small mute">Avant d'acheter, suis la checklist : VIN, Teil I et II, COC, Scheckheft, TÜV, facture § 25a ou TVA, plaques export.</p></div>`;
+}
+</script>
+{% endblock %}

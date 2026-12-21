@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Recherches{% endblock %}
+{% block body %}
+<h1>Recherches surveillées</h1>
+<div class="card" style="margin-bottom:16px">
+<table><tr><th>Nom</th><th>Dernier passage</th><th>Résultats</th><th>État</th></tr>
+{% for s in searches %}
+<tr><td><b>{{ s.name }}</b><br><a class="small mute" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.url[:90] }}…</a>
+{% if s.last_error %}<br><span class="pill bad">{{ s.last_error[:120] }}</span>{% endif %}</td>
+<td class="small">{{ s.last_run|ago }}</td><td>{{ s.last_count }}</td>
+<td><span class="pill {{ 'ok' if s.active else 'info' }}">{{ 'Actif' if s.active else 'Inactif' }}</span></td></tr>
+{% endfor %}</table></div>
+<div class="card">
+<h2>Ajouter ou modifier une recherche</h2>
+<ol class="small">
+<li>Fais ta recherche sur <a href="https://www.autoscout24.de" target="_blank" rel="noopener">autoscout24.de</a> avec tes filtres (marque, modèle, année, km, prix, boîte…) et copie l'URL.</li>
+<li>{% if repo %}Ouvre <a href="https://github.com/{{ repo }}/edit/main/config/searches.json" target="_blank" rel="noopener">config/searches.json</a>{% else %}Ouvre le fichier <code>config/searches.json</code>{% endif %} et ajoute une ligne <code>{"name": "Golf 8 GTI 2021+", "url": "https://www.autoscout24.de/lst/...", "active": true}</code>.</li>
+<li>Clique sur « Commit changes » : c'est pris en compte au passage suivant.</li>
+</ol>
+<p class="small mute">Le bot trie toujours par « plus récentes d'abord » et analyse chaque nouvelle annonce ou baisse de prix.</p>
+</div>
+{% endblock %}
