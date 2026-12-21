@@ -66,13 +66,19 @@ def parse_search(nd: dict) -> list[dict]:
             "first_reg": t.get("firstRegistration"),
             "make": l["vehicle"].get("make"), "model": l["vehicle"].get("model"),
             "image": (l.get("images") or [None])[0],
+            "price_label": t.get("priceLabel"),
         })
     return out
 
 
-def search(search_url: str) -> list[dict]:
-    nd = fetch.get_next_data(newest_url(search_url))
-    return parse_search(nd) if nd else []
+def search(search_url: str, pages: int = 1) -> list[dict]:
+    out: list[dict] = []
+    for p in range(1, pages + 1):
+        nd = fetch.get_next_data(with_params(newest_url(search_url), page=p) if p > 1 else newest_url(search_url))
+        if not nd:
+            break
+        out += parse_search(nd)
+    return out
 
 
 # ---------------------------------------------------------------- fiche détaillée
@@ -166,6 +172,28 @@ def comparables_url(car: dict, page: int = 1) -> str:
     return f"{FR}/lst/{make}/{model}?{urlencode(params)}"
 
 
+BODY = {"break": ("kombi", "touring", "avant", "variant", "break", "estate", "sw", "sports tourer", "t-modell", "station", "combi", "sportbrake", "shooting"),
+        "berline": ("limousine", "berline", "sedan", "lim"),
+        "cabrio": ("cabrio", "cabriolet", "roadster"), "coupe": ("coupé", "coupe"),
+        "suv": ("suv", "geländewagen", "pick-up", "4x4", "crossover"),
+        "compacte": ("kleinwagen", "citadine", "compacte", "hatchback", "sportback", "schrägheck")}
+
+
+def body_class(s) -> str | None:
+    s = (s or "").lower()
+    for k, words in BODY.items():
+        if any(w in s for w in words):
+            return k
+    return None
+
+
+def gearbox_auto(s) -> bool | None:
+    s = (s or "").lower()
+    if not s:
+        return None
+    return any(w in s for w in ("auto", "dsg", "tronic", "cvt", "dct"))
+
+
 def slug(s: str) -> str:
     s = s.lower().strip().replace("_", "-").replace(" ", "-")
     return {"vw": "volkswagen", "mercedes": "mercedes-benz"}.get(s, s)
@@ -178,7 +206,10 @@ def parse_comparables(nd: dict) -> list[dict]:
         t = l.get("tracking", {})
         p, km, reg = _num(t.get("price")), _num(t.get("mileage")), _reg_date(t.get("firstRegistration"))
         if p and km is not None and reg and (l.get("location") or {}).get("countryCode", "FR") == "FR":
+            v = l.get("vehicle") or {}
             out.append({"price": p, "km": km, "reg": reg.isoformat(), "url": FR + l["url"],
+                        "private": (l.get("seller") or {}).get("type") != "Dealer",
+                        "body": body_class(v.get("variant")), "auto": gearbox_auto(v.get("transmission")),
                         "title": f"{l['vehicle'].get('make')} {l['vehicle'].get('model')} "
                                  f"{l['vehicle'].get('modelVersionInput') or ''}".strip()})
     return out
@@ -197,13 +228,25 @@ def fetch_comparables(car: dict, pages: int = 2) -> list[dict]:
     return comps
 
 
+DEALER_PREMIUM = 0.08  # écart constaté prix garage (avec garantie) / prix particulier
+
+
 def estimate_resale(car: dict, comps: list[dict], on: date | None = None) -> dict:
     """Prix FR affiché estimé pour CE véhicule : régression prix ~ km + âge si assez de points, sinon médiane ajustée."""
     on = on or date.today()
     reg = _reg_date(car["first_reg"]) or on
     age_t = (on - reg).days / 30.4
     km_t = car.get("km") or 0
-    pts = [(c["price"], c["km"], (on - date.fromisoformat(c["reg"])).days / 30.4) for c in comps]
+    # même carrosserie (break ≠ berline) et même boîte, si assez d'annonces pour rester fiable
+    body, auto = body_class(car.get("body")), gearbox_auto(car.get("transmission"))
+    same = [c for c in comps if (not body or not c.get("body") or c["body"] == body)
+            and (auto is None or c.get("auto") is None or c["auto"] == auto)]
+    if len(same) >= 6:
+        comps = same
+    # Prix « particulier » : on revend en particulier, sans garantie garage -> annonces de pros ramenées à -8 %
+    n_priv = sum(1 for c in comps if c.get("private"))
+    pts = [(c["price"] * (1 if c.get("private", True) else 1 - DEALER_PREMIUM), c["km"],
+            (on - date.fromisoformat(c["reg"])).days / 30.4) for c in comps]
     n = len(pts)
     if n == 0:
         return {"estimate": None, "n": 0, "confidence": 0, "method": "aucun comparable"}
@@ -223,7 +266,8 @@ def estimate_resale(car: dict, comps: list[dict], on: date | None = None) -> dic
         method = f"médiane de {n} annonces FR ajustée au km"
     spread = (statistics.pstdev(prices) / med) if n > 1 else 0.5
     conf = min(100, int(20 + 6 * min(n, 10) - 60 * min(spread, 0.5)))
-    return {"estimate": round(est, -1), "n": n, "median": med, "confidence": max(conf, 5), "method": method,
+    return {"estimate": round(est, -1), "n": n, "n_private": n_priv, "median": med, "confidence": max(conf, 5),
+            "method": method + (f" · prix pros −{int(DEALER_PREMIUM * 100)} % (garantie garage)" if n_priv < n else ""),
             "low": round(min(prices)), "high": round(max(prices))}
 
 

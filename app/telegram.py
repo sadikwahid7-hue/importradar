@@ -46,6 +46,19 @@ def eur(v) -> str:
     return f"{int(round(v or 0)):,} €".replace(",", " ")
 
 
+def _pub(car: dict) -> str:
+    from datetime import datetime, timezone
+    try:
+        t = datetime.fromisoformat(car["created"].replace("Z", "+00:00")) if car.get("created") else None
+    except ValueError:
+        t = None
+    if not t:
+        return ""
+    m = int((datetime.now(timezone.utc) - t).total_seconds() // 60)
+    when = f"{m} min" if m < 60 else (f"{m // 60} h" if m < 2880 else f"{m // 1440} j")
+    return ("🔥 Publiée il y a " if m < 180 else "🕒 Publiée il y a ") + when + "\n"
+
+
 def _src(car: dict) -> str:
     src = car.get("source") or ""
     name = "AutoScout24" if "autoscout" in src else ("Kleinanzeigen" if "klein" in src else "mobile.de")
@@ -72,6 +85,7 @@ def deal_text(row: dict) -> str:
         f"<b>{e(car['title'][:70])}</b>\n"
         f"💶 Prix <b>{eur(car['price'])}</b> · 💰 Bénéfice net <b>{'+' if c['profit'] > 0 else ''}{eur(c['profit'])}</b> ({c['roi_pct']} %)\n"
         f"{drop}"
+        f"{_pub(car)}"
         f"📅 {reg[5:7]}/{reg[:4]} · 🛣 {int(car.get('km') or 0):,} km".replace(",", " ")
         + (f" · {car['hp']} ch" if car.get("hp") else "") + f" · {e(car.get('fuel_label') or '')}\n"
         f"🧮 Revente 🇫🇷 {eur(c['resale_price'])} − achat − frais {eur(fees)}\n"

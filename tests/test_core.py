@@ -145,3 +145,15 @@ def test_cost_lines_add_up_to_total():
     # 2016 : barème officiel 136-140 g = 250 € (avant décote)
     from app import fiscal
     assert fiscal.co2_grid(date(2016, 5, 1)).amount(139) == 250
+
+
+def test_resale_private_equivalent_and_body():
+    from app.sources import autoscout24 as as24
+    car = {"first_reg": "2019-06", "km": 80000, "body": "Kombi", "transmission": "Automatik"}
+    base = dict(km=80000, reg="2019-06-01", url="x", auto=True)
+    comps = [dict(base, price=20000, private=False, body="break") for _ in range(6)] + \
+            [dict(base, price=30000, private=True, body="berline") for _ in range(6)]
+    r = as24.estimate_resale(car, comps, on=date(2026, 12, 21))
+    assert r["n"] == 6 and r["n_private"] == 0          # seuls les breaks gardés
+    assert abs(r["estimate"] - 18400) <= 50              # prix garage -8 %
+    assert as24.body_class("Touring") == "break" and as24.body_class("Berline") == "berline"

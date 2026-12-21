@@ -75,7 +75,7 @@ jobs:
           others=$(gh api "repos/${{ github.repository }}/actions/workflows/radar.yml/runs?per_page=20" \
             --jq '[.workflow_runs[] | select(.status != "completed" and .id != ${{ github.run_id }})] | length')
           if [ "$others" = "0" ]; then
-            sleep 60
+            sleep 5
             gh workflow run radar.yml --repo "${{ github.repository }}" --ref main && echo "passage suivant programmé"
           else
             echo "un passage est déjà prévu ($others)"

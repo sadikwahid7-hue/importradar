@@ -75,9 +75,15 @@
     </div>
     <div class="card">
       <h2>Revente en France</h2>
-      <div class="small">Méthode : {{ rs.method }} · médiane {{ (rs.median or 0)|eur }} · confiance {{ rs.confidence }}/100</div>
-      {% if comps_url %}<div style="margin-top:8px"><a class="btn s" href="{{ comps_url }}" target="_blank" rel="noopener">Voir les comparables FR ↗</a>
-      <span class="small mute">Vérifiez aussi La Centrale / Leboncoin avant d'acheter.</span></div>{% endif %}
+      <div class="kpi"><div class="k">Prix de revente retenu (encaissé)</div><div class="v">{{ c.resale_price|eur }}</div></div>
+      <div class="small" style="margin-top:4px">Basé sur {{ rs.n }} voitures comparables en vente en France{% if rs.n_private is defined %} (dont {{ rs.n_private }} de particuliers){% endif %} · fourchette {{ (rs.low or 0)|eur }} – {{ (rs.high or 0)|eur }} · confiance {{ rs.confidence }}/100</div>
+      <div class="small mute">{{ rs.method }} · puis −{{ settings.sale_discount_pct }} % de négociation de ton acheteur.</div>
+      <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+        {% if comps_url %}<a class="btn s" href="{{ comps_url }}" target="_blank" rel="noopener">Comparables AutoScout24 FR ↗</a>{% endif %}
+        <a class="btn s" href="{{ fr_links.lbc }}" target="_blank" rel="noopener">Leboncoin ↗</a>
+        <a class="btn s" href="{{ fr_links.lc }}" target="_blank" rel="noopener">La Centrale ↗</a>
+      </div>
+      <div class="small mute" style="margin-top:6px">Leboncoin et La Centrale bloquent les robots : vérifie d'un clic les prix de la même voiture (année ±1, km proches) avant d'acheter.</div>
     </div>
     <div class="card">
       <h2>Signaux</h2>

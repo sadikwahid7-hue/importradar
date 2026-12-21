@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import logging
 import os
+import json
 import random
 import threading
 import time
@@ -20,7 +21,7 @@ MAX_DETAILS_PER_SEARCH = int(os.getenv("MAX_DETAILS_PER_SEARCH", "12"))
 
 
 def comps_for(car: dict) -> list[dict]:
-    key = as24.comparables_url(car)
+    key = "v2|" + as24.comparables_url(car)  # v2 : comparables avec type de vendeur, carrosserie, boîte
     cached = db.comps_get(key)
     if cached is not None:
         return cached
@@ -51,17 +52,26 @@ def process_car(car: dict, search_id: int | None = None, notify: bool = True) ->
     return row
 
 
+PRIORITY = ("toutes marques", "tout le marché")
+
+
 def run_search(srow) -> int:
+    """Les recherches « toutes marques » (triées plus récentes d'abord) passent en premier et plus en profondeur :
+    c'est elles qui attrapent une annonce quelques minutes après sa mise en ligne."""
     new = 0
+    prio = any(k in srow["name"].lower() for k in PRIORITY)
+    src = source_for(srow["url"])
     try:
-        results = source_for(srow["url"]).search(srow["url"])
+        results = src.search(srow["url"], pages=2) if (prio and src is as24) else src.search(srow["url"])
     except Exception as e:  # noqa: BLE001
         db.x("UPDATE searches SET last_run=?, last_error=? WHERE id=?", (time.time(), str(e)[:300], srow["id"]))
         log.exception("search %s", srow["name"])
         return 0
     s = db.get_settings()
-    in_budget = [r for r in results if not r.get("price") or s.min_purchase_eur <= r["price"] <= s.max_purchase_eur]
-    for r in in_budget[:MAX_DETAILS_PER_SEARCH]:
+    in_budget = [r for r in results if (not r.get("price") or s.min_purchase_eur <= r["price"] <= s.max_purchase_eur)
+                 # déjà trop cher pour le marché allemand (évaluation AutoScout24) : aucune chance de marge
+                 and r.get("price_label") not in ("increased-price", "high-price")]
+    for r in in_budget[:(MAX_DETAILS_PER_SEARCH * 3 if prio else MAX_DETAILS_PER_SEARCH)]:
         old_price = db.seen_price(r["id"])
         if old_price is not None and old_price == r["price"]:
             continue
@@ -80,6 +90,31 @@ def run_search(srow) -> int:
     return new
 
 
+def reestimate_old(limit: int = 25, budget_s: float = 90) -> int:
+    """Refait l'estimation de revente (nouvelle méthode) des annonces déjà en base, quelques-unes par passage."""
+    start, n = time.time(), 0
+    s = db.get_settings()
+    for r in db.q("SELECT id, car, analysis FROM listings ORDER BY profit DESC"):
+        if n >= limit or time.time() - start > budget_s:
+            break
+        a = json.loads(r["analysis"])
+        if "n_private" in (a.get("resale") or {}):
+            continue
+        car = json.loads(r["car"])
+        try:
+            a = analyzer.analyze(car, comps_for(car), s)
+        except Exception:  # noqa: BLE001
+            log.exception("réestimation %s", r["id"])
+            continue
+        c = a["costs"]
+        db.x("UPDATE listings SET analysis=?, profit=?, roi=?, score=?, confidence=? WHERE id=?",
+             (json.dumps(a, ensure_ascii=False), c["profit"], c["roi_pct"], a["score"], a["confidence"], r["id"]))
+        n += 1
+    if n:
+        log.info("revente réestimée (prix particulier, même carrosserie) : %s annonces", n)
+    return n
+
+
 def scan_once(budget_s: float | None = None) -> int:
     """budget_s : temps max (s) pour tenir dans la durée d'un job GitHub Actions."""
     total = 0
@@ -91,6 +126,8 @@ def scan_once(budget_s: float | None = None) -> int:
         total += run_search(srow)
         time.sleep(random.uniform(3, 8))
     total += scan_mobilede_mail()
+    if not budget_s or time.time() - start < budget_s:
+        reestimate_old()
     db.kv_set("last_scan", time.time())
     return total
 

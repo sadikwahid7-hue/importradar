@@ -12,7 +12,8 @@
   <input id="pmax" type="number" placeholder="Prix max €" style="width:100px">
   <input id="kmax" type="number" placeholder="Km max" style="width:90px">
   <input id="ymin" type="number" placeholder="Année min" style="width:95px">
-  <select id="age" style="width:auto"><option value="">Toutes dates</option><option value="1">Dernières 24 h</option><option value="3">3 derniers jours</option><option value="7">7 derniers jours</option></select>
+  <select id="sortsel" style="width:auto"><option value="pub">🔥 Plus récentes d'abord</option><option value="profit">💰 Meilleur bénéfice d'abord</option></select>
+  <select id="age" style="width:auto"><option value="">Toutes dates</option><option value="0.125">Dernières 3 h</option><option value="1">Dernières 24 h</option><option value="3">3 derniers jours</option><option value="7">7 derniers jours</option></select>
   <input id="q" placeholder="Recherche : modèle, ville…" style="max-width:190px;margin-left:auto">
   <button class="btn s" id="reset">Réinitialiser</button>
 </div>
@@ -24,14 +25,16 @@ const ALL=IR.listings||[]; const $=id=>document.getElementById(id);
 const F=JSON.parse(localStorage.getItem('ir_filters')||'{}'); const MOBILE=matchMedia('(max-width:700px)').matches;
 document.getElementById('fbtn').onclick=()=>document.querySelector('.ft').classList.toggle('open');
 if(IR.dealers_only) document.getElementById('seller').style.display='none';
-let view=MOBILE?'cards':(localStorage.getItem('ir_view')||'table'), sortK=F.sortK||'profit', sortD=F.sortD||-1;
+let view=MOBILE?'cards':(localStorage.getItem('ir_view')||'table'), sortK=F.sortK||'pub', sortD=F.sortD||-1;
 [...new Set(ALL.map(l=>l.src))].sort().forEach(s=>$('src').add(new Option(s,s)));
 [...new Set(ALL.map(l=>l.make).filter(Boolean))].sort().forEach(s=>$('make').add(new Option(s,s)));
 const IDS=['rank','src','make','seller','pmax','kmax','ymin','age','q'];
+if(F.sortK) $('sortsel').value=F.sortK==='pub'?'pub':'profit';
+$('sortsel').addEventListener('input',()=>{sortK=$('sortsel').value;sortD=-1;render();});
 IDS.forEach(id=>{ if(F[id]!=null) $(id).value=F[id]; $(id).addEventListener('input',render); });
 $('reset').onclick=()=>{ IDS.forEach(id=>$(id).value=id==='rank'?'2':''); render(); };
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(MOBILE)return;view=b.dataset.view;localStorage.setItem('ir_view',view);render();});
-const COLS=[['img','',null],['title','Véhicule','title'],['pm','Prix · bénéfice net','profit'],['v','Verdict','rank'],['resale','Revente FR','resale'],['roi','Renta.','roi'],['target','Prix cible négo','target'],['city','Lieu · vendeur','dist'],['c','Contact',null],['st','Suivi',null]];
+const COLS=[['img','',null],['title','Véhicule','title'],['pm','Prix · bénéfice net','profit'],['v','Verdict','rank'],['resale','Revente FR','resale'],['roi','Renta.','roi'],['target','Prix cible négo','target'],['city','Lieu · vendeur','dist'],['pub','En ligne','pub'],['c','Contact',null],['st','Suivi',null]];
 const val=(l,k)=>k==='rank'?l.v.rank*1e7+l.profit:k==='title'?l.title.toLowerCase():(l[k]??-1e9);
 function stBtns(l){ return [['favorite','★','Favori'],['contacted','📞','Contacté'],['bought','✓','Acheté'],['hidden','✕','Masquer']].map(([s,i,t])=>`<a class="ic ${ST[l.id]===s?'on':''}" title="${t}" href="#" onclick="event.preventDefault();event.stopPropagation();setStatus('${esc(l.id)}','${s}')">${i}</a>`).join(''); }
 function rows(){
@@ -39,12 +42,12 @@ function rows(){
   const q=f.q.toLowerCase(), now=Date.now()/1000;
   return ALL.filter(l=>ST[l.id]!=='hidden' && l.v.rank>=+f.rank && (!f.src||l.src===f.src) && (!f.make||l.make===f.make)
     && (!f.seller||(f.seller==='pro')===l.pro) && (!f.pmax||l.price<=+f.pmax) && (!f.kmax||l.km<=+f.kmax) && (!f.ymin||l.year>=+f.ymin)
-    && (!f.age||now-l.first<=+f.age*86400) && (!q||(l.title+' '+l.city+' '+l.make+' '+l.seller).toLowerCase().includes(q)))
+    && (!f.age||now-(l.pub||l.first)<=+f.age*86400) && (!q||(l.title+' '+l.city+' '+l.make+' '+l.seller).toLowerCase().includes(q)))
    .sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK); return (x>y?1:x<y?-1:0)*sortD;});
 }
 function cell(l,k){ switch(k){
   case 'img': return safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">';
-  case 'title': return `<div style="font-weight:650;white-space:normal;min-width:200px;max-width:250px">${esc(l.title.slice(0,70))}</div><div class="mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.fuel)}${l.gear?' · '+esc(l.gear):''}</div><div class="mute">${esc(l.src)} · ${ago(l.first)}${l.drop?` · <span class="pill ok">−${eur(l.drop)}</span>`:''}${l.flags.length?` · <span class="pill bad" title="${esc(l.flags.join(' / '))}">⚠ ${l.flags.length}</span>`:''}</div>`;
+  case 'title': return `<div style="font-weight:650;white-space:normal;min-width:200px;max-width:250px">${esc(l.title.slice(0,70))}</div><div class="mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.fuel)}${l.gear?' · '+esc(l.gear):''}</div><div class="mute">${fresh(l)} ${esc(l.src)}${l.drop?` · <span class="pill ok">−${eur(l.drop)}</span>`:''}${l.flags.length?` · <span class="pill bad" title="${esc(l.flags.join(' / '))}">⚠ ${l.flags.length}</span>`:''}</div>`;
   case 'v': return vb(l)+`<div class="small mute" style="margin-top:3px">confiance ${l.conf}</div>`;
   case 'pm': return money(l)+`<div class="small mute" style="margin-top:3px">après négo ${l.nego>0?'+':''}${eur(l.nego)} · tous frais déduits</div>`;
   case 'resale': return eur(l.resale)+`<div class="small mute">frais ${eur(l.fees)}</div>`;
@@ -55,6 +58,7 @@ function cell(l,k){ switch(k){
   case 'city': return `${esc(l.city)}${l.dist?' · '+nkm(l.dist)+' km':''}<div class="small mute" style="max-width:140px;overflow:hidden;text-overflow:ellipsis">${l.pro?'Pro':'Particulier'}${l.seller?' · '+esc(l.seller):''}</div>`;
   case 'seller': return `${l.pro?'Pro':'Particulier'}<div class="small mute" style="max-width:150px;overflow:hidden;text-overflow:ellipsis">${esc(l.seller)}</div>`;
   case 'first': return ago(l.first);
+  case 'pub': return fresh(l);
   case 'c': return contacts(l);
   case 'st': return stBtns(l);
 }}
@@ -71,7 +75,7 @@ function render(){
       <div class="ph">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:''}<span class="badge" style="background:${esc(l.v.color)}">${l.v.emoji} ${esc(l.v.label)}</span><span class="srcb">${esc(l.src)}</span></div>
       <div class="bd"><div class="tt">${esc(l.title.slice(0,70))}</div>
       <div class="specs"><span>📅 ${esc(l.reg)}</span><span>🛣 ${nkm(l.km)} km</span>${l.hp?`<span>${l.hp} ch</span>`:''}<span>${esc(l.fuel)}</span></div>
-      <div class="small mute">📍 ${esc(l.city)} · ${l.dist?nkm(l.dist)+' km · ':''}${l.pro?'Pro':'Particulier'}</div>
+      <div class="small mute">${fresh(l)} 📍 ${esc(l.city)} · ${l.dist?nkm(l.dist)+' km · ':''}${l.pro?'Pro':'Particulier'}</div>
       ${money(l)}<div class="small mute">Revente France ${eur(l.resale)} · frais ${eur(l.fees)}</div>
       <div class="scale">${[0,1,2,3,4].map(i=>`<i style="${i<=l.v.rank?'background:'+esc(l.v.color):''}"></i>`).join('')}</div>
       <div class="small mute">Renta ${l.roi} % · cible négo ${eur(l.target)}</div>

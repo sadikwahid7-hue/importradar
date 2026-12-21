@@ -7,7 +7,7 @@
 <div class="grid g6" style="margin-bottom:16px" id="kpis"></div>
 <div class="grid row1" style="grid-template-columns:2fr 1fr;margin-bottom:16px">
   <div class="card"><div class="toolbar" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">🏆 Meilleures affaires du moment</h2><a class="btn s" href="annonces.html">Toutes les annonces →</a></div><div id="top"></div></div>
-  <div class="card"><h2>🆕 Nouvelles (24 h)</h2><div id="new"></div></div>
+  <div class="card"><h2>🔥 Dernières publiées (24 h)</h2><div id="new"></div></div>
 </div>
 <div class="grid g3">
   <div class="card"><h2>Échelle des affaires</h2><div id="byv"></div></div>
@@ -20,25 +20,25 @@
 <script>
 const L=(IR.listings||[]).filter(l=>ST[l.id]!=='hidden');
 const now=Date.now()/1000, reliable=L.filter(l=>l.conf>=35);
-const good=L.filter(l=>l.v.rank>=2), great=L.filter(l=>l.v.rank>=3), fresh=L.filter(l=>now-l.first<86400);
+const good=L.filter(l=>l.v.rank>=2), great=L.filter(l=>l.v.rank>=3), fresh24=L.filter(l=>now-(l.pub||l.first)<86400);
 const best=reliable.reduce((m,l)=>l.profit>m.profit?l:m,{profit:0});
 const kpi=(k,v,sub,cls='')=>`<div class="card kpi"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="sub">${sub||''}</div></div>`;
 document.getElementById('kpis').innerHTML=
   kpi('Annonces suivies',L.length,'sur '+new Set(L.map(l=>l.src)).size+' sites')+
-  kpi('Nouvelles 24 h',fresh.length,fresh.filter(l=>l.v.rank>=2).length+' bonnes et +')+
+  kpi('Publiées < 24 h',fresh24.length,fresh24.filter(l=>l.v.rank>=2).length+' bonnes et +')+
   kpi('🟢 Excellentes / très bonnes',great.length,'bénéfice ≥ 2 000 € et ≥ 8 %','pos')+
   kpi('🟡 Bonnes et +',good.length,'bénéfice ≥ 1 000 € et ≥ 4 %')+
   kpi('Bénéfice net potentiel',eur(good.reduce((s,l)=>s+l.profit,0)),'cumul des bonnes affaires','pos')+
   kpi('Meilleur bénéfice net',eur(best.profit),best.title?esc(best.title.slice(0,34)):'');
 document.getElementById('status').innerHTML=`Dernier passage du bot ${ago(IR.last_scan)} · prochain dans ~10 min · alertes Telegram ${IR.paused?'<span class="pill warn">en pause</span>':'<span class="pill ok">actives</span>'} · mobile.de ${!IR.mail||!IR.mail.on?'<span class="pill info">e-mail non configuré</span>':IR.mail.error?'<span class="pill bad" title="'+esc(IR.mail.error)+'">erreur boîte mail</span>':'<span class="pill ok">boîte mail connectée'+(IR.mail.last?' · '+IR.mail.last.emails+' e-mail(s)':'')+'</span>'}`;
 const mini=l=>`<div class="mini" onclick="openDeal('${esc(l.id)}')">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">'}
-  <div><div style="font-weight:650;line-height:1.25">${esc(l.title.slice(0,60))}</div><div class="small mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.city)} · ${esc(l.src)}</div>
+  <div><div style="font-weight:650;line-height:1.25">${esc(l.title.slice(0,60))}</div><div class="small mute">${fresh(l)} ${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.city)} · ${esc(l.src)}</div>
   <div class="small" style="margin-top:3px">${vb(l)} <span class="mute">revente ${eur(l.resale)} · ${l.roi} %</span> ${contacts(l)}</div></div>
   <div>${money(l)}</div></div>`;
 const topL=[...good].sort((a,b)=>b.profit-a.profit).slice(0,8);
 document.getElementById('top').innerHTML=topL.map(mini).join('')||'<p class="mute">Aucune bonne affaire pour l’instant.</p>';
-const nl=[...fresh].sort((a,b)=>b.first-a.first).slice(0,8);
-document.getElementById('new').innerHTML=nl.map(l=>`<div class="mini" style="grid-template-columns:1fr auto" onclick="openDeal('${esc(l.id)}')"><div><div style="font-weight:600;font-size:14px">${esc(l.title.slice(0,46))}</div><div class="small mute">${ago(l.first)} · ${esc(l.src)}</div></div><div class="r">${vb(l)}<div class="small"><span class="mute">${eur(l.price)} →</span> <b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div></div>`).join('')||'<p class="mute">Rien de nouveau depuis 24 h.</p>';
+const nl=[...fresh24].filter(l=>l.v.rank>=1).sort((a,b)=>(b.pub||b.first)-(a.pub||a.first)).slice(0,10);
+document.getElementById('new').innerHTML=nl.map(l=>`<div class="mini" style="grid-template-columns:1fr auto" onclick="openDeal('${esc(l.id)}')"><div><div style="font-weight:600;font-size:14px">${esc(l.title.slice(0,46))}</div><div class="small mute">${fresh(l)} ${esc(l.src)}</div></div><div class="r">${vb(l)}<div class="small"><span class="mute">${eur(l.price)} →</span> <b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div></div>`).join('')||'<p class="mute">Rien de nouveau depuis 24 h.</p>';
 function bars(el,rows,fmt){ const max=Math.max(1,...rows.map(r=>r.n)); document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span>${r.k}</span><i style="width:${Math.max(3,r.n/max*100)}%;background:${r.c||'#3b82f6'}"></i><span class="r">${fmt?fmt(r):r.n}</span></div>`).join(''); }
 const vs={}; L.forEach(l=>{const k=l.v.emoji+' '+l.v.label.replace(' (estimation incertaine)',''); (vs[k]=vs[k]||{k:esc(k),n:0,c:esc(l.v.color),r:l.v.rank,p:l.profit}).n++;});
 bars('byv',Object.values(vs).sort((a,b)=>b.r-a.r||b.p-a.p));

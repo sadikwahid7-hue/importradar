@@ -49,6 +49,36 @@ def _src(car: dict) -> str:
         car.get("source"), "mobile.de" if "mobile" in (car.get("source") or "") else (car.get("source") or "?"))
 
 
+def _pub_ts(car: dict, fallback: float | None) -> float | None:
+    """Date de mise en ligne réelle de l'annonce (sinon : première fois vue par le bot)."""
+    from datetime import datetime
+    try:
+        return datetime.fromisoformat(car["created"].replace("Z", "+00:00")).timestamp() if car.get("created") else fallback
+    except ValueError:
+        return fallback
+
+
+def fr_links(car: dict) -> dict:
+    """Recherches équivalentes sur Leboncoin et La Centrale (ouvertes par l'utilisateur, pas par le robot)."""
+    from urllib.parse import quote, urlencode
+    y = int((car.get("first_reg") or "0")[:4] or 0)
+    km = int(car.get("km") or 0)
+    make = (car.get("make") or "").strip()
+    model = (car.get("model_group") or car.get("model") or "").strip()
+    lbc = {"category": 2, "text": f"{make} {model}".strip()}
+    if y:
+        lbc["regdate"] = f"{y - 1}-{y + 1}"
+    if km:
+        lbc["mileage"] = f"{int(km * 0.6)}-{int(km * 1.4) + 10000}"
+    lc = {"makesModelsCommercialNames": make.upper()}
+    if y:
+        lc.update(yearMin=y - 1, yearMax=y + 1)
+    if km:
+        lc["mileageMax"] = int(km * 1.4) + 10000
+    return {"lbc": "https://www.leboncoin.fr/recherche?" + urlencode(lbc, quote_via=quote),
+            "lc": "https://www.lacentrale.fr/listing?" + urlencode(lc, quote_via=quote)}
+
+
 def listing_json(r: dict) -> dict:
     """Résumé compact d'une annonce pour le tableau de bord (rendu côté navigateur)."""
     car, a = r["car"], r["analysis"]
@@ -66,7 +96,7 @@ def listing_json(r: dict) -> dict:
         "price": r.get("price") or 0, "resale": c["resale_price"], "fees": round(c["total_cost"] - c["purchase_price"]),
         "profit": round(c["profit"]), "roi": c["roi_pct"], "nego": round(a.get("profit_after_nego") or 0),
         "target": n.get("target"), "opening": n.get("opening"), "conf": a.get("confidence") or 0, "score": a.get("score") or 0,
-        "v": v, "first": r.get("first_seen"), "last": r.get("last_seen"),
+        "v": v, "first": r.get("first_seen"), "pub": _pub_ts(car, r.get("first_seen")), "last": r.get("last_seen"),
         "drop": (hist[0] - hist[-1]) if len(hist) > 1 and hist[0] > hist[-1] else 0,
         "flags": (a.get("red_flags") or [])[:3],
         "fd": [[l["label"], l["amount"]] for l in c.get("lines") or []],
@@ -102,7 +132,7 @@ def build(out: str = "site") -> int:
     write("suivi.html", "suivi.html", "")
     for r in rows:
         write(f"deal/{r['id']}.html", "deal.html", "../", r=r, car=r["car"], a=r["analysis"],
-              comps_url=as24.comparables_url(r["car"]) if r["car"].get("make") else None)
+              comps_url=as24.comparables_url(r["car"]) if r["car"].get("make") else None, fr_links=fr_links(r["car"]))
     write("searches.html", "searches.html", "", searches=db.q("SELECT * FROM searches ORDER BY id"))
     write("settings.html", "settings.html", "", s=asdict(s), cv=fiscal.cheval_price(date.today()))
     write("calc.html", "calc.html", "", fdata=fiscal_data(), sdict=asdict(s), today=date.today().isoformat())
