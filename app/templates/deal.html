@@ -22,23 +22,36 @@
 
 <div class="grid g2">
   <div class="card">
-    <h2>Détail des frais</h2>
+    <h2>Ce qu'on paie en plus du prix de la voiture</h2>
+    {% set extra = c.total_cost - c.purchase_price %}
+    <div class="grid g3" style="margin-bottom:12px">
+      <div class="kpi" style="background:#f8fafc;border-radius:10px;padding:10px"><div class="k">Prix de la voiture</div><div class="v" style="font-size:20px">{{ c.purchase_price|eur }}</div><div class="small mute">{{ c.price_basis }}</div></div>
+      <div class="kpi" style="background:#fef3c7;border-radius:10px;padding:10px"><div class="k">Frais en plus</div><div class="v" style="font-size:20px;color:var(--warn)">+ {{ extra|eur }}</div><div class="small mute">{{ (extra / c.purchase_price * 100)|round(1) if c.purchase_price else 0 }} % du prix</div></div>
+      <div class="kpi" style="background:#f1f5f9;border-radius:10px;padding:10px"><div class="k">Coût de revient total</div><div class="v" style="font-size:20px">{{ c.total_cost|eur }}</div><div class="small mute">tout compris</div></div>
+    </div>
     <table>
-      <tr><td colspan="2" class="small mute">Analysé le {{ r.last_seen|ago }}. Les prix et la revente sont recalculés si l'annonce change.</td></tr>
-      <tr><td>Achat ({{ c.price_basis }})</td><td class="r">{{ c.purchase_price|eur }}</td></tr>
-      <tr><td>Rapatriement {{ settings.transport_mode }} · {{ c.distance_km }} km</td><td class="r">{{ c.transport|eur }}</td></tr>
-      <tr><td>Carte grise IDF : {{ fz.cv }} CV × {{ '%.2f'|format(fz.cheval_eur) }} € + 13,76 € fixes</td><td class="r">{{ c.carte_grise|eur }}</td></tr>
-      <tr><td>Malus (CO2 {{ a.co2_used or '?' }} g{% if a.co2_estimated %} estimé{% endif %} + masse {{ car.mass_kg|km if car.mass_kg else "?" }} kg)<br><span class="small mute">Barème {{ fz.grid_label }} · brut {{ fz.co2_malus_raw|eur }} + {{ fz.mass_malus_raw|eur }} · décote {{ fz.decote_pct }} % ({{ fz.months }} mois)</span></td><td class="r">{{ c.malus|eur }}</td></tr>
-      <tr><td>COC</td><td class="r">{{ c.coc|eur }}</td></tr>
-      <tr><td>Contrôle technique FR</td><td class="r">{{ c.ct|eur }}</td></tr>
-      <tr><td>Rapport VIN (carVertical)</td><td class="r">{{ c.vin_report|eur }}</td></tr>
-      <tr><td>Préparation / remise en état</td><td class="r">{{ c.prep|eur }}</td></tr>
-      <tr><td>Frais de revente (annonces)</td><td class="r">{{ c.resale_fees|eur }}</td></tr>
-      <tr><td>Imprévus ({{ settings.contingency_pct }} %)</td><td class="r">{{ c.contingency|eur }}</td></tr>
-      {% if c.vat_to_pay %}<tr><td>TVA française à reverser</td><td class="r">{{ c.vat_to_pay|eur }}</td></tr>{% endif %}
-      <tr><th>Coût total</th><th class="r">{{ c.total_cost|eur }}</th></tr>
-      <tr><td>Revente estimée (affiché − {{ settings.sale_discount_pct }} %)</td><td class="r">{{ c.resale_price|eur }}</td></tr>
-      <tr><th>Marge nette</th><th class="r {{ 'pos' if c.profit>0 else 'neg' }}">{{ c.profit|eur }}</th></tr>
+      {% if c.lines %}{% set ns = namespace(g='') %}
+      {% for l in c.lines %}
+        {% if l.group != ns.g %}{% set ns.g = l.group %}
+        {% set gsum = c.lines|selectattr('group','equalto',l.group)|sum(attribute='amount') %}
+        <tr><th style="padding-top:14px">{{ l.group }}</th><th class="r" style="padding-top:14px">{{ gsum|eur }}</th></tr>{% endif %}
+        <tr><td>{{ l.label }}{% if l.detail %}<div class="small mute">{{ l.detail }}</div>{% endif %}</td><td class="r">{{ l.amount|eur }}</td></tr>
+      {% endfor %}
+      {% else %}
+      <tr><td>Rapatriement · {{ c.distance_km }} km</td><td class="r">{{ c.transport|eur }}</td></tr>
+      <tr><td>Malus</td><td class="r">{{ c.malus|eur }}</td></tr>
+      <tr><td>Carte grise</td><td class="r">{{ c.carte_grise|eur }}</td></tr>
+      <tr><td>COC, CT, VIN, préparation, revente, imprévus</td><td class="r">{{ (c.coc + c.ct + c.vin_report + c.prep + c.resale_fees + c.contingency)|eur }}</td></tr>
+      {% endif %}
+      <tr><th style="padding-top:14px">Total des frais</th><th class="r" style="padding-top:14px">{{ extra|eur }}</th></tr>
+    </table>
+    <h2 style="margin-top:18px">Ce qui rentre dans ta poche</h2>
+    <table>
+      <tr><td>Revente estimée en France<div class="small mute">prix affiché des voitures comparables − {{ settings.sale_discount_pct }} % de négociation de l'acheteur</div></td><td class="r">{{ c.resale_price|eur }}</td></tr>
+      <tr><td>− Prix de la voiture</td><td class="r">− {{ c.purchase_price|eur }}</td></tr>
+      <tr><td>− Frais en plus</td><td class="r">− {{ extra|eur }}</td></tr>
+      <tr><th>= Bénéfice net</th><th class="r {{ 'pos' if c.profit>0 else 'neg' }}" style="font-size:20px">{{ c.profit|eur }}</th></tr>
+      <tr><td class="small mute" colspan="2">Si la négo aboutit au prix cible ({{ n.target|eur }}) : <b>{{ a.profit_after_nego|eur }}</b>. Non déduit : l'impôt sur ce bénéfice (dépend de ton statut). Analysé {{ r.last_seen|ago }}.</td></tr>
     </table>
     {% for nt in c.notes %}<div class="small" style="margin-top:6px"><span class="pill warn">!</span> {{ nt }}</div>{% endfor %}
   </div>

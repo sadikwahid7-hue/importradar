@@ -53,14 +53,14 @@ class Grid:
         return self.values[i] if i < len(self.values) else self.cap
 
 
-# Barème par tranches 2015-2016 (approximatif, véhicules ≥ 120 mois donc décote ≥ 64 %)
+# Barème par tranches 2015-2016 (identique les 2 années ; vérifié : La Tribune Auto, barème du 4 janv. 2016)
 def _steps_2015() -> Grid:
     steps = [(131, 135, 150), (136, 140, 250), (141, 145, 500), (146, 150, 900), (151, 155, 1600),
              (156, 175, 2200), (176, 180, 3000), (181, 185, 3600), (186, 190, 4000), (191, 200, 6500)]
     vals = []
     for lo, hi, v in steps:
         vals += [v] * (hi - lo + 1)
-    return Grid("2015-2016 (NEDC, approx.)", 131, vals, 8000, approx=True)
+    return Grid("2015-2016 (NEDC)", 131, vals, 8000)
 
 
 def co2_grid(first_reg: date) -> Grid | None:

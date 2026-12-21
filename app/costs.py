@@ -34,6 +34,8 @@ class Settings:
     coc_eur: float = 150                 # si le vendeur ne le fournit pas
     ct_eur: float = 80                   # contrôle technique FR (> 4 ans)
     vin_report_eur: float = 25           # carVertical
+    fr_plates_eur: float = 35            # plaques d'immatriculation françaises définitives
+    fr_insurance_eur: float = 60         # assurance FR au tiers le temps de revendre (~1 mois)
     prep_base_eur: float = 250           # nettoyage, petites réparations, photos
     prep_per_year_eur: float = 60        # + par année d'âge
     resale_fees_eur: float = 60          # annonces LBC/LaCentrale, boost
@@ -65,12 +67,15 @@ class CostBreakdown:
     resale_fees: float
     contingency: float
     vat_to_pay: float              # TVA FR à reverser (mode pro) ou TVA "neuf fiscalement"
+    fr_plates: float
+    fr_insurance: float
     total_cost: float
     resale_price: float            # prix de revente estimé (encaissé)
     profit: float
     roi_pct: float
     fiscal: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    lines: list[dict] = field(default_factory=list)   # détail groupé de tout ce qu'on paie en plus
 
 
 def is_fiscally_new(first_reg: date, km: int, on: date) -> bool:
@@ -139,12 +144,42 @@ def compute(*, price_gross: float, price_net: float | None, vat_deductible: bool
 
     contingency = purchase * s.contingency_pct / 100
     total = (purchase + transport + coc + ct + s.vin_report_eur + fr.regional_tax + fr.fixed_fees + fr.malus_total
-             + prep + s.resale_fees_eur + contingency + vat_to_pay)
+             + prep + s.resale_fees_eur + contingency + vat_to_pay + s.fr_plates_eur + s.fr_insurance_eur)
+
+    # Détail ligne par ligne (même somme que `total`, vérifié par les tests)
+    L: list[dict] = []
+    def add(group, label, amount, detail=""):
+        if amount:
+            L.append({"group": group, "label": label, "amount": round(amount), "detail": detail})
+    add("Avant l'achat", "Rapport historique VIN (carVertical)", s.vin_report_eur, "Accidents, kilométrage, vol")
+    if s.transport_mode == "camion":
+        add("Rapatriement", "Transport sur camion", transport, f"{s.truck_base_eur:.0f} € + {s.truck_eur_per_km} €/km × {dist:.0f} km")
+    else:
+        add("Rapatriement", "Plaques d'export + frais", s.export_plates_eur, "Ausfuhrkennzeichen (bandeau rouge)")
+        add("Rapatriement", "Assurance plaques export", s.export_insurance_eur, "Incluse avec les plaques export")
+        add("Rapatriement", "Taxe auto allemande (1 mois min.)", s.export_kfz_tax_eur, "Kfz-Steuer")
+        add("Rapatriement", "Billet aller pour chercher la voiture", s.train_ticket_eur, "Train / avion aller simple")
+        add("Rapatriement", "Carburant retour", dist * s.fuel_eur_per_km, f"{dist:.0f} km × {s.fuel_eur_per_km} €/km")
+        add("Rapatriement", "Péages (partie française)", dist * s.tolls_eur_per_km * 0.5, f"≈ moitié du trajet × {s.tolls_eur_per_km} €/km")
+    add("Immatriculation en France", "Malus CO2 + masse", fr.malus_total,
+        f"Barème {fr.grid_label} · brut {fr.co2_malus_raw + fr.mass_malus_raw} € − décote {fr.decote_pct} % ({fr.months} mois)")
+    add("Immatriculation en France", "Taxe régionale Île-de-France", fr.regional_tax, f"{fr.cv} CV × {fr.cheval_eur:.2f} €")
+    add("Immatriculation en France", "Frais fixes carte grise", fr.fixed_fees, "Taxe de gestion 11 € + acheminement 2,76 €")
+    add("Immatriculation en France", "COC (certificat de conformité)", coc,
+        "Si non fourni par le vendeur" + (" (moitié provisionnée : pro)" if coc and coc < s.coc_eur else ""))
+    add("Immatriculation en France", "Contrôle technique français", ct, "Obligatoire au-delà de 4 ans")
+    add("Immatriculation en France", "Plaques françaises", s.fr_plates_eur, "Plaques définitives")
+    add("Immatriculation en France", "Quitus fiscal", 0, "Gratuit (occasion)")
+    add("Revente", "Préparation / remise en état", prep, f"{s.prep_base_eur:.0f} € + {s.prep_per_year_eur:.0f} €/an × {age_years:.1f} ans")
+    add("Revente", "Assurance le temps de revendre", s.fr_insurance_eur, "Au tiers, ~1 mois")
+    add("Revente", "Annonces (Leboncoin, La Centrale…)", s.resale_fees_eur, "Options de visibilité")
+    add("TVA", "TVA française", vat_to_pay, basis)
+    add("Sécurité", f"Imprévus ({s.contingency_pct:g} % du prix)", contingency, "Pneus, petite réparation, contre-visite CT…")
     profit = resale_gross - total if resale_gross else 0.0
     roi = profit / total * 100 if total and resale_gross else 0.0
     return CostBreakdown(
         purchase_price=round(purchase), price_basis=basis, distance_km=round(dist), transport=round(transport),
         coc=round(coc), ct=round(ct), vin_report=s.vin_report_eur, carte_grise=round(fr.regional_tax + fr.fixed_fees),
         malus=fr.malus_total, prep=round(prep), resale_fees=s.resale_fees_eur, contingency=round(contingency),
-        vat_to_pay=round(vat_to_pay), total_cost=round(total), resale_price=round(resale_gross),
-        profit=round(profit), roi_pct=round(roi, 1), fiscal=asdict(fr), notes=notes)
+        vat_to_pay=round(vat_to_pay), fr_plates=s.fr_plates_eur, fr_insurance=s.fr_insurance_eur, total_cost=round(total), resale_price=round(resale_gross),
+        profit=round(profit), roi_pct=round(roi, 1), fiscal=asdict(fr), notes=notes, lines=L)

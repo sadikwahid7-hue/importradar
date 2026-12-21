@@ -168,8 +168,13 @@ def score(cb: costs.CostBreakdown, resale: dict, red: list[str], car: dict) -> t
 
 def analyze(car: dict, comps: list[dict], s: costs.Settings, on: date | None = None) -> dict:
     on = on or date.today()
+    return analyze_with_resale(car, as24.estimate_resale(car, comps, on), s, on)
+
+
+def analyze_with_resale(car: dict, resale: dict, s: costs.Settings, on: date | None = None) -> dict:
+    """Tout le calcul à partir d'une estimation de revente déjà faite (sert aussi à recalculer sans réseau)."""
+    on = on or date.today()
     reg = as24._reg_date(car["first_reg"]) or on
-    resale = as24.estimate_resale(car, comps, on)
     red, good = scan_text(car.get("description", "") + " " + car.get("title", ""))
     if car.get("had_accident"):
         red.insert(0, "Accident déclaré par le vendeur")
@@ -184,19 +189,24 @@ def analyze(car: dict, comps: list[dict], s: costs.Settings, on: date | None = N
         co2_estimated = True
     hybrid = "phev" if car.get("fuel") in ("hybrid_petrol", "hybrid_diesel") and "plug" in (car.get("description") or "").lower() \
         else ("hev" if car.get("fuel") in ("hybrid_petrol", "hybrid_diesel") else None)
-    cb = costs.compute(
-        price_gross=car.get("price") or 0, price_net=car.get("price_net"), vat_deductible=car.get("vat_deductible", False),
-        first_reg=reg, km=int(car.get("km") or 0), co2=co2, kw=car.get("kw") or 0, mass_kg=car.get("mass_kg"),
-        fuel=car.get("fuel", "petrol"), hybrid=hybrid, seller_is_dealer=car.get("seller_type") == "dealer",
-        lat=car.get("lat"), lon=car.get("lon"), resale_listed=resale.get("estimate"), s=s, on=on)
+    def _costs(price):
+        net = car.get("price_net")
+        if net and car.get("price"):
+            net = net * price / car["price"]
+        return costs.compute(
+            price_gross=price, price_net=net, vat_deductible=car.get("vat_deductible", False),
+            first_reg=reg, km=int(car.get("km") or 0), co2=co2, kw=car.get("kw") or 0, mass_kg=car.get("mass_kg"),
+            fuel=car.get("fuel", "petrol"), hybrid=hybrid, seller_is_dealer=car.get("seller_type") == "dealer",
+            lat=car.get("lat"), lon=car.get("lon"), resale_listed=resale.get("estimate"), s=s, on=on)
+    cb = _costs(car.get("price") or 0)
     if not car.get("mass_kg") and reg.year >= 2022 and car.get("fuel") != "electric":
         cb.notes.insert(0, "Masse inconnue : malus masse non compté (demander le COC, ~1 500 kg+ = malus).")
     if co2_estimated:
         cb.notes.insert(0, f"CO2 absent de l'annonce : estimé à {int(co2)} g/km (demander le COC).")
     days = as24.days_online(car)
     nego = negotiation(car, days)
-    # marge si la négo aboutit
-    profit_nego = cb.profit + (car.get("price", 0) - nego["target"]) if cb.resale_price else 0
+    # bénéfice si la négo aboutit : tout est recalculé au prix cible (imprévus, TVA… suivent le prix)
+    profit_nego = _costs(nego["target"]).profit if cb.resale_price and nego.get("target") else cb.profit
     sc, conf = score(cb, resale, red, car)
     return {
         "costs": asdict(cb), "resale": resale, "red_flags": red, "good_flags": good, "negotiation": nego,

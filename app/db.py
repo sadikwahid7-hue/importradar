@@ -153,6 +153,24 @@ def get_listing(listing_id: str) -> dict | None:
     return _row(rows[0]) if rows else None
 
 
+def refresh_analyses() -> int:
+    """Recalcule frais et bénéfice de toutes les annonces gardées (barèmes, décote du mois, réglages)
+    à partir de l'estimation de revente déjà faite : pas d'accès réseau, ne touche ni l'historique ni les dates."""
+    from . import analyzer
+    s = get_settings()
+    n = 0
+    for r in q("SELECT id, car, analysis FROM listings"):
+        car, old = json.loads(r["car"]), json.loads(r["analysis"])
+        if not old.get("resale"):
+            continue
+        a = analyzer.analyze_with_resale(car, old["resale"], s)
+        c = a["costs"]
+        x("UPDATE listings SET analysis=?, profit=?, roi=?, score=?, confidence=? WHERE id=?",
+          (json.dumps(a, ensure_ascii=False), c["profit"], c["roi_pct"], a["score"], a["confidence"], r["id"]))
+        n += 1
+    return n
+
+
 def _row(r: sqlite3.Row) -> dict:
     d = dict(r)
     d["car"] = json.loads(d["car"])

@@ -129,3 +129,19 @@ def test_mobilede_mail_parsing():
     assert a["first_reg"] == "2021-05-01" and a["make"] == "BMW" and a["model"] == "3er" and a["fuel"] == "diesel"
     assert b["make"] == "Mercedes-Benz" and b["model"] == "c-klasse" and b["seller_type"] == "private"
     assert "/lst/bmw/3er?" in as24.comparables_url(a)
+
+
+def test_cost_lines_add_up_to_total():
+    """Chaque euro du coût total apparaît dans le détail : achat + lignes = total, bénéfice = revente - total."""
+    for mode in ("particulier", "pro"):
+        s = costs.Settings(buyer_mode=mode)
+        for reg, co2, mass in ((date(2016, 5, 1), 139, None), (date(2019, 3, 1), 128, 1500), (date(2023, 2, 1), 150, 1750)):
+            cb = costs.compute(price_gross=15990, price_net=13437, vat_deductible=True, first_reg=reg, km=90000,
+                               co2=co2, kw=110, mass_kg=mass, fuel="diesel", hybrid=None, seller_is_dealer=True,
+                               lat=50.1, lon=8.7, resale_listed=21000, s=s, on=date(2026, 12, 21))
+            detail = cb.purchase_price + sum(l["amount"] for l in cb.lines)
+            assert abs(detail - cb.total_cost) <= len(cb.lines), (mode, reg, detail, cb.total_cost)
+            assert cb.profit == round(cb.resale_price - cb.total_cost) or abs(cb.profit - (cb.resale_price - cb.total_cost)) <= 1
+    # 2016 : barème officiel 136-140 g = 250 € (avant décote)
+    from app import fiscal
+    assert fiscal.co2_grid(date(2016, 5, 1)).amount(139) == 250

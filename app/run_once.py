@@ -18,6 +18,7 @@ def main() -> None:
     n = scanner.scan_once(budget_s=float(os.getenv("SCAN_BUDGET_S", "420")))
     telegram.poll_once()  # commandes arrivées pendant le scan
     db.prune()
+    log.info("analyses recalculées : %s", db.refresh_analyses())
     pages = site.build(os.getenv("SITE_DIR", "site"))
     log.info("passage terminé : %s annonces analysées, %s fiches publiées", n, pages)
 
