@@ -8,7 +8,11 @@ import threading
 import time
 
 from . import analyzer, db, telegram
-from .sources import autoscout24 as as24
+from .sources import autoscout24 as as24, kleinanzeigen as ka
+
+
+def source_for(url: str):
+    return ka if "kleinanzeigen.de" in url else as24
 
 log = logging.getLogger("scanner")
 INTERVAL_MIN = float(os.getenv("SCAN_INTERVAL_MIN", "10"))
@@ -27,7 +31,7 @@ def comps_for(car: dict) -> list[dict]:
 
 
 def process_url(url: str, search_id: int | None = None, notify: bool = True) -> dict | None:
-    car = as24.detail(url)
+    car = source_for(url).detail(url)
     if not car:
         return None
     s = db.get_settings()
@@ -44,7 +48,7 @@ def process_url(url: str, search_id: int | None = None, notify: bool = True) -> 
 def run_search(srow) -> int:
     new = 0
     try:
-        results = as24.search(srow["url"])
+        results = source_for(srow["url"]).search(srow["url"])
     except Exception as e:  # noqa: BLE001
         db.x("UPDATE searches SET last_run=?, last_error=? WHERE id=?", (time.time(), str(e)[:300], srow["id"]))
         log.exception("search %s", srow["name"])

@@ -60,7 +60,7 @@ def build(out: str = "site") -> int:
     write("index.html", "index.html", "", rows=rows, stats=stats)
     for r in rows:
         write(f"deal/{r['id']}.html", "deal.html", "../", r=r, car=r["car"], a=r["analysis"],
-              comps_url=as24.comparables_url(r["car"]) if r["car"].get("make_id") else None)
+              comps_url=as24.comparables_url(r["car"]) if r["car"].get("make") else None)
     write("searches.html", "searches.html", "", searches=db.q("SELECT * FROM searches ORDER BY id"))
     write("settings.html", "settings.html", "", s=asdict(s), cv=fiscal.cheval_price(date.today()))
     write("calc.html", "calc.html", "", fdata=fiscal_data(), sdict=asdict(s), today=date.today().isoformat())

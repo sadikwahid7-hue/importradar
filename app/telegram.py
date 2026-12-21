@@ -120,7 +120,7 @@ def _handle(msg: dict) -> None:
         return  # on ignore les inconnus
     if cmd in ("/aide", "/help", "/start"):
         send("/top : 5 meilleures affaires\n/statut : état du bot\n/pause · /reprendre : alertes\n"
-             "/seuil 2000 : marge mini pour alerter\n/analyse URL : analyser une annonce AutoScout24.de\n"
+             "/seuil 2000 : marge mini pour alerter\n/analyse URL : analyser une annonce AutoScout24 ou Kleinanzeigen\n"
              "/stop : ne plus recevoir les alertes ici\n(réponse sous quelques minutes)", me)
     elif cmd == "/stop":
         db.kv_set("telegram_chats", [c for c in db.kv_get("telegram_chats", []) if c != cid])
@@ -147,7 +147,7 @@ def _handle(msg: dict) -> None:
         send(f"Dernier scan : {time.strftime('%d/%m %H:%M', time.gmtime(last)) + ' UTC' if last else 'jamais'}\n"
              f"Annonces analysées : {n}\nAlertes : {'en pause' if db.kv_get('paused', False) else 'actives'}\n"
              f"Seuil : {eur(db.get_settings().min_profit_eur)}", me)
-    elif cmd == "/analyse" and "autoscout24" in arg:
+    elif cmd == "/analyse" and ("autoscout24" in arg or "kleinanzeigen.de" in arg):
         row = scanner.process_url(arg.strip(), notify=False)
         if row:
             send_deal(row, me)

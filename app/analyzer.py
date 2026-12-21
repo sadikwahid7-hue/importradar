@@ -158,6 +158,8 @@ def analyze(car: dict, comps: list[dict], s: costs.Settings, on: date | None = N
         first_reg=reg, km=int(car.get("km") or 0), co2=co2, kw=car.get("kw") or 0, mass_kg=car.get("mass_kg"),
         fuel=car.get("fuel", "petrol"), hybrid=hybrid, seller_is_dealer=car.get("seller_type") == "dealer",
         lat=car.get("lat"), lon=car.get("lon"), resale_listed=resale.get("estimate"), s=s, on=on)
+    if not car.get("mass_kg") and reg.year >= 2022 and car.get("fuel") != "electric":
+        cb.notes.insert(0, "Masse inconnue : malus masse non compté (demander le COC, ~1 500 kg+ = malus).")
     if co2_estimated:
         cb.notes.insert(0, f"CO2 absent de l'annonce : estimé à {int(co2)} g/km (demander le COC).")
     days = as24.days_online(car)

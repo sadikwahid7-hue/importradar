@@ -144,7 +144,6 @@ def comparables_url(car: dict, page: int = 1) -> str:
     kw = car.get("kw") or 0
     params = {
         "atype": "C", "cy": "F", "ustate": "N,U", "sort": "standard", "desc": 0,
-        "mmmv": f"{car['make_id']}|{car['model_id']}||",
         "fregfrom": reg.year - 1, "fregto": reg.year + 1,
         "kmfrom": int(max(0, km * 0.6 - 5000)), "kmto": int(km * 1.4 + 10000),
         "page": page,
@@ -153,7 +152,18 @@ def comparables_url(car: dict, page: int = 1) -> str:
         params["fuel"] = car["fuel_code"].upper()
     if kw:
         params.update(powertype="kw", powerfrom=int(kw * 0.9), powerto=int(kw * 1.1) + 1)
-    return f"{FR}/lst?{urlencode(params)}"
+    if car.get("make_id") and car.get("model_id"):
+        params["mmmv"] = f"{car['make_id']}|{car['model_id']}||"
+        return f"{FR}/lst?{urlencode(params)}"
+    # Annonce d'un autre site : on passe par les noms (slugs AutoScout24), ex. /lst/bmw/3er
+    make = slug(car.get("make") or "")
+    model = slug(car.get("model_group") or car.get("model") or "")
+    return f"{FR}/lst/{make}/{model}?{urlencode(params)}"
+
+
+def slug(s: str) -> str:
+    s = s.lower().strip().replace("_", "-").replace(" ", "-")
+    return {"vw": "volkswagen", "mercedes": "mercedes-benz"}.get(s, s)
 
 
 def parse_comparables(nd: dict) -> list[dict]:

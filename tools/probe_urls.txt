@@ -1,0 +1,6 @@
+https://www.kleinanzeigen.de/s-autos/bmw/3er/c216+autos.ez_i:2019%2C+autos.marke_s:bmw+autos.model_s:3er
+https://www.kleinanzeigen.de/s-autos/bmw/3er/preis::40000/c216+autos.ez_i:2019%2C+autos.km_i:%2C120000+autos.marke_s:bmw+autos.model_s:3er
+https://www.kleinanzeigen.de/s-autos/audi/a4/preis::40000/c216+autos.ez_i:2019%2C+autos.km_i:%2C120000+autos.marke_s:audi+autos.model_s:a4
+https://www.kleinanzeigen.de/s-autos/volkswagen/golf/preis::30000/c216+autos.ez_i:2019%2C+autos.km_i:%2C100000+autos.marke_s:volkswagen+autos.model_s:golf
+https://www.kleinanzeigen.de/s-autos/mercedes-benz/c-klasse/preis::40000/c216+autos.ez_i:2019%2C+autos.km_i:%2C120000+autos.marke_s:mercedes_benz+autos.model_s:c_klasse
+https://www.autoscout24.fr/lst/bmw/3er?atype=C&cy=F&fregfrom=2020&fregto=2022&fuel=D

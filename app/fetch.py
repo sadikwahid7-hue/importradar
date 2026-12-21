@@ -29,12 +29,12 @@ def client() -> httpx.Client:
     return _client
 
 
-def _direct(url: str) -> str | None:
+def _direct(url: str, marker: str = "__NEXT_DATA__") -> str | None:
     headers = {"User-Agent": random.choice(UAS), "Accept-Language": "de-DE,de;q=0.9,fr;q=0.8",
                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"}
     try:
         r = client().get(url, headers=headers)
-        if r.status_code == 200 and "__NEXT_DATA__" in r.text:
+        if r.status_code == 200 and marker in r.text:
             return r.text
         log.warning("direct %s -> HTTP %s", url, r.status_code)
     except httpx.HTTPError as e:
@@ -58,9 +58,9 @@ def _firecrawl(url: str) -> str | None:
     return None
 
 
-def get_html(url: str, retries: int = 2) -> str | None:
+def get_html(url: str, retries: int = 2, marker: str = "__NEXT_DATA__") -> str | None:
     for i in range(retries):
-        html = _direct(url)
+        html = _direct(url, marker)
         if html:
             return html
         time.sleep(2 + 3 * i)

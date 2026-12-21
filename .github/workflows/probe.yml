@@ -6,4 +6,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install httpx && python tools/probe.py
+      - run: pip install httpx && python tools/probe.py tools/probe_urls.txt
