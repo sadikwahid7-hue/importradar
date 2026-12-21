@@ -184,6 +184,8 @@ def list_listings(order: str = "score", limit: int = 200, min_profit: float | No
     col = {"score": "score DESC", "profit": "profit DESC", "roi": "roi DESC", "recent": "first_seen DESC",
            "price": "price ASC"}.get(order, "score DESC")
     where, args = ["status != 'hidden'"], []
+    if get_settings().dealers_only:  # garages pros uniquement (site, /top, nouvel abonné)
+        where.append("COALESCE(json_extract(car, '$.seller_type'), '') != 'private'")
     if status:
         where = ["status = ?"]
         args.append(status)

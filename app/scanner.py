@@ -39,6 +39,8 @@ def process_url(url: str, search_id: int | None = None, notify: bool = True) -> 
 
 def process_car(car: dict, search_id: int | None = None, notify: bool = True) -> dict:
     s = db.get_settings()
+    if notify and s.dealers_only and car.get("seller_type") == "private":
+        return None  # particulier : ignoré (réglage « garages pros uniquement »)
     analysis = analyzer.analyze(car, comps_for(car), s)
     db.upsert_listing(car, analysis, search_id)
     row = db.get_listing(car["id"])
@@ -101,6 +103,8 @@ def scan_mobilede_mail() -> int:
             continue
         st = db.get_settings()
         if car.get("price") and not st.min_purchase_eur <= car["price"] <= st.max_purchase_eur:
+            continue
+        if st.dealers_only and car.get("seller_type") == "private":
             continue
         try:
             process_car(car)

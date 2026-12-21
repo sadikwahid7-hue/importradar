@@ -44,6 +44,7 @@ class Settings:
     min_profit_eur: float = 1500         # seuil d'alerte
     min_roi_pct: float = 8.0
     min_confidence: int = 50
+    dealers_only: bool = True            # garages professionnels uniquement
     min_purchase_eur: float = 8000
     max_purchase_eur: float = 20000
     telegram_enabled: bool = True

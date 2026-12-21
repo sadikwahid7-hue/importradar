@@ -26,5 +26,6 @@
   "telegram_enabled": true,
   "min_purchase_eur": 8000,
   "fr_plates_eur": 35,
-  "fr_insurance_eur": 60
+  "fr_insurance_eur": 60,
+  "dealers_only": true
 }
