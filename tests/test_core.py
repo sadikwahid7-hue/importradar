@@ -113,3 +113,19 @@ def test_kleinanzeigen_parsing_and_analysis():
     assert "/lst/bmw/3er?" in as24.comparables_url(car)
     a = analyzer.analyze(car, [], costs.Settings(), on=date(2026, 12, 21))
     assert a["costs"]["malus"] == 0  # avant 2015
+
+
+def test_mobilede_mail_parsing():
+    from app.sources import mobilede_mail as mm
+    html = """<table><tr><td><a href="https://link.mobile.de/c/abc?u=https%3A%2F%2Fsuchen.mobile.de%2Ffahrzeuge%2Fdetails.html%3Fid%3D412345678%26ref%3Dsrp">
+    BMW 320d Touring M Sport</a></td></tr><tr><td>23.990 €</td><td>EZ 05/2021 · 78.500 km · 140 kW (190 PS) · Diesel · Automatik</td></tr>
+    <tr><td>Händler · 80331 München</td></tr>
+    <tr><td><a href="https://suchen.mobile.de/fahrzeuge/details.html?id=498765432">Mercedes-Benz C 220 d T AMG Line</a></td></tr>
+    <tr><td>31.500 € EZ 11/2022 45.000 km 147 kW Diesel Privat</td></tr></table>"""
+    cars = mm.parse_email(html)
+    assert len(cars) == 2
+    a, b = cars
+    assert a["id"] == "mde-412345678" and a["price"] == 23990 and a["km"] == 78500 and a["kw"] == 140
+    assert a["first_reg"] == "2021-05-01" and a["make"] == "BMW" and a["model"] == "3er" and a["fuel"] == "diesel"
+    assert b["make"] == "Mercedes-Benz" and b["model"] == "c-klasse" and b["seller_type"] == "private"
+    assert "/lst/bmw/3er?" in as24.comparables_url(a)

@@ -9,6 +9,7 @@
 <td class="small">{{ s.last_run|ago }}</td><td>{{ s.last_count }}</td>
 <td><span class="pill {{ 'ok' if s.active else 'info' }}">{{ 'Actif' if s.active else 'Inactif' }}</span></td></tr>
 {% endfor %}</table></div>
+<div class="card" style="margin-bottom:16px"><h2>mobile.de (alertes e-mail)</h2><p class="small">Le bot lit les e-mails « Suchauftrag » de mobile.de reçus sur ta boîte Gmail (secrets <code>MAIL_USER</code> et <code>MAIL_APP_PASSWORD</code>). Pour ajouter une recherche : crée-la sur mobile.de, puis « Suche speichern » avec notification e-mail immédiate.</p></div>
 <div class="card">
 <h2>Ajouter ou modifier une recherche</h2>
 <ol class="small">

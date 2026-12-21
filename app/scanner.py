@@ -34,6 +34,10 @@ def process_url(url: str, search_id: int | None = None, notify: bool = True) -> 
     car = source_for(url).detail(url)
     if not car:
         return None
+    return process_car(car, search_id, notify)
+
+
+def process_car(car: dict, search_id: int | None = None, notify: bool = True) -> dict:
     s = db.get_settings()
     analysis = analyzer.analyze(car, comps_for(car), s)
     db.upsert_listing(car, analysis, search_id)
@@ -82,8 +86,24 @@ def scan_once(budget_s: float | None = None) -> int:
             break
         total += run_search(srow)
         time.sleep(random.uniform(3, 8))
+    total += scan_mobilede_mail()
     db.kv_set("last_scan", time.time())
     return total
+
+
+def scan_mobilede_mail() -> int:
+    from .sources import mobilede_mail
+    n = 0
+    for car in mobilede_mail.fetch_alerts():
+        if db.seen_price(car["id"]) == car.get("price"):
+            continue
+        try:
+            process_car(car)
+            n += 1
+        except Exception:  # noqa: BLE001
+            log.exception("mobile.de %s", car.get("url"))
+        db.mark_seen(car["id"], car.get("price"))
+    return n
 
 
 def loop(stop: threading.Event) -> None:

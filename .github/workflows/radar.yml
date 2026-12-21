@@ -41,6 +41,8 @@ jobs:
           TELEGRAM_JOIN_CODE: ${{ secrets.TELEGRAM_JOIN_CODE }}
           TELEGRAM_CHAT_IDS: ${{ secrets.TELEGRAM_CHAT_IDS }}
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          MAIL_USER: ${{ secrets.MAIL_USER }}
+          MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
           BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           DB_PATH: data/autoimport.db
         run: python -m app.run_once
