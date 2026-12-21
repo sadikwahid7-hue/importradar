@@ -1,0 +1,82 @@
+{% extends "base.html" %}{% block title %}Annonces{% endblock %}
+{% block body %}
+<div class="toolbar" style="justify-content:space-between;margin-bottom:10px">
+  <h1 style="margin:0">Annonces <span class="mute" id="count" style="font-size:16px;font-weight:500"></span></h1>
+  <div><button class="btn s" data-view="table">☰ Tableau</button> <button class="btn s" data-view="cards">▦ Cartes</button></div>
+</div>
+<div class="toolbar ft">
+  <select id="rank" style="width:auto"><option value="3">🟢 Très bonnes et +</option><option value="2" selected>🟡 Bonnes et +</option><option value="1">Correctes et +</option><option value="-1">Toutes (même mauvaises)</option></select>
+  <select id="src" style="width:auto"><option value="">Tous les sites</option></select>
+  <select id="make" style="width:auto"><option value="">Toutes marques</option></select>
+  <select id="seller" style="width:auto"><option value="">Pro + particuliers</option><option value="pro">Pros</option><option value="part">Particuliers</option></select>
+  <input id="pmax" type="number" placeholder="Prix max €" style="width:100px">
+  <input id="kmax" type="number" placeholder="Km max" style="width:90px">
+  <input id="ymin" type="number" placeholder="Année min" style="width:95px">
+  <select id="age" style="width:auto"><option value="">Toutes dates</option><option value="1">Dernières 24 h</option><option value="3">3 derniers jours</option><option value="7">7 derniers jours</option></select>
+  <input id="q" placeholder="Recherche : modèle, ville…" style="max-width:190px;margin-left:auto">
+  <button class="btn s" id="reset">Réinitialiser</button>
+</div>
+<div id="out"></div>
+{% endblock %}
+{% block scripts %}{% raw %}
+<script>
+const ALL=IR.listings||[]; const $=id=>document.getElementById(id);
+const F=JSON.parse(localStorage.getItem('ir_filters')||'{}'); let view=localStorage.getItem('ir_view')||'table', sortK=F.sortK||'profit', sortD=F.sortD||-1;
+[...new Set(ALL.map(l=>l.src))].sort().forEach(s=>$('src').add(new Option(s,s)));
+[...new Set(ALL.map(l=>l.make).filter(Boolean))].sort().forEach(s=>$('make').add(new Option(s,s)));
+const IDS=['rank','src','make','seller','pmax','kmax','ymin','age','q'];
+IDS.forEach(id=>{ if(F[id]!=null) $(id).value=F[id]; $(id).addEventListener('input',render); });
+$('reset').onclick=()=>{ IDS.forEach(id=>$(id).value=id==='rank'?'2':''); render(); };
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;localStorage.setItem('ir_view',view);render();});
+const COLS=[['img','',null],['title','Véhicule','title'],['v','Verdict','rank'],['price','Prix DE','price'],['resale','Revente FR','resale'],['profit','Marge nette','profit'],['roi','Renta.','roi'],['target','Prix cible négo','target'],['city','Lieu · vendeur','dist'],['c','Contact',null],['st','Suivi',null]];
+const val=(l,k)=>k==='rank'?l.v.rank*1e7+l.profit:k==='title'?l.title.toLowerCase():(l[k]??-1e9);
+function stBtns(l){ return [['favorite','★','Favori'],['contacted','📞','Contacté'],['bought','✓','Acheté'],['hidden','✕','Masquer']].map(([s,i,t])=>`<a class="ic ${ST[l.id]===s?'on':''}" title="${t}" href="#" onclick="event.preventDefault();event.stopPropagation();setStatus('${esc(l.id)}','${s}')">${i}</a>`).join(''); }
+function rows(){
+  const f={}; IDS.forEach(id=>f[id]=$(id).value); localStorage.setItem('ir_filters',JSON.stringify({...f,sortK,sortD}));
+  const q=f.q.toLowerCase(), now=Date.now()/1000;
+  return ALL.filter(l=>ST[l.id]!=='hidden' && l.v.rank>=+f.rank && (!f.src||l.src===f.src) && (!f.make||l.make===f.make)
+    && (!f.seller||(f.seller==='pro')===l.pro) && (!f.pmax||l.price<=+f.pmax) && (!f.kmax||l.km<=+f.kmax) && (!f.ymin||l.year>=+f.ymin)
+    && (!f.age||now-l.first<=+f.age*86400) && (!q||(l.title+' '+l.city+' '+l.make+' '+l.seller).toLowerCase().includes(q)))
+   .sort((a,b)=>{const x=val(a,sortK),y=val(b,sortK); return (x>y?1:x<y?-1:0)*sortD;});
+}
+function cell(l,k){ switch(k){
+  case 'img': return safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">';
+  case 'title': return `<div style="font-weight:650;white-space:normal;min-width:200px;max-width:250px">${esc(l.title.slice(0,70))}</div><div class="mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.fuel)}${l.gear?' · '+esc(l.gear):''}</div><div class="mute">${esc(l.src)} · ${ago(l.first)}${l.drop?` · <span class="pill ok">−${eur(l.drop)}</span>`:''}${l.flags.length?` · <span class="pill bad" title="${esc(l.flags.join(' / '))}">⚠ ${l.flags.length}</span>`:''}</div>`;
+  case 'v': return vb(l)+`<div class="small mute" style="margin-top:3px">confiance ${l.conf}</div>`;
+  case 'price': return `<b>${eur(l.price)}</b>`;
+  case 'resale': return eur(l.resale)+`<div class="small mute">frais ${eur(l.fees)}</div>`;
+  case 'fees': return `<span class="mute">${eur(l.fees)}</span>`;
+  case 'profit': return `<b style="font-size:15px;color:${esc(l.v.color)}">${eur(l.profit)}</b><div class="small mute">après négo ${eur(l.nego)}</div>`;
+  case 'roi': return l.roi+' %';
+  case 'target': return l.target?`<b>${eur(l.target)}</b><div class="small mute">ouvrir à ${eur(l.opening)}</div>`:'–';
+  case 'city': return `${esc(l.city)}${l.dist?' · '+nkm(l.dist)+' km':''}<div class="small mute" style="max-width:140px;overflow:hidden;text-overflow:ellipsis">${l.pro?'Pro':'Particulier'}${l.seller?' · '+esc(l.seller):''}</div>`;
+  case 'seller': return `${l.pro?'Pro':'Particulier'}<div class="small mute" style="max-width:150px;overflow:hidden;text-overflow:ellipsis">${esc(l.seller)}</div>`;
+  case 'first': return ago(l.first);
+  case 'c': return contacts(l);
+  case 'st': return stBtns(l);
+}}
+function render(){
+  const R=rows(); $('count').textContent=`· ${R.length} sur ${ALL.length}`;
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('p',b.dataset.view===view));
+  if(!R.length){ $('out').innerHTML='<div class="card">Aucune annonce avec ces filtres.</div>'; return; }
+  if(view==='table'){
+    $('out').innerHTML=`<div class="tw"><table class="dt"><thead><tr>${COLS.map(([k,t,s])=>`<th ${s?`data-s="${s}"`:''}>${t}${sortK===s?(sortD<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${
+      R.map(l=>`<tr class="row" data-id="${esc(l.id)}">${COLS.map(([k])=>`<td>${cell(l,k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    document.querySelectorAll('th[data-s]').forEach(th=>th.onclick=()=>{ const s=th.dataset.s; sortD=sortK===s?-sortD:(s==='price'||s==='dist'?1:-1); sortK=s; render(); });
+  } else {
+    $('out').innerHTML=`<div class="cards">${R.map(l=>`<div class="vc row" data-id="${esc(l.id)}" style="cursor:pointer">
+      <div class="ph">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:''}<span class="badge" style="background:${esc(l.v.color)}">${l.v.emoji} ${esc(l.v.label)}</span><span class="srcb">${esc(l.src)}</span></div>
+      <div class="bd"><div class="tt">${esc(l.title.slice(0,70))}</div>
+      <div class="specs"><span>📅 ${esc(l.reg)}</span><span>🛣 ${nkm(l.km)} km</span>${l.hp?`<span>${l.hp} ch</span>`:''}<span>${esc(l.fuel)}</span></div>
+      <div class="small mute">📍 ${esc(l.city)} · ${l.dist?nkm(l.dist)+' km · ':''}${l.pro?'Pro':'Particulier'}</div>
+      <div class="money"><div><small>Prix Allemagne</small><b>${eur(l.price)}</b></div><div><small>Revente France</small><b>${eur(l.resale)}</b></div><div style="background:${esc(l.v.color)}14"><small>Marge nette</small><b style="color:${esc(l.v.color)}">${eur(l.profit)}</b></div></div>
+      <div class="scale">${[0,1,2,3,4].map(i=>`<i style="${i<=l.v.rank?'background:'+esc(l.v.color):''}"></i>`).join('')}</div>
+      <div class="small mute">Renta ${l.roi} % · frais ${eur(l.fees)} · cible négo ${eur(l.target)}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px"><span>${contacts(l)}</span><span>${stBtns(l)}</span></div></div></div>`).join('')}</div>`;
+  }
+  document.querySelectorAll('.row').forEach(r=>r.onclick=()=>{ document.querySelectorAll('.row.sel').forEach(x=>x.classList.remove('sel')); r.classList.add('sel'); openDeal(r.dataset.id); });
+}
+window.onStatus=render; render();
+const h=new URLSearchParams(location.search).get('id'); if(h) openDeal(h);
+</script>
+{% endraw %}{% endblock %}

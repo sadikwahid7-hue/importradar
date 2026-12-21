@@ -44,6 +44,34 @@ def fiscal_data() -> dict:
             "mass": {str(y): fiscal.mass_bands(date(y, 6, 1)) for y in range(2022, 2027)}}
 
 
+def _src(car: dict) -> str:
+    return {"autoscout24.de": "AutoScout24", "kleinanzeigen.de": "Kleinanzeigen"}.get(
+        car.get("source"), "mobile.de" if "mobile" in (car.get("source") or "") else (car.get("source") or "?"))
+
+
+def listing_json(r: dict) -> dict:
+    """Résumé compact d'une annonce pour le tableau de bord (rendu côté navigateur)."""
+    car, a = r["car"], r["analysis"]
+    c, n = a["costs"], a.get("negotiation") or {}
+    v = analyzer.verdict(c["profit"], c["roi_pct"], a.get("confidence"))
+    hist = [h[1] for h in r.get("price_history") or [] if h and h[1]]
+    return {
+        "id": r["id"], "title": r["title"], "make": car.get("make") or "", "model": car.get("model") or "",
+        "reg": (r.get("first_reg") or "")[:7], "year": int((r.get("first_reg") or "0")[:4] or 0),
+        "km": r.get("km") or 0, "hp": car.get("hp"), "fuel": car.get("fuel_label") or "", "gear": car.get("transmission") or "",
+        "img": (car.get("images") or [None])[0], "src": _src(car), "url": car.get("url") or r.get("url"),
+        "city": car.get("city") or "", "dist": c.get("distance_km"), "pro": car.get("seller_type") == "dealer",
+        "seller": car.get("seller_name") or "", "phones": [p for p in car.get("seller_phones") or [] if p.get("number")],
+        "wa": car.get("whatsapp"), "page": car.get("seller_page"),
+        "price": r.get("price") or 0, "resale": c["resale_price"], "fees": round(c["total_cost"] - c["purchase_price"]),
+        "profit": round(c["profit"]), "roi": c["roi_pct"], "nego": round(a.get("profit_after_nego") or 0),
+        "target": n.get("target"), "opening": n.get("opening"), "conf": a.get("confidence") or 0, "score": a.get("score") or 0,
+        "v": v, "first": r.get("first_seen"), "last": r.get("last_seen"),
+        "drop": (hist[0] - hist[-1]) if len(hist) > 1 and hist[0] > hist[-1] else 0,
+        "flags": (a.get("red_flags") or [])[:3],
+    }
+
+
 def build(out: str = "site") -> int:
     outp = Path(out)
     if outp.exists():
@@ -60,7 +88,14 @@ def build(out: str = "site") -> int:
     def write(path: str, tpl: str, root: str, **ctx):
         (outp / path).write_text(env.get_template(tpl).render(root=root, page=path, **common, **ctx), encoding="utf-8")
 
-    write("index.html", "index.html", "", rows=rows, stats=stats)
+    data = {"listings": [listing_json(r) for r in rows], "last_scan": db.kv_get("last_scan"),
+            "paused": bool(db.kv_get("paused", False)), "built": time.time(),
+            "min_profit": s.min_profit_eur, "min_roi": s.min_roi_pct}
+    (outp / "data.js").write_text("window.IR=" + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";",
+                                  encoding="utf-8")
+    write("index.html", "index.html", "", stats=stats)
+    write("annonces.html", "annonces.html", "")
+    write("suivi.html", "suivi.html", "")
     for r in rows:
         write(f"deal/{r['id']}.html", "deal.html", "../", r=r, car=r["car"], a=r["analysis"],
               comps_url=as24.comparables_url(r["car"]) if r["car"].get("make") else None)

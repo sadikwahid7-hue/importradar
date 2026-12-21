@@ -17,7 +17,7 @@ def test_build_site_and_telegram(tmp_path, monkeypatch):
     db.upsert_listing(car, analyzer.analyze(car, comps, db.get_settings()), None)
     n = site.build(str(tmp_path / "site"))
     assert n == 1
-    for p in ["index.html", f"deal/{car['id']}.html", "searches.html", "settings.html", "calc.html"]:
+    for p in ["index.html", "annonces.html", "suivi.html", "data.js", f"deal/{car['id']}.html", "searches.html", "settings.html", "calc.html"]:
         assert (tmp_path / "site" / p).exists()
     assert "Checklist import" in (tmp_path / "site" / "deal" / f"{car['id']}.html").read_text()
 

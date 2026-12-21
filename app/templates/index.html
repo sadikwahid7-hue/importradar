@@ -1,76 +1,51 @@
-{% extends "base.html" %}{% block title %}Affaires{% endblock %}
+{% extends "base.html" %}{% block title %}Tableau de bord{% endblock %}
 {% block body %}
-{% set ns = namespace(exc=0, good=0) %}{% for r in rows %}{% set v = r.analysis|verdict %}{% if v.rank >= 3 %}{% set ns.exc = ns.exc + 1 %}{% endif %}{% if v.rank >= 2 %}{% set ns.good = ns.good + 1 %}{% endif %}{% endfor %}
-<div class="grid g4" style="margin-bottom:20px">
-  <div class="card kpi"><div class="k">Annonces analysées</div><div class="v">{{ stats.n }}</div></div>
-  <div class="card kpi"><div class="k">Très bonnes / excellentes</div><div class="v pos">{{ ns.exc }}</div></div>
-  <div class="card kpi"><div class="k">Bonnes affaires et +</div><div class="v">{{ ns.good }}</div></div>
-  <div class="card kpi"><div class="k">Meilleure marge</div><div class="v">{{ stats.best|eur }}</div></div>
+<div class="toolbar" style="justify-content:space-between;margin-bottom:12px">
+  <h1 style="margin:0">Tableau de bord</h1>
+  <div class="small mute" id="status"></div>
 </div>
-<div class="toolbar">
-  <span class="mute small">Afficher :</span>
-  <button class="btn s" data-min="3">🟢 Très bonnes et +</button>
-  <button class="btn s" data-min="2">🟡 Bonnes et +</button>
-  <button class="btn s" data-min="0">Toutes</button>
-  <span style="width:8px"></span><span class="mute small">Trier :</span>
-  <select id="sort" style="width:auto"><option value="profit">Marge €</option><option value="roi">Rentabilité %</option><option value="score">Score</option><option value="seen">Plus récentes</option><option value="price">Prix croissant</option></select>
-  <select id="src" style="width:auto"><option value="">Tous les sites</option><option>AutoScout24</option><option>Kleinanzeigen</option><option>mobile.de</option></select>
-  <button class="btn s" data-filter="favorite">★ Favoris</button>
-  <button class="btn s" data-filter="hidden">Masquées</button>
-  <input id="q" placeholder="Marque, modèle, ville…" style="max-width:220px;margin-left:auto">
+<div class="grid g6" style="margin-bottom:16px" id="kpis"></div>
+<div class="grid row1" style="grid-template-columns:2fr 1fr;margin-bottom:16px">
+  <div class="card"><div class="toolbar" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">🏆 Meilleures affaires du moment</h2><a class="btn s" href="annonces.html">Toutes les annonces →</a></div><div id="top"></div></div>
+  <div class="card"><h2>🆕 Nouvelles (24 h)</h2><div id="new"></div></div>
 </div>
-<div class="cards" id="list">
-{% for r in rows %}{% set a = r.analysis %}{% set c = a.costs %}{% set v = a|verdict %}{% set car = r.car %}
-  <a class="vc" href="deal/{{ r.id }}.html" data-id="{{ r.id }}" data-score="{{ a.score }}" data-profit="{{ c.profit }}" data-roi="{{ c.roi_pct }}"
-     data-seen="{{ r.first_seen }}" data-price="{{ r.price or 0 }}" data-rank="{{ v.rank }}" data-src="{{ car|src }}"
-     data-text="{{ (r.title ~ ' ' ~ (car.city or '') ~ ' ' ~ (car.make or ''))|lower }}">
-    <div class="ph">
-      {% if car.images %}<img src="{{ car.images[0] }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
-      <span class="badge" style="background:{{ v.color }}">{{ v.emoji }} {{ v.label }}</span>
-      <span class="srcb">{{ car|src }}</span>
-    </div>
-    <div class="bd">
-      <div class="tt">{{ r.title[:70] }} <span class="pill warn" data-fav style="display:none">★</span></div>
-      <div class="specs"><span>📅 {{ r.first_reg[5:7] }}/{{ r.first_reg[:4] }}</span><span>🛣 {{ r.km|km }} km</span>{% if car.hp %}<span>{{ car.hp }} ch</span>{% endif %}<span>{{ car.fuel_label or '' }}</span>{% if car.transmission %}<span>{{ car.transmission }}</span>{% endif %}</div>
-      <div class="small mute">📍 {{ car.city or '?' }} · {{ c.distance_km }} km · {{ 'Pro' if car.seller_type=='dealer' else 'Particulier' }}</div>
-      <div class="money">
-        <div><small>Prix Allemagne</small><b>{{ r.price|eur }}</b></div>
-        <div><small>Revente France</small><b>{{ c.resale_price|eur }}</b></div>
-        <div style="background:{{ v.color }}14"><small>Marge nette</small><b style="color:{{ v.color }}">{{ c.profit|eur }}</b></div>
-      </div>
-      <div class="scale">{% for i in range(5) %}<i style="{% if i <= v.rank %}background:{{ v.color }}{% endif %}"></i>{% endfor %}</div>
-      <div class="small mute">Rentabilité {{ c.roi_pct }} % · frais {{ (c.total_cost - c.purchase_price)|eur }} · négo → {{ a.profit_after_nego|eur }}</div>
-      {% if a.red_flags %}<div>{% for f in a.red_flags[:2] %}<span class="pill bad">{{ f }}</span> {% endfor %}</div>{% endif %}
-    </div>
-  </a>
-{% else %}
-  <div class="card">Aucune annonce pour l'instant. Le bot passe automatiquement toutes les 10 minutes environ.</div>
-{% endfor %}
+<div class="grid g3">
+  <div class="card"><h2>Échelle des affaires</h2><div id="byv"></div></div>
+  <div class="card"><h2>Par marque <span class="small mute">(marge moyenne)</span></h2><div id="bym"></div></div>
+  <div class="card"><h2>Par site</h2><div id="bys"></div><h2 style="margin-top:18px">Mon suivi</h2><div id="trk"></div></div>
 </div>
-<script>
-let minRank=2, filt='';
-const list=document.getElementById('list');
-function render(){
-  const q=document.getElementById('q').value.toLowerCase(), key=document.getElementById('sort').value, src=document.getElementById('src').value;
-  const cards=[...list.querySelectorAll('.vc')];
-  cards.sort((a,b)=> key==='price' ? a.dataset.price-b.dataset.price : b.dataset[key]-a.dataset[key]);
-  cards.forEach(c=>{
-    const st=ST[c.dataset.id];
-    let show = filt==='hidden' ? st==='hidden' : st!=='hidden';
-    if(filt==='favorite') show = st==='favorite';
-    if(!filt) show = show && +c.dataset.rank>=minRank;
-    if(src) show = show && c.dataset.src===src;
-    if(q) show = show && c.dataset.text.includes(q);
-    c.style.display=show?'':'none';
-    c.querySelector('[data-fav]').style.display = st==='favorite'?'':'none';
-    list.appendChild(c);
-  });
-  document.querySelectorAll('[data-min]').forEach(b=>b.classList.toggle('p',!filt && +b.dataset.min===minRank));
-  document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('p',b.dataset.filter===filt));
-}
-document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{minRank=+b.dataset.min;filt='';render()});
-document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filt=filt===b.dataset.filter?'':b.dataset.filter;render()});
-['q','sort','src'].forEach(id=>document.getElementById(id).addEventListener('input',render));
-window.onStatus=render;
-</script>
+<style>@media(max-width:1000px){.row1{grid-template-columns:1fr!important}}</style>
 {% endblock %}
+{% block scripts %}{% raw %}
+<script>
+const L=(IR.listings||[]).filter(l=>ST[l.id]!=='hidden');
+const now=Date.now()/1000, reliable=L.filter(l=>l.conf>=35);
+const good=L.filter(l=>l.v.rank>=2), great=L.filter(l=>l.v.rank>=3), fresh=L.filter(l=>now-l.first<86400);
+const best=reliable.reduce((m,l)=>l.profit>m.profit?l:m,{profit:0});
+const kpi=(k,v,sub,cls='')=>`<div class="card kpi"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="sub">${sub||''}</div></div>`;
+document.getElementById('kpis').innerHTML=
+  kpi('Annonces suivies',L.length,'sur '+new Set(L.map(l=>l.src)).size+' sites')+
+  kpi('Nouvelles 24 h',fresh.length,fresh.filter(l=>l.v.rank>=2).length+' bonnes et +')+
+  kpi('🟢 Excellentes / très bonnes',great.length,'marge ≥ 2 000 € et ≥ 8 %','pos')+
+  kpi('🟡 Bonnes et +',good.length,'marge ≥ 1 000 € et ≥ 4 %')+
+  kpi('Marge potentielle',eur(good.reduce((s,l)=>s+l.profit,0)),'cumul des bonnes affaires','pos')+
+  kpi('Meilleure marge',eur(best.profit),best.title?esc(best.title.slice(0,34)):'');
+document.getElementById('status').innerHTML=`Dernier passage du bot ${ago(IR.last_scan)} · prochain dans ~10 min · alertes Telegram ${IR.paused?'<span class="pill warn">en pause</span>':'<span class="pill ok">actives</span>'}`;
+const mini=l=>`<div class="mini" onclick="openDeal('${esc(l.id)}')">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">'}
+  <div><div style="font-weight:650;line-height:1.25">${esc(l.title.slice(0,60))}</div><div class="small mute">${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.city)} · ${esc(l.src)}</div>
+  <div class="small" style="margin-top:3px">${vb(l)} <span class="mute">achat ${eur(l.price)} → revente ${eur(l.resale)}</span></div></div>
+  <div class="r"><div style="font-weight:700;font-size:18px;color:${esc(l.v.color)}">${eur(l.profit)}</div><div class="small mute">${l.roi} %</div><div style="margin-top:4px">${contacts(l)}</div></div></div>`;
+const topL=[...good].sort((a,b)=>b.profit-a.profit).slice(0,8);
+document.getElementById('top').innerHTML=topL.map(mini).join('')||'<p class="mute">Aucune bonne affaire pour l’instant.</p>';
+const nl=[...fresh].sort((a,b)=>b.first-a.first).slice(0,8);
+document.getElementById('new').innerHTML=nl.map(l=>`<div class="mini" style="grid-template-columns:1fr auto" onclick="openDeal('${esc(l.id)}')"><div><div style="font-weight:600;font-size:14px">${esc(l.title.slice(0,46))}</div><div class="small mute">${ago(l.first)} · ${esc(l.src)} · ${eur(l.price)}</div></div><div class="r">${vb(l)}<div class="small" style="color:${esc(l.v.color)};font-weight:700">${eur(l.profit)}</div></div></div>`).join('')||'<p class="mute">Rien de nouveau depuis 24 h.</p>';
+function bars(el,rows,fmt){ const max=Math.max(1,...rows.map(r=>r.n)); document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span>${r.k}</span><i style="width:${Math.max(3,r.n/max*100)}%;background:${r.c||'#3b82f6'}"></i><span class="r">${fmt?fmt(r):r.n}</span></div>`).join(''); }
+const vs={}; L.forEach(l=>{const k=l.v.emoji+' '+l.v.label.replace(' (estimation incertaine)',''); (vs[k]=vs[k]||{k:esc(k),n:0,c:esc(l.v.color),r:l.v.rank,p:l.profit}).n++;});
+bars('byv',Object.values(vs).sort((a,b)=>b.r-a.r||b.p-a.p));
+const ms={}; L.forEach(l=>{const k=l.make||'?'; (ms[k]=ms[k]||{k:esc(k),n:0,s:0}).n++; ms[k].s+=l.profit;});
+bars('bym',Object.values(ms).sort((a,b)=>b.n-a.n).slice(0,8),r=>`<span class="small">${r.n} · <b class="${r.s>=0?'pos':'neg'}">${eur(r.s/r.n)}</b></span>`);
+const ss={}; L.forEach(l=>{(ss[l.src]=ss[l.src]||{k:esc(l.src),n:0}).n++;}); bars('bys',Object.values(ss).sort((a,b)=>b.n-a.n));
+const cnt=st=>Object.values(ST).filter(v=>v===st).length;
+document.getElementById('trk').innerHTML=`<a class="btn s" href="suivi.html">★ Favoris ${cnt('favorite')}</a> <a class="btn s" href="suivi.html">📞 Contactés ${cnt('contacted')}</a> <a class="btn s" href="suivi.html">✓ Achetés ${cnt('bought')}</a>`;
+</script>
+{% endraw %}{% endblock %}
