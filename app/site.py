@@ -24,7 +24,7 @@ def _env() -> Environment:
     env.filters["eur"] = telegram.eur
     env.filters["km"] = lambda v: f"{int(v or 0):,}".replace(",", " ")
     env.filters["ago"] = lambda ts: (time.strftime("%d/%m %H:%M UTC", time.gmtime(ts)) if ts else "jamais")
-    env.filters["verdict"] = lambda c: analyzer.verdict(c["profit"], c["roi_pct"])
+    env.filters["verdict"] = lambda a: analyzer.verdict(a["costs"]["profit"], a["costs"]["roi_pct"], a.get("confidence"))
     env.filters["src"] = lambda car: {"autoscout24.de": "AutoScout24", "kleinanzeigen.de": "Kleinanzeigen"}.get(
         car.get("source"), "mobile.de" if "mobile" in (car.get("source") or "") else car.get("source"))
     env.filters["tojson"] = lambda v: Markup(json.dumps(v, ensure_ascii=False).replace("</", "<\\/"))

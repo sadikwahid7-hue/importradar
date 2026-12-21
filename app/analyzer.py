@@ -183,7 +183,9 @@ VERDICTS = [  # (marge mini €, rentabilité mini %, libellé, couleur, emoji)
 ]
 
 
-def verdict(profit: float, roi: float) -> dict:
+def verdict(profit: float, roi: float, confidence: int | None = None) -> dict:
+    if confidence is not None and confidence < 35 and profit > 0:
+        return {"label": "À vérifier (estimation incertaine)", "color": "#64748b", "emoji": "⚪", "rank": 1}
     for p, r, label, color, emoji in VERDICTS:
         if profit >= p and roi >= r:
             return {"label": label, "color": color, "emoji": emoji, "rank": len(VERDICTS) - VERDICTS.index((p, r, label, color, emoji))}

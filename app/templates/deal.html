@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}{{ car.title }}{% endblock %}
-{% block body %}{% set c = a.costs %}{% set n = a.negotiation %}{% set rs = a.resale %}{% set fz = c.fiscal %}{% set v = c|verdict %}
+{% block body %}{% set c = a.costs %}{% set n = a.negotiation %}{% set rs = a.resale %}{% set fz = c.fiscal %}{% set v = a|verdict %}
 <div class="toolbar" style="justify-content:space-between">
   <div><a href="../index.html" class="mute small">← Affaires</a>
   <h1 style="margin:6px 0 0">{{ car.title }}</h1>

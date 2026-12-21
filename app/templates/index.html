@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block title %}Affaires{% endblock %}
 {% block body %}
-{% set ns = namespace(exc=0, good=0) %}{% for r in rows %}{% set v = r.analysis.costs|verdict %}{% if v.rank >= 3 %}{% set ns.exc = ns.exc + 1 %}{% endif %}{% if v.rank >= 2 %}{% set ns.good = ns.good + 1 %}{% endif %}{% endfor %}
+{% set ns = namespace(exc=0, good=0) %}{% for r in rows %}{% set v = r.analysis|verdict %}{% if v.rank >= 3 %}{% set ns.exc = ns.exc + 1 %}{% endif %}{% if v.rank >= 2 %}{% set ns.good = ns.good + 1 %}{% endif %}{% endfor %}
 <div class="grid g4" style="margin-bottom:20px">
   <div class="card kpi"><div class="k">Annonces analysées</div><div class="v">{{ stats.n }}</div></div>
   <div class="card kpi"><div class="k">Très bonnes / excellentes</div><div class="v pos">{{ ns.exc }}</div></div>
@@ -20,7 +20,7 @@
   <input id="q" placeholder="Marque, modèle, ville…" style="max-width:220px;margin-left:auto">
 </div>
 <div class="cards" id="list">
-{% for r in rows %}{% set a = r.analysis %}{% set c = a.costs %}{% set v = c|verdict %}{% set car = r.car %}
+{% for r in rows %}{% set a = r.analysis %}{% set c = a.costs %}{% set v = a|verdict %}{% set car = r.car %}
   <a class="vc" href="deal/{{ r.id }}.html" data-id="{{ r.id }}" data-score="{{ a.score }}" data-profit="{{ c.profit }}" data-roi="{{ c.roi_pct }}"
      data-seen="{{ r.first_seen }}" data-price="{{ r.price or 0 }}" data-rank="{{ v.rank }}" data-src="{{ car|src }}"
      data-text="{{ (r.title ~ ' ' ~ (car.city or '') ~ ' ' ~ (car.make or ''))|lower }}">

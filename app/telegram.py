@@ -56,7 +56,7 @@ def deal_text(row: dict) -> str:
     from .analyzer import verdict
     car, a = row["car"], row["analysis"]
     c, n = a["costs"], a["negotiation"]
-    v = verdict(c["profit"], c["roi_pct"])
+    v = verdict(c["profit"], c["roi_pct"], a.get("confidence"))
     e = html.escape
     hist = row.get("price_history") or []
     drop = ""
