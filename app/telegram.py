@@ -160,7 +160,11 @@ def poll_once() -> int:
     if not TOKEN:
         return 0
     offset = db.kv_get("tg_offset", 0)
+    if not db.kv_get("tg_me_logged"):
+        me = (_api("getMe") or {}).get("result") or {}
+        log.info("bot Telegram : @%s", me.get("username"))
     data = _api("getUpdates", offset=offset, timeout=0)
+    log.info("telegram : %s message(s) reçu(s), %s abonné(s)", len((data or {}).get("result", [])), len(chat_ids()))
     n = 0
     for u in (data or {}).get("result", []):
         offset = u["update_id"] + 1
