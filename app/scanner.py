@@ -126,8 +126,7 @@ def scan_once(budget_s: float | None = None) -> int:
         total += run_search(srow)
         time.sleep(random.uniform(3, 8))
     total += scan_mobilede_mail()
-    if not budget_s or time.time() - start < budget_s:
-        reestimate_old()
+    reestimate_old(limit=20, budget_s=75)  # toujours un créneau, même si le budget des recherches est épuisé
     db.kv_set("last_scan", time.time())
     return total
 
