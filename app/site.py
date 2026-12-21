@@ -55,7 +55,7 @@ def build(out: str = "site") -> int:
     common = {"settings": s, "last_scan": db.kv_get("last_scan"), "paused": db.kv_get("paused", False),
               "repo": REPO, "built": time.time()}
     stats = {"n": len(rows), "deals": sum(1 for r in rows if r["profit"] >= s.min_profit_eur),
-             "best": max((r["profit"] for r in rows), default=0)}
+             "best": max((r["profit"] for r in rows if (r["analysis"].get("confidence") or 0) >= 35), default=0)}
 
     def write(path: str, tpl: str, root: str, **ctx):
         (outp / path).write_text(env.get_template(tpl).render(root=root, page=path, **common, **ctx), encoding="utf-8")
