@@ -1,5 +1,130 @@
 [
   {
+    "name": "AutoScout24 · Toutes marques (nouveautés) 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "Kleinanzeigen · Toutes marques (nouveautés) 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.kleinanzeigen.de/s-autos/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Renault Clio 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/renault/clio?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Renault Captur 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/renault/captur?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Renault Mégane 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/renault/megane?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Peugeot 208 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/peugeot/208?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Peugeot 2008 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/peugeot/2008?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Peugeot 308 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/peugeot/308?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Peugeot 3008 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/peugeot/3008?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Citroën C3 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/citroen/c3?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Dacia Duster 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/dacia/duster?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Fiat 500 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/fiat/500?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Fiat Tipo 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/fiat/tipo?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Alfa Romeo Giulietta 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/alfa-romeo/giulietta?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Alfa Romeo Giulia 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/alfa-romeo/giulia?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Toyota Yaris 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/toyota/yaris?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Toyota C-HR 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/toyota/c-hr?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Seat Leon 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/seat/leon?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Cupra Formentor 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/cupra/formentor?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Ford Focus 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/ford/focus?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Ford Kuga 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/ford/kuga?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Kia Sportage 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/kia/sportage?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Hyundai Tucson 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/hyundai/tucson?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Mini Cooper 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/mini/cooper?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Volvo XC40 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/volvo/xc40?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
     "name": "AutoScout24 · BMW Série 3 2016+ < 150 000 km · 8-20 k€",
     "url": "https://www.autoscout24.de/lst/bmw/3er-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
     "active": true
