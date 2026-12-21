@@ -9,9 +9,7 @@ on:
     paths: ["config/**", "app/**"]
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write   # publie le site sur la branche gh-pages
 
 concurrency:
   group: radar
@@ -21,9 +19,6 @@ jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,8 +52,12 @@ jobs:
           path: data
           key: radar-state-${{ github.run_id }}
 
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-      - id: deploy
-        uses: actions/deploy-pages@v4
+      # Publication du site : un seul commit écrasé à chaque fois (pas d'historique qui grossit)
+      - name: Publier le site (branche gh-pages)
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git config user.name "importradar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Site $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
