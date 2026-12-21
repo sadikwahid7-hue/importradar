@@ -82,7 +82,8 @@ def build(out: str = "site") -> int:
     (outp / "deal").mkdir(parents=True)
     env = _env()
     s = db.get_settings()
-    rows = db.list_listings("score", 400)
+    rows = [r for r in db.list_listings("score", 600)
+            if not r.get("price") or s.min_purchase_eur <= r["price"] <= s.max_purchase_eur]
     common = {"settings": s, "last_scan": db.kv_get("last_scan"), "paused": db.kv_get("paused", False),
               "repo": REPO, "built": time.time()}
     stats = {"n": len(rows), "deals": sum(1 for r in rows if r["profit"] >= s.min_profit_eur),

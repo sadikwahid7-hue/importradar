@@ -11,9 +11,10 @@ FX = Path(__file__).parent / "fixtures"
 
 def test_build_site_and_telegram(tmp_path, monkeypatch):
     db.sync_searches()
-    assert len(db.q("SELECT * FROM searches")) == 8
+    assert len(db.q("SELECT * FROM searches")) == 13
     car = as24.parse_detail(json.loads((FX / "as24_detail.json").read_text()), "https://www.autoscout24.de/angebote/x")
     comps = as24.parse_comparables(json.loads((FX / "as24_fr_search.json").read_text()))
+    car["price"] = 18000  # dans le budget 8 000-20 000 €
     db.upsert_listing(car, analyzer.analyze(car, comps, db.get_settings()), None)
     n = site.build(str(tmp_path / "site"))
     assert n == 1

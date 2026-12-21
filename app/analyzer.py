@@ -195,5 +195,5 @@ def verdict(profit: float, roi: float, confidence: int | None = None) -> dict:
 def is_alert(a: dict, s: costs.Settings, car: dict) -> bool:
     c = a["costs"]
     return (c["profit"] >= s.min_profit_eur and c["roi_pct"] >= s.min_roi_pct and a["confidence"] >= s.min_confidence
-            and (car.get("price") or 0) <= s.max_purchase_eur
+            and s.min_purchase_eur <= (car.get("price") or 0) <= s.max_purchase_eur
             and not any("Défaut" in f or "défectueux" in f for f in a["red_flags"]))

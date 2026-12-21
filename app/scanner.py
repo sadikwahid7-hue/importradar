@@ -57,7 +57,9 @@ def run_search(srow) -> int:
         db.x("UPDATE searches SET last_run=?, last_error=? WHERE id=?", (time.time(), str(e)[:300], srow["id"]))
         log.exception("search %s", srow["name"])
         return 0
-    for r in results[:MAX_DETAILS_PER_SEARCH]:
+    s = db.get_settings()
+    in_budget = [r for r in results if not r.get("price") or s.min_purchase_eur <= r["price"] <= s.max_purchase_eur]
+    for r in in_budget[:MAX_DETAILS_PER_SEARCH]:
         old_price = db.seen_price(r["id"])
         if old_price is not None and old_price == r["price"]:
             continue
@@ -96,6 +98,9 @@ def scan_mobilede_mail() -> int:
     n = 0
     for car in mobilede_mail.fetch_alerts():
         if db.seen_price(car["id"]) == car.get("price"):
+            continue
+        st = db.get_settings()
+        if car.get("price") and not st.min_purchase_eur <= car["price"] <= st.max_purchase_eur:
             continue
         try:
             process_car(car)

@@ -22,6 +22,7 @@
   "min_profit_eur": 1500,
   "min_roi_pct": 8.0,
   "min_confidence": 50,
-  "max_purchase_eur": 40000,
-  "telegram_enabled": true
+  "max_purchase_eur": 20000,
+  "telegram_enabled": true,
+  "min_purchase_eur": 8000
 }

@@ -1,42 +1,67 @@
 [
   {
-    "name": "AutoScout24 · BMW Série 3 2019+ < 120 000 km",
-    "url": "https://www.autoscout24.de/lst/bmw/3er-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=120000&priceto=40000",
+    "name": "AutoScout24 · BMW Série 3 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/bmw/3er-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
     "active": true
   },
   {
-    "name": "AutoScout24 · Audi A4 2019+ < 120 000 km",
-    "url": "https://www.autoscout24.de/lst/audi/a4?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=120000&priceto=40000",
+    "name": "AutoScout24 · BMW Série 1 2017+ < 140 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/bmw/1er-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2017&kmto=140000&pricefrom=8000&priceto=20000",
     "active": true
   },
   {
-    "name": "AutoScout24 · Audi A3 2019+ < 100 000 km",
-    "url": "https://www.autoscout24.de/lst/audi/a3?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=100000&priceto=30000",
+    "name": "AutoScout24 · Audi A4 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/audi/a4?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
     "active": true
   },
   {
-    "name": "AutoScout24 · VW Golf 2019+ < 100 000 km",
-    "url": "https://www.autoscout24.de/lst/volkswagen/golf?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=100000&priceto=30000",
+    "name": "AutoScout24 · Audi A3 2017+ < 140 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/audi/a3?atype=C&cy=D&ustate=N%2CU&fregfrom=2017&kmto=140000&pricefrom=8000&priceto=20000",
     "active": true
   },
   {
-    "name": "AutoScout24 · Mercedes Classe C 2019+ < 120 000 km",
-    "url": "https://www.autoscout24.de/lst/mercedes-benz/c-klasse-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2019&kmto=120000&priceto=40000",
+    "name": "AutoScout24 · VW Golf 2017+ < 140 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/volkswagen/golf?atype=C&cy=D&ustate=N%2CU&fregfrom=2017&kmto=140000&pricefrom=8000&priceto=20000",
     "active": true
   },
   {
-    "name": "AutoScout24 · Porsche Macan 2018+",
-    "url": "https://www.autoscout24.de/lst/porsche/macan?atype=C&cy=D&ustate=N%2CU&fregfrom=2018&priceto=60000",
+    "name": "AutoScout24 · VW Tiguan 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/volkswagen/tiguan?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
     "active": true
   },
   {
-    "name": "Kleinanzeigen · Audi A4 2019+ < 120 000 km",
-    "url": "https://www.kleinanzeigen.de/s-autos/audi/a4/preis::40000/c216+autos.ez_i:2019%2C+autos.km_i:%2C120000+autos.marke_s:audi+autos.model_s:a4",
+    "name": "AutoScout24 · Mercedes Classe C 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/mercedes-benz/c-klasse-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
     "active": true
   },
   {
-    "name": "Kleinanzeigen · VW Golf 2019+ < 100 000 km",
-    "url": "https://www.kleinanzeigen.de/s-autos/volkswagen/golf/preis::30000/c216+autos.ez_i:2019%2C+autos.km_i:%2C100000+autos.marke_s:volkswagen+autos.model_s:golf",
+    "name": "AutoScout24 · Mercedes Classe A 2017+ < 140 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/mercedes-benz/a-klasse-(alle)?atype=C&cy=D&ustate=N%2CU&fregfrom=2017&kmto=140000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 · Skoda Octavia 2017+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst/skoda/octavia?atype=C&cy=D&ustate=N%2CU&fregfrom=2017&kmto=150000&pricefrom=8000&priceto=20000",
+    "active": true
+  },
+  {
+    "name": "Kleinanzeigen · Audi A4 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.kleinanzeigen.de/s-autos/audi/a4/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000+autos.marke_s:audi+autos.model_s:a4",
+    "active": true
+  },
+  {
+    "name": "Kleinanzeigen · VW Golf 2017+ < 140 000 km · 8-20 k€",
+    "url": "https://www.kleinanzeigen.de/s-autos/volkswagen/golf/preis:8000:20000/c216+autos.ez_i:2017%2C+autos.km_i:%2C140000+autos.marke_s:volkswagen+autos.model_s:golf",
+    "active": true
+  },
+  {
+    "name": "Kleinanzeigen · BMW Série 3 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.kleinanzeigen.de/s-autos/bmw/3er/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000+autos.marke_s:bmw+autos.model_s:3er",
+    "active": true
+  },
+  {
+    "name": "Kleinanzeigen · Mercedes Classe C 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.kleinanzeigen.de/s-autos/mercedes-benz/c-klasse/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000+autos.marke_s:mercedes_benz+autos.model_s:c_klasse",
     "active": true
   }
 ]
