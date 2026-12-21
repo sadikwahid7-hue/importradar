@@ -48,7 +48,8 @@ def eur(v) -> str:
 
 def _src(car: dict) -> str:
     src = car.get("source") or ""
-    return "AutoScout24" if "autoscout" in src else ("Kleinanzeigen" if "klein" in src else "mobile.de")
+    name = "AutoScout24" if "autoscout" in src else ("Kleinanzeigen" if "klein" in src else "mobile.de")
+    return name + {"NL": " 🇳🇱 Pays-Bas", "BE": " 🇧🇪 Belgique", "AT": " 🇦🇹 Autriche"}.get(car.get("country"), " 🇩🇪")
 
 
 def deal_text(row: dict) -> str:

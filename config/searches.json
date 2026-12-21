@@ -10,6 +10,16 @@
     "active": true
   },
   {
+    "name": "AutoScout24 Pays-Bas · tout le marché 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst?atype=C&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000&cy=NL",
+    "active": true
+  },
+  {
+    "name": "AutoScout24 Belgique · tout le marché 2016+ < 150 000 km · 8-20 k€",
+    "url": "https://www.autoscout24.de/lst?atype=C&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000&cy=B",
+    "active": true
+  },
+  {
     "name": "AutoScout24 · Renault Clio 2016+ < 150 000 km · 8-20 k€",
     "url": "https://www.autoscout24.de/lst/renault/clio?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000",
     "active": true

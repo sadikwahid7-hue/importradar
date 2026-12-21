@@ -52,7 +52,7 @@
         {% if car.whatsapp %}<a class="btn" href="https://wa.me/{{ car.whatsapp }}" target="_blank" rel="noopener">💬 WhatsApp</a>{% endif %}
         {% if car.seller_page %}<a class="btn" href="{{ car.seller_page }}" target="_blank" rel="noopener">Page du garage ↗</a>{% endif %}
       </div>
-      {% if not car.seller_phones and not car.whatsapp %}<p class="small mute">Pas de téléphone public : contacte le vendeur via la messagerie de l'annonce (message allemand prêt plus bas).</p>{% endif %}
+      {% if not car.seller_phones and not car.whatsapp %}<p class="small mute">Pas de téléphone public : contacte le vendeur via la messagerie de l'annonce (message prêt plus bas).</p>{% endif %}
     </div>
     <div class="card">
       <h2>Négociation</h2>
@@ -84,7 +84,7 @@
     {% endfor %}</table>
   </div>
   <div class="card">
-    <h2>Message au vendeur (allemand)</h2>
+    <h2>Message au vendeur ({{ {'NL':'anglais','BE':'français','FR':'français','LU':'français'}.get(car.country, 'allemand') }})</h2>
     <pre id="msg">{{ a.seller_message }}</pre>
     <button class="btn p" onclick="navigator.clipboard.writeText(document.getElementById('msg').innerText);this.innerText='Copié ✓'">Copier le message</button>
     <p class="small mute">Il demande : VIN, Teil I et II, COC, carnet, rapport TÜV, accident, facture § 25a ou TVA, plaques export ou livraison, et propose ton offre d'ouverture.</p>

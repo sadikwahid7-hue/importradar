@@ -11,7 +11,7 @@ FX = Path(__file__).parent / "fixtures"
 
 def test_build_site_and_telegram(tmp_path, monkeypatch):
     db.sync_searches()
-    assert len(db.q("SELECT * FROM searches")) == 38
+    assert len(db.q("SELECT * FROM searches")) == 40
     car = as24.parse_detail(json.loads((FX / "as24_detail.json").read_text()), "https://www.autoscout24.de/angebote/x")
     comps = as24.parse_comparables(json.loads((FX / "as24_fr_search.json").read_text()))
     car["price"] = 18000  # dans le budget 8 000-20 000 €

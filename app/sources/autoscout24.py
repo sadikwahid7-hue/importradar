@@ -126,7 +126,7 @@ def parse_detail(nd: dict, url: str = "") -> dict:
                           for p in seller.get("phones") or []],
         "seller_page": (seller.get("links") or {}).get("infoPage"),
         "whatsapp": re.sub(r"[^\d]", "", str(ld.get("whatsappNumber") or "").replace("(0)", "")) or None,
-        "city": loc.get("city"), "zip": loc.get("zip"), "lat": loc.get("latitude"), "lon": loc.get("longitude"),
+        "country": loc.get("countryCode") or "DE", "city": loc.get("city"), "zip": loc.get("zip"), "lat": loc.get("latitude"), "lon": loc.get("longitude"),
         "description": re.sub(r"<[^>]+>", " ", ld.get("description") or ""),
         "created": ld.get("createdTimestampWithOffset"),
         "status": ld.get("status"),

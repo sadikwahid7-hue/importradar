@@ -97,9 +97,40 @@ def checklist(car: dict, cb: costs.CostBreakdown, red: list[str], on: date) -> l
          "Le garage peut s'en charger" if car.get("seller_type") == "dealer" else "À faire soi-même à la Zulassungsstelle"),
         ("Garantie constructeur encore valable", "ask" if (cb.fiscal.get("months") or 99) < 60 else "ok",
          "À vérifier (transférable en France)" if (cb.fiscal.get("months") or 99) < 60 else "Hors garantie constructeur"),
+    ]
+    if car.get("country") == "NL":
+        items += [("Compteur « NAP » (Nationale Auto Pas) logique", "ask", "Demander le rapport NAP (gratuit sur RDW/OVI avec la plaque)"),
+                  ("Kentekenbewijs (carte d'immatriculation NL) + code de transfert", "ask", "Original + vrijwaringsbewijs remis à la vente"),
+                  ("Plaques export NL (uitvoerkenteken) ou livraison", "info", "Le garage s'en charge en général ; BPM déjà incluse dans le prix")]
+    if car.get("country") == "BE":
+        items += [("Car-Pass (certificat kilométrique belge, obligatoire)", "ask", "Le vendeur doit le remettre : sinon vente annulable"),
+                  ("Certificat d'immatriculation BE + certificat de conformité", "ask", "Les 2 volets originaux"),
+                  ("Plaque export / plaque transit BE ou livraison", "info", "Plaque transit DIV, ou livraison par le garage")]
+    items += [
         ("Délai carte grise : 1 mois après achat (sinon 135 €)", "info", "CT FR → quitus fiscal (SIE 78 par mail) → ANTS"),
     ]
     return [{"label": l, "status": s, "detail": d} for l, s, d in items]
+
+
+def seller_message(car: dict, nego: dict) -> str:
+    c = car.get("country") or "DE"
+    if c == "BE" or c == "FR" or c == "LU":
+        return (f"Bonjour,\n\nVotre véhicule {car['title']} ({car['url']}) m'intéresse, pour une immatriculation en France. "
+                "Pourriez-vous m'envoyer :\n\n1. Le numéro de châssis (VIN)\n2. Photos du certificat d'immatriculation\n"
+                "3. Le Car-Pass\n4. Le certificat de conformité (COC) est-il disponible ?\n5. Carnet / factures d'entretien\n"
+                "6. Le véhicule est-il sans accident ? Défauts connus ?\n7. Facture avec TVA déductible ou régime de la marge ?\n"
+                "8. Pouvez-vous livrer en France ou fournir une plaque export ? À quel prix ?\n\n"
+                f"Si tout est en ordre je peux venir rapidement. Un prix de {int(nego['opening']):,} € serait-il possible ?\n\n"
+                "Merci et bonne journée").replace(",", " ")
+    if c != "DE" and c != "AT":
+        return (f"Hello,\n\nI am interested in your car {car['title']} ({car['url']}) for export to France. "
+                "Could you please send me:\n\n1. The VIN\n2. Photos of the registration papers (kentekenbewijs)\n"
+                "3. NAP mileage report\n4. Is the COC (certificate of conformity) available?\n5. Service history\n"
+                "6. Is the car accident-free? Any known defects?\n7. Invoice with deductible VAT or margin scheme?\n"
+                "8. Can you provide export plates or deliver to France? At what price?\n\n"
+                f"If everything is fine I can come quickly. Would {int(nego['opening']):,} € be possible?\n\n"
+                "Thank you and kind regards").replace(",", ".")
+    return seller_message_de(car, nego)
 
 
 def seller_message_de(car: dict, nego: dict) -> str:
@@ -171,7 +202,7 @@ def analyze(car: dict, comps: list[dict], s: costs.Settings, on: date | None = N
         "costs": asdict(cb), "resale": resale, "red_flags": red, "good_flags": good, "negotiation": nego,
         "profit_after_nego": round(profit_nego), "days_online": days, "score": sc, "confidence": conf,
         "co2_used": round(co2) if co2 else None, "co2_estimated": co2_estimated,
-        "checklist": checklist(car, cb, red, on), "seller_message": seller_message_de(car, nego),
+        "checklist": checklist(car, cb, red, on), "seller_message": seller_message(car, nego),
     }
 
 
