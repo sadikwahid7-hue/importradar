@@ -1,7 +1,4 @@
-https://www.kleinanzeigen.de/s-autos/anbieter:gewerblich/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000
-https://www.kleinanzeigen.de/s-autos/anbieter:gewerblich/audi/a4/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000+autos.marke_s:audi+autos.model_s:a4
-https://www.kleinanzeigen.de/s-autos/anbieter:gewerblich/volkswagen/golf/preis:8000:20000/c216+autos.ez_i:2017%2C+autos.km_i:%2C140000+autos.marke_s:volkswagen+autos.model_s:golf
-https://www.kleinanzeigen.de/s-autos/anbieter:gewerblich/bmw/3er/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000+autos.marke_s:bmw+autos.model_s:3er
-https://www.kleinanzeigen.de/s-autos/anbieter:gewerblich/mercedes-benz/c-klasse/preis:8000:20000/c216+autos.ez_i:2016%2C+autos.km_i:%2C150000+autos.marke_s:mercedes_benz+autos.model_s:c_klasse
-https://www.autoscout24.de/lst?atype=C&cy=D&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000&custtype=D
-https://www.autoscout24.de/lst?atype=C&ustate=N%2CU&fregfrom=2016&kmto=150000&pricefrom=8000&priceto=20000&cy=NL&custtype=D
+https://www.leboncoin.fr/recherche?category=2&brand=Volkswagen&model=Golf&regdate=2018-2018&fuel=2
+https://www.lacentrale.fr/listing?makesModelsCommercialNames=VOLKSWAGEN%3AGOLF&yearMin=2018&yearMax=2018
+https://www.paruvendu.fr/auto-moto/listefo/default/default?r=VVO00000&r2=VVOVOLKSWAGEN&md=GOLF
+https://www.autoscout24.fr/lst/volkswagen/golf?atype=C&cy=F&fregfrom=2018&fregto=2018&custtype=P
