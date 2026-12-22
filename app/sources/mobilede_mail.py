@@ -75,6 +75,7 @@ def resolve(url: str) -> str:
     """Lien de suivi click.news.mobile.de → adresse finale (lecture de la redirection, sans ouvrir mobile.de)."""
     import httpx
     u = htmlmod.unescape(url)
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # ne pas publier les liens de suivi dans les journaux
     try:
         for _ in range(4):
             if listing_id(u) or "click." not in urlparse(u).netloc:
@@ -86,6 +87,8 @@ def resolve(url: str) -> str:
             u = loc
     except httpx.HTTPError:
         pass
+    finally:
+        logging.getLogger("httpx").setLevel(logging.INFO)
     return u
 
 
