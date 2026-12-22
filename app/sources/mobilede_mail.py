@@ -92,6 +92,12 @@ def resolve(url: str) -> str:
     return u
 
 
+def _clean_url(u: str) -> str:
+    p = urlparse(u)
+    keep = {k: v[0] for k, v in parse_qs(p.query).items() if k == "id"}
+    return f"{p.scheme}://{p.netloc}{p.path}" + (f"?id={keep['id']}" if keep else "")
+
+
 def parse_email(html_body: str, resolver=resolve) -> list[dict]:
     """Alerte « Neue Fahrzeuge zu deiner Suche » : pour chaque voiture, un lien titre, un lien prix,
     un lien « Details anzeigen » puis une ligne « 10/2024, 29.300 km, 85 kW (116 PS), Benzin, … g CO₂/km »."""
@@ -113,8 +119,8 @@ def parse_email(html_body: str, resolver=resolve) -> list[dict]:
             lid = "h" + hashlib.sha1(f"{title}|{links[i][3]}|{spec.group(0)}".encode()).hexdigest()[:10]
         car = parse_block(lid, title.rstrip(". …"), f"{links[i][3]} EZ {spec.group(1)}/{spec.group(2)} {block}")
         if car:
-            if not lid.isdigit():
-                car["url"] = final
+            if not lid.isdigit() or "mobile.de/" in final:
+                car["url"] = _clean_url(final)  # adresse réelle de l'annonce, sans paramètres de suivi
             co2 = re.search(r"(\d{1,3})\s?g CO", block)
             car["co2"] = int(co2.group(1)) if co2 else None
             car["seller_type"] = "dealer"
