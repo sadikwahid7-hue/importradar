@@ -24,6 +24,7 @@ def test_build_site_and_telegram(tmp_path, monkeypatch):
 
     # Telegram : 1er /start = abonné, un inconnu sans code est refusé, avec code accepté
     sent = []
+    db.kv_set("telegram_chats", [])  # indépendant de l'ordre des tests
     monkeypatch.setattr(telegram, "TOKEN", "x")
     monkeypatch.setattr(telegram, "JOIN_CODE", "secret")
     monkeypatch.setattr(telegram, "_api", lambda m, **p: sent.append((m, p)) or {"ok": True})
@@ -41,6 +42,7 @@ def test_build_site_and_telegram(tmp_path, monkeypatch):
 
 def test_telegram_invite(monkeypatch):
     sent = []
+    db.kv_set("telegram_chats", [])  # indépendant de l'ordre des tests
     monkeypatch.setattr(telegram, "TOKEN", "x")
     monkeypatch.setattr(telegram, "JOIN_CODE", "")
     monkeypatch.setattr(telegram, "_api", lambda m, **p: sent.append((m, p)) or {"ok": True})

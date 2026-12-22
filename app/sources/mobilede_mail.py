@@ -26,7 +26,7 @@ MAKES = ["Mercedes-Benz", "Land Rover", "Alfa Romeo", "Aston Martin", "Rolls-Roy
          "Citroen", "Citroën", "Fiat", "Hyundai", "Kia", "Mazda", "Nissan", "Tesla", "Jaguar", "Lexus", "Dacia", "Smart",
          "Jeep", "Maserati", "Ferrari", "Lamborghini", "Bentley", "Honda", "Suzuki", "Mitsubishi", "Subaru", "DS"]
 FUELS = [("elektro", "electric", "e"), ("plug-in", "hybrid_petrol", "2"), ("hybrid", "hybrid_petrol", "2"),
-         ("diesel", "diesel", "d"), ("benzin", "petrol", "b"), ("autogas", "lpg", "l"), ("erdgas", "cng", "c")]
+         ("diesel", "diesel", "d"), ("benzin", "petrol", "b"), ("autogas", "lpg", "l"), ("lpg", "lpg", "l"), ("erdgas", "cng", "c")]
 LINK_RE = re.compile(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
 
 
@@ -67,21 +67,54 @@ def _model_slug(make: str, rest: str) -> str:
     return first.lower()
 
 
-def parse_email(html_body: str) -> list[dict]:
-    """Une alerte peut contenir plusieurs annonces : on découpe le HTML entre deux liens d'annonce."""
-    links = [(m.start(), m.end(), listing_id(m.group(1)), _text(m.group(2)).strip()) for m in LINK_RE.finditer(html_body)]
-    links = [l for l in links if l[2]]
+PRICE_RE = re.compile(r"^(\d{1,3}(?:\.\d{3})+|\d{3,6})\s?€$")
+SPEC_RE = re.compile(r"\b(\d{2})/((?:19|20)\d{2}),\s*([\d.]+)\s?km")
+
+
+def resolve(url: str) -> str:
+    """Lien de suivi click.news.mobile.de → adresse finale (lecture de la redirection, sans ouvrir mobile.de)."""
+    import httpx
+    u = htmlmod.unescape(url)
+    try:
+        for _ in range(4):
+            if listing_id(u) or "click." not in urlparse(u).netloc:
+                break
+            r = httpx.get(u, follow_redirects=False, timeout=10, headers={"User-Agent": "Mozilla/5.0"})
+            loc = r.headers.get("location")
+            if not loc:
+                break
+            u = loc
+    except httpx.HTTPError:
+        pass
+    return u
+
+
+def parse_email(html_body: str, resolver=resolve) -> list[dict]:
+    """Alerte « Neue Fahrzeuge zu deiner Suche » : pour chaque voiture, un lien titre, un lien prix,
+    un lien « Details anzeigen » puis une ligne « 10/2024, 29.300 km, 85 kW (116 PS), Benzin, … g CO₂/km »."""
+    links = [(m.start(), m.end(), m.group(1), _text(m.group(2)).strip()) for m in LINK_RE.finditer(html_body)]
+    prices = [i for i, l in enumerate(links) if PRICE_RE.match(l[3])]
     out: dict[str, dict] = {}
-    starts = []
-    for i, (s, e, lid, txt) in enumerate(links):
-        if lid not in out and lid not in [x[1] for x in starts]:
-            starts.append((s, lid))
-    for i, (s, lid) in enumerate(starts):
-        end = starts[i + 1][0] if i + 1 < len(starts) else len(html_body)
-        block = _text(html_body[s:end])
-        title = next((t for (_, _, l, t) in links if l == lid and len(t) > 3 and "€" not in t), "")
-        car = parse_block(lid, title, block)
+    for k, i in enumerate(prices):
+        title = next((links[j][3] for j in range(i - 1, max(i - 3, -1), -1) if links[j][3] and not PRICE_RE.match(links[j][3])), "")
+        end = links[prices[k + 1]][0] if k + 1 < len(prices) else len(html_body)
+        block = re.sub(r"\s+", " ", _text(html_body[links[i][0]:end]))
+        spec = SPEC_RE.search(block)
+        if not (title and spec):
+            continue
+        href = next((links[j][2] for j in range(i + 1, min(i + 3, len(links))) if "Details" in links[j][3]), links[i][2])
+        final = resolver(href) if resolver else href
+        lid = listing_id(final)
+        if not lid:
+            import hashlib
+            lid = "h" + hashlib.sha1(f"{title}|{links[i][3]}|{spec.group(0)}".encode()).hexdigest()[:10]
+        car = parse_block(lid, title.rstrip(". …"), f"{links[i][3]} EZ {spec.group(1)}/{spec.group(2)} {block}")
         if car:
+            if not lid.isdigit():
+                car["url"] = final
+            co2 = re.search(r"(\d{1,3})\s?g CO", block)
+            car["co2"] = int(co2.group(1)) if co2 else None
+            car["seller_type"] = "dealer"
             out[lid] = car
     return list(out.values())
 
@@ -100,6 +133,8 @@ def parse_block(lid: str, title: str, block: str) -> dict | None:
         next((m for m in MAKES if re.search(rf"\b{re.escape(m)}\b", flat, re.I)), "")
     make = {"VW": "Volkswagen", "MINI": "Mini", "Citroën": "Citroen"}.get(make, make)
     rest = re.split(re.escape(make), title, maxsplit=1, flags=re.I)[-1] if make else title
+    if make:
+        rest = re.sub(rf"^[\W_]*{re.escape(make)}\b[\W_]*", "", rest, flags=re.I)
     fuel = next(((f, c) for k, f, c in FUELS if k in flat.lower()), ("petrol", "b"))
     kw_v = int(kw.group(1)) if kw else (round(int(ps.group(1)) * 0.7355) if ps else None)
     num = lambda s: int(re.sub(r"[^\d]", "", s))  # noqa: E731
@@ -131,17 +166,6 @@ def _html_of(msg: email.message.EmailMessage) -> str:
     return part.get_content() if part else ""
 
 
-def _debug_dump(body: str) -> None:
-    """Structure d'une alerte non reconnue, sans données perso (adresses masquées, liens sans paramètres)."""
-    mask = lambda t: re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "<mail>", t)  # noqa: E731
-    for m in list(LINK_RE.finditer(body))[:40]:
-        u = urlparse(htmlmod.unescape(m.group(1)))
-        keys = ",".join(sorted(parse_qs(u.query).keys()))[:80]
-        log.info("MDEBUG lien %s%s ?%s | %s", u.netloc, u.path[:80], keys, mask(_text(m.group(2)).strip())[:60])
-    for line in [l.strip() for l in mask(_text(body)).splitlines() if l.strip()][:120]:
-        log.info("MDEBUG txt %s", line[:120])
-
-
 def fetch_alerts(days: int = 2) -> list[dict]:
     user, pwd = os.getenv("MAIL_USER"), os.getenv("MAIL_APP_PASSWORD")
     if not (user and pwd):
@@ -168,8 +192,7 @@ def fetch_alerts(days: int = 2) -> list[dict]:
                 subj = msg.get("Subject", "")
                 log.info("e-mail mobile.de %s : %s annonces", subj[:60], len(found))
                 if not found and re.search(r"Fahrzeug|Angebot|Treffer", subj, re.I):
-                    _debug_dump(body)  # alerte non reconnue : on garde l'e-mail pour le relire après calibrage
-                    continue
+                    log.warning("alerte mobile.de non reconnue (format changé ?)")
                 cars += found
                 done.add(mid)
     except (imaplib.IMAP4.error, OSError) as e:

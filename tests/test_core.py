@@ -117,17 +117,16 @@ def test_kleinanzeigen_parsing_and_analysis():
 
 def test_mobilede_mail_parsing():
     from app.sources import mobilede_mail as mm
-    html = """<table><tr><td><a href="https://link.mobile.de/c/abc?u=https%3A%2F%2Fsuchen.mobile.de%2Ffahrzeuge%2Fdetails.html%3Fid%3D412345678%26ref%3Dsrp">
-    BMW 320d Touring M Sport</a></td></tr><tr><td>23.990 €</td><td>EZ 05/2021 · 78.500 km · 140 kW (190 PS) · Diesel · Automatik</td></tr>
-    <tr><td>Händler · 80331 München</td></tr>
-    <tr><td><a href="https://suchen.mobile.de/fahrzeuge/details.html?id=498765432">Mercedes-Benz C 220 d T AMG Line</a></td></tr>
-    <tr><td>31.500 € EZ 11/2022 45.000 km 147 kW Diesel Privat</td></tr></table>"""
-    cars = mm.parse_email(html)
+    html = ('<a href="https://click.news.mobile.de/?qs=1">BMW 320d Touring M Sport</a><a href="https://click.news.mobile.de/?qs=2">23.990 €</a>'
+            '<a href="https://click.news.mobile.de/?qs=3">Details anzeigen</a><p>05/2021, 78.500 km, 140 kW (190 PS), Diesel</p>'
+            '<a href="https://click.news.mobile.de/?qs=4">Mercedes-Benz C 220 d T AMG Line</a><a href="https://click.news.mobile.de/?qs=5">19.500 €</a>'
+            '<a href="https://click.news.mobile.de/?qs=6">Details anzeigen</a><p>11/2020, 95.000 km, 147 kW (200 PS), Diesel</p>')
+    cars = mm.parse_email(html, resolver=lambda u: "https://suchen.mobile.de/fahrzeuge/details.html?id=41234567" + u[-1])
     assert len(cars) == 2
     a, b = cars
-    assert a["id"] == "mde-412345678" and a["price"] == 23990 and a["km"] == 78500 and a["kw"] == 140
+    assert a["id"] == "mde-412345673" and a["price"] == 23990 and a["km"] == 78500 and a["kw"] == 140
     assert a["first_reg"] == "2021-05-01" and a["make"] == "BMW" and a["model"] == "3er" and a["fuel"] == "diesel"
-    assert b["make"] == "Mercedes-Benz" and b["model"] == "c-klasse" and b["seller_type"] == "private"
+    assert b["make"] == "Mercedes-Benz" and b["model"] == "c-klasse"
     assert "/lst/bmw/3er?" in as24.comparables_url(a)
 
 
@@ -157,3 +156,29 @@ def test_resale_private_equivalent_and_body():
     assert r["n"] == 6 and r["n_private"] == 0          # seuls les breaks gardés
     assert abs(r["estimate"] - 18400) <= 50              # prix garage -8 %
     assert as24.body_class("Touring") == "break" and as24.body_class("Berline") == "berline"
+
+from app.sources.mobilede_mail import parse_email  # noqa: E402
+
+CARD = ('<a href="https://click.news.mobile.de/?qs=a{n}"><img></a><a href="https://click.news.mobile.de/?qs=b{n}">{title}</a>'
+        '<a href="https://click.news.mobile.de/?qs=c{n}">{price}</a><a href="https://click.news.mobile.de/?qs=d{n}">Details anzeigen</a>'
+        '<p>{spec}</p>')
+HTML = ('<a href="https://click.news.mobile.de/?qs=x">ImportRadar PROS</a><p>Neue Fahrzeuge zu deiner Suche:</p>'
+        + CARD.format(n=1, title="Fiat FIAT - Tipo - 1.3 Mjt S e...", price="12.700 €",
+                      spec="10/2022, 66.000 km, 70 kW (95 PS), Diesel")
+        + CARD.format(n=2, title="Seat Arona 1.0 TSI DSG Style E...", price="19.950 €",
+                      spec="10/2024, 29.300 km, 85 kW (116 PS), Benzin, 5,7 l/100 km (komb.), 129 g CO₂/km (komb.)")
+        + '<a href="https://click.news.mobile.de/?qs=z">Alle Suchergebnisse anzeigen</a>')
+
+
+def test_alert_cards():
+    cars = parse_email(HTML, resolver=lambda u: "https://suchen.mobile.de/fahrzeuge/details.html?id=" + {"d1": "411111111", "d2": "422222222"}[u.split("=")[-1]])
+    assert len(cars) == 2
+    tipo, arona = cars
+    assert tipo["id"] == "mde-411111111" and tipo["price"] == 12700 and tipo["km"] == 66000 and tipo["kw"] == 70
+    assert tipo["make"] == "Fiat" and tipo["model"] == "tipo" and tipo["fuel"] == "diesel" and tipo["first_reg"] == "2022-10-01"
+    assert arona["make"] == "Seat" and arona["co2"] == 129 and arona["seller_type"] == "dealer"
+
+
+def test_alert_without_resolution_keeps_tracking_link():
+    cars = parse_email(HTML, resolver=None)
+    assert len(cars) == 2 and cars[0]["id"].startswith("mde-h") and "click.news" in cars[0]["url"]
