@@ -131,12 +131,23 @@ def _html_of(msg: email.message.EmailMessage) -> str:
     return part.get_content() if part else ""
 
 
+def _debug_dump(body: str) -> None:
+    """Structure d'une alerte non reconnue, sans données perso (adresses masquées, liens sans paramètres)."""
+    mask = lambda t: re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "<mail>", t)  # noqa: E731
+    for m in list(LINK_RE.finditer(body))[:40]:
+        u = urlparse(htmlmod.unescape(m.group(1)))
+        keys = ",".join(sorted(parse_qs(u.query).keys()))[:80]
+        log.info("MDEBUG lien %s%s ?%s | %s", u.netloc, u.path[:80], keys, mask(_text(m.group(2)).strip())[:60])
+    for line in [l.strip() for l in mask(_text(body)).splitlines() if l.strip()][:120]:
+        log.info("MDEBUG txt %s", line[:120])
+
+
 def fetch_alerts(days: int = 2) -> list[dict]:
     user, pwd = os.getenv("MAIL_USER"), os.getenv("MAIL_APP_PASSWORD")
     if not (user and pwd):
         return []
     host = os.getenv("MAIL_IMAP_HOST", "imap.gmail.com")
-    done = set(db.kv_get("mobilede_mail_done", []))
+    done = set(db.kv_get("mobilede_mail_done_v2", []))
     cars: list[dict] = []
     try:
         with imaplib.IMAP4_SSL(host) as M:
@@ -152,14 +163,19 @@ def fetch_alerts(days: int = 2) -> list[dict]:
                 mid = msg.get("Message-ID", num.decode())
                 if mid in done:
                     continue
-                found = parse_email(_html_of(msg))
-                log.info("e-mail mobile.de %s : %s annonces", msg.get("Subject", "")[:60], len(found))
+                body = _html_of(msg)
+                found = parse_email(body)
+                subj = msg.get("Subject", "")
+                log.info("e-mail mobile.de %s : %s annonces", subj[:60], len(found))
+                if not found and re.search(r"Fahrzeug|Angebot|Treffer", subj, re.I):
+                    _debug_dump(body)  # alerte non reconnue : on garde l'e-mail pour le relire après calibrage
+                    continue
                 cars += found
                 done.add(mid)
     except (imaplib.IMAP4.error, OSError) as e:
         log.warning("IMAP : %s", e)
         db.kv_set("mobilede_mail_error", str(e)[:200])
         return cars
-    db.kv_set("mobilede_mail_done", list(done)[-500:])
+    db.kv_set("mobilede_mail_done_v2", list(done)[-500:])
     db.kv_set("mobilede_mail_error", None)
     return cars
