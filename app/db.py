@@ -90,7 +90,7 @@ def sync_searches() -> None:
     wanted = json.load(open(path, encoding="utf-8"))
     from . import market  # + recherches automatiques des modèles gagnants (étude de marché DE→FR)
     st = get_settings()
-    wanted += market.hunt_searches(st.min_purchase_eur, st.max_purchase_eur)
+    wanted += market.hunt_searches(st.hot_min_purchase_eur, st.max_purchase_eur)
     urls = {w["url"] for w in wanted}
     for r in q("SELECT id, url FROM searches"):
         if r["url"] not in urls:

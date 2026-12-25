@@ -8,7 +8,7 @@ import random
 import threading
 import time
 
-from . import analyzer, db, telegram
+from . import analyzer, db, market, telegram
 from .sources import autoscout24 as as24, kleinanzeigen as ka
 
 
@@ -68,7 +68,8 @@ def run_search(srow) -> int:
         log.exception("search %s", srow["name"])
         return 0
     s = db.get_settings()
-    in_budget = [r for r in results if (not r.get("price") or s.min_purchase_eur <= r["price"] <= s.max_purchase_eur)
+    lo = s.hot_min_purchase_eur if srow["name"].startswith("🔥") else s.min_purchase_eur  # modèles gagnants : dès 3 000 €
+    in_budget = [r for r in results if (not r.get("price") or lo <= r["price"] <= s.max_purchase_eur)
                  # déjà trop cher pour le marché allemand (évaluation AutoScout24) : aucune chance de marge
                  and r.get("price_label") not in ("increased-price", "high-price")]
     for r in in_budget[:(MAX_DETAILS_PER_SEARCH * 3 if prio else MAX_DETAILS_PER_SEARCH)]:
@@ -138,7 +139,8 @@ def scan_mobilede_mail() -> int:
         if db.seen_price(car["id"]) == car.get("price"):
             continue
         st = db.get_settings()
-        if car.get("price") and not st.min_purchase_eur <= car["price"] <= st.max_purchase_eur:
+        lo = st.hot_min_purchase_eur if market.hot_label(car) else st.min_purchase_eur
+        if car.get("price") and not lo <= car["price"] <= st.max_purchase_eur:
             continue
         if st.dealers_only and car.get("seller_type") == "private":
             continue

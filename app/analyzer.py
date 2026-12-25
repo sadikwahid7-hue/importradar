@@ -244,6 +244,6 @@ def is_alert(a: dict, s: costs.Settings, car: dict) -> bool:
     c = a["costs"]
     k = HOT_PROFIT_FACTOR if a.get("hot") else 1
     return (c["profit"] >= s.min_profit_eur * k and c["roi_pct"] >= s.min_roi_pct * k and a["confidence"] >= s.min_confidence
-            and s.min_purchase_eur <= (car.get("price") or 0) <= s.max_purchase_eur
+            and (s.hot_min_purchase_eur if a.get("hot") else s.min_purchase_eur) <= (car.get("price") or 0) <= s.max_purchase_eur
             and not (s.dealers_only and car.get("seller_type") == "private")
             and not any("Défaut" in f or "défectueux" in f for f in a["red_flags"]))

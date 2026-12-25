@@ -46,6 +46,7 @@ class Settings:
     min_confidence: int = 50
     dealers_only: bool = True            # garages professionnels uniquement
     min_purchase_eur: float = 8000
+    hot_min_purchase_eur: float = 3000   # modèles gagnants de l'étude de marché : budget ouvert dès 3 000 € (Wahid, 25/12)
     max_purchase_eur: float = 20000
     telegram_enabled: bool = True
 
