@@ -88,7 +88,8 @@ def deal_text(row: dict) -> str:
         f"{_pub(car)}"
         f"📅 {reg[5:7]}/{reg[:4]} · 🛣 {int(car.get('km') or 0):,} km".replace(",", " ")
         + (f" · {car['hp']} ch" if car.get("hp") else "") + f" · {e(car.get('fuel_label') or '')}\n"
-        f"🧮 Revente 🇫🇷 {eur(c['resale_price'])} − achat − frais {eur(fees)}\n"
+        + (f"🔥 <b>Modèle qui se revend bien en France</b>{(' · ' + e(a['hot'])) if isinstance(a.get('hot'), str) else ''}\n" if a.get("hot") else "")
+        + f"🧮 Revente 🇫🇷 {eur(c['resale_price'])} − achat − frais {eur(fees)}\n"
         f"🧾 Dont malus {eur(c['malus'])}, carte grise {eur(c['carte_grise'])}, transport {eur(c['transport'])}\n"
         f"🤝 Négo : viser {eur(n['target'])} → bénéfice {eur(a['profit_after_nego'])}\n"
         f"📍 {e(car.get('city') or '?')} ({c['distance_km']} km) · {'Pro' if car.get('seller_type') == 'dealer' else 'Particulier'} · {_src(car)}\n"
@@ -110,6 +111,9 @@ def send_deal(row: dict, to: list[str] | None = None) -> bool:
         row2.append({"text": "💬 WhatsApp", "url": f"https://wa.me/{car['whatsapp']}"})
     if row2:
         btns.append(row2)
+    fr = ((row.get("analysis") or {}).get("resale") or {}).get("closest") or []
+    if fr:  # la même voiture en vente en France : preuve du prix de revente en un clic
+        btns.insert(1, [{"text": f"🇫🇷 En vente en France : {eur(x['price'])}", "url": x["url"]} for x in fr[:2]])
     text = deal_text(row)
     ok = False
     for cid in cids:

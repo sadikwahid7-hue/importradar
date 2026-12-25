@@ -264,11 +264,16 @@ def estimate_resale(car: dict, comps: list[dict], on: date | None = None) -> dic
         med_km = statistics.median(k for _, k, _ in pts)
         est = med - 0.06 * (km_t - med_km)
         method = f"médiane de {n} annonces FR ajustée au km"
+    # les 5 annonces FR les plus proches (âge + km) : preuves cliquables du prix de revente
+    near = sorted(comps, key=lambda c: abs((on - date.fromisoformat(c["reg"])).days / 30.4 - age_t) / 12
+                  + abs(c["km"] - km_t) / 20000)[:5]
+    closest = [{"url": c["url"], "price": c["price"], "km": c["km"], "year": c["reg"][:4], "title": c.get("title", "")[:70],
+                "private": bool(c.get("private"))} for c in near]
     spread = (statistics.pstdev(prices) / med) if n > 1 else 0.5
     conf = min(100, int(20 + 6 * min(n, 10) - 60 * min(spread, 0.5)))
     return {"estimate": round(est, -1), "n": n, "n_private": n_priv, "median": med, "confidence": max(conf, 5),
             "method": method + (f" · prix pros −{int(DEALER_PREMIUM * 100)} % (garantie garage)" if n_priv < n else ""),
-            "low": round(min(prices)), "high": round(max(prices))}
+            "low": round(min(prices)), "high": round(max(prices)), "closest": closest}
 
 
 def _ols_predict(pts, km_t, age_t) -> float:

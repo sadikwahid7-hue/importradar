@@ -98,7 +98,7 @@ def reestimate_old(limit: int = 25, budget_s: float = 90) -> int:
         if n >= limit or time.time() - start > budget_s:
             break
         a = json.loads(r["analysis"])
-        if "n_private" in (a.get("resale") or {}):
+        if "closest" in (a.get("resale") or {}):
             continue
         car = json.loads(r["car"])
         try:
@@ -111,7 +111,7 @@ def reestimate_old(limit: int = 25, budget_s: float = 90) -> int:
              (json.dumps(a, ensure_ascii=False), c["profit"], c["roi_pct"], a["score"], a["confidence"], r["id"]))
         n += 1
     if n:
-        log.info("revente réestimée (prix particulier, même carrosserie) : %s annonces", n)
+        log.info("revente réestimée (annonces FR comparables) : %s annonces", n)
     return n
 
 
