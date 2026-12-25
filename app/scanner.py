@@ -119,7 +119,7 @@ def scan_once(budget_s: float | None = None) -> int:
     """budget_s : temps max (s) pour tenir dans la durée d'un job GitHub Actions."""
     total = 0
     start = time.time()
-    for srow in db.q("SELECT * FROM searches WHERE active=1 ORDER BY name LIKE '%Toutes marques%' DESC, last_run IS NOT NULL, last_run"):
+    for srow in db.q("SELECT * FROM searches WHERE active=1 ORDER BY name LIKE '%Toutes marques%' DESC, name LIKE '🔥%' DESC, last_run IS NOT NULL, last_run"):
         if budget_s and time.time() - start > budget_s:
             log.info("budget de temps atteint, suite au prochain passage")
             break

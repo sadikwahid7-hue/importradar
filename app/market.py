@@ -61,3 +61,20 @@ def hot_label(car: dict) -> str | None:
     if not c or not is_winner(c):
         return None
     return f"{c['n_fr']} en vente en France, ~{int(c['profit'])} € de bénéfice typique ({c['years']})"
+
+
+def hunt_searches(min_price: float, max_price: float, limit: int = 12) -> list[dict]:
+    """Recherches AutoScout24 DE (garages, plus récentes d'abord) pour les modèles gagnants de l'étude,
+    dans le budget d'achat : prix plafonné juste au-dessus du prix allemand typique (on cherche les petits prix)."""
+    out = []
+    for c in winners():
+        lo, hi = max(min_price, 0), min(max_price, round(c["de_price"] * 1.05, -2))
+        if hi <= lo:
+            continue  # modèle gagnant mais hors budget
+        q = (f"atype=C&cy=D&ustate=N%2CU&custtype=D&sort=age&desc=1&fregfrom={c['y0']}&fregto={c['y1']}"
+             f"&kmto=180000&pricefrom={int(lo)}&priceto={int(hi)}")
+        out.append({"name": f"🔥 Gagnant FR · {c['make']} {c['model']} {c['years']} · ≤ {int(hi)} €",
+                    "url": f"https://www.autoscout24.de/lst/{slug(c['make'])}/{c['model']}?{q}", "active": True})
+        if len(out) >= limit:
+            break
+    return out
