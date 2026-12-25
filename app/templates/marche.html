@@ -1,0 +1,82 @@
+{% extends "base.html" %}{% block title %}Marché FR{% endblock %}
+{% block body %}
+<h1>Ce qui se revend bien en France</h1>
+{% if not mk.cells %}
+<div class="card"><p>L'étude de marché n'a pas encore tourné. Elle se lance chaque lundi (workflow « market-study ») et prend ~40 minutes.</p></div>
+{% else %}
+<p class="small mute">Pour chaque modèle courant et chaque tranche d'années : prix des garages en Allemagne, prix en France (équivalent particulier, ramené au même kilométrage), puis le bénéfice net d'une voiture typique après <b>tous</b> les frais d'import (transport, carte grise, malus, CT, plaques, assurance, imprévus, négo de ton acheteur −6 %). Source : AutoScout24 DE et FR, mis à jour le {{ mk.generated|ago }}. Ce sont des moyennes : chaque annonce est recalculée précisément par le bot.</p>
+<div class="grid g3" style="margin:12px 0">
+  <div class="kpi"><div class="k">Cases étudiées (modèle × années)</div><div class="v">{{ mk.cells|length }}</div></div>
+  <div class="kpi"><div class="k">Cases gagnantes</div><div class="v">{{ winners|length }}</div></div>
+  <div class="kpi"><div class="k">Meilleur bénéfice typique</div><div class="v">{{ (winners[0].profit if winners else 0)|eur }}</div></div>
+</div>
+<div class="card" style="margin-bottom:16px">
+  <h2>Bénéfice net typique par modèle (les 25 meilleurs)</h2>
+  <div class="small mute" style="margin-bottom:8px">Barre bleue = gagne de l'argent, rouge = en perd. 🔥 = case gagnante, mise en priorité dans Telegram (alerte dès 1 000 €).</div>
+  <div id="chart"></div>
+  <div id="tip" class="tip" hidden></div>
+</div>
+<div class="card">
+  <h2>Tous les résultats</h2>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="bands"></div>
+  <div style="overflow-x:auto"><table id="tbl"><thead><tr>
+    <th data-k="label">Modèle</th><th data-k="years">Années</th><th data-k="de_price">Prix DE (garage)</th><th data-k="fr_price">Prix FR</th>
+    <th data-k="fees">Frais d'import</th><th data-k="profit">Bénéfice net</th><th data-k="n_fr">En vente FR</th><th data-k="demand">Demande FR</th><th>Voir</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="small mute">Clique sur un titre de colonne pour trier. « Demande FR » : contacts reçus par les annonces françaises (0 à 100). Malus compté avec le CO2 médian des annonces allemandes quand il est connu.</p>
+</div>
+{% endif %}
+<script>window.MK={{ mk|tojson }};</script>
+{% endblock %}
+{% block scripts %}{% raw %}
+<style>
+.bar-row{display:grid;grid-template-columns:200px 1fr 90px;gap:8px;align-items:center;height:26px;font-size:13px;cursor:default}
+.bar-row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{position:relative;height:16px}
+.bar-track .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:#cbd5e1}
+.bar{position:absolute;top:0;height:16px}
+.bar.pos{background:#257de0;border-radius:0 4px 4px 0}.bar.neg{background:#ec4647;border-radius:4px 0 0 4px}
+.bar-row:hover{background:rgba(37,125,224,.06)}
+.bar-row .val{text-align:right;font-variant-numeric:tabular-nums}
+.tip{position:fixed;z-index:50;background:#0f172a;color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;pointer-events:none;max-width:280px}
+#tbl th[data-k]{cursor:pointer}
+@media(max-width:640px){.bar-row{grid-template-columns:120px 1fr 70px;font-size:12px}}
+</style>
+<script>
+(function(){
+  const M=window.MK; if(!M||!M.cells||!M.cells.length) return;
+  const win=c=>c.profit>=300&&c.n_fr>=30;
+  const NAMES={'1er':'Série 1','3er':'Série 3','a-klasse':'Classe A','c-klasse':'Classe C','c3-aircross':'C3 Aircross','t-roc':'T-Roc','c-hr':'C-HR'};
+  M.cells.forEach(c=>c.label=c.make+' '+(NAMES[c.model]||c.model.charAt(0).toUpperCase()+c.model.slice(1)));
+  // --- graphique : barres horizontales, une seule série, signe = couleur + signe du nombre
+  const top=[...M.cells].sort((a,b)=>b.profit-a.profit).slice(0,25);
+  const mn=Math.min(0,...top.map(c=>c.profit)), mx=Math.max(0,...top.map(c=>c.profit)), span=(mx-mn)||1;
+  const z=(-mn/span)*100, ch=document.getElementById('chart'), tip=document.getElementById('tip');
+  ch.innerHTML=top.map((c,i)=>{ const w=Math.abs(c.profit)/span*100, l=c.profit>=0?z:z-w;
+    return `<div class="bar-row" data-i="${i}"><span class="lab">${win(c)?'🔥 ':''}${esc(c.label)} <span class="mute">${c.years}</span></span>
+      <div class="bar-track"><div class="zero" style="left:${z}%"></div><div class="bar ${c.profit>=0?'pos':'neg'}" style="left:${l}%;width:${Math.max(w,0.5)}%"></div></div>
+      <span class="val">${c.profit>0?'+':''}${eur(c.profit)}</span></div>`; }).join('');
+  ch.querySelectorAll('.bar-row').forEach(r=>{ const c=top[+r.dataset.i];
+    r.addEventListener('mousemove',e=>{ tip.hidden=false; tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px'; tip.style.top=(e.clientY+14)+'px';
+      tip.innerHTML=`<b>${esc(c.label)} ${c.years}</b><br>Achat DE ${eur(c.de_price)} · revente FR ${eur(c.fr_price)}<br>Frais ${eur(c.fees)} (dont malus ${eur(c.malus)})<br>Bénéfice net <b>${c.profit>0?'+':''}${eur(c.profit)}</b> · ${c.roi} %<br>${c.n_fr} en vente en France · demande ${Math.round(c.demand*100)}/100`; });
+    r.addEventListener('mouseleave',()=>tip.hidden=true); });
+  // --- tableau triable + filtre par tranche d'années
+  let key='profit', dir=-1, band='';
+  const bands=[...new Set(M.cells.map(c=>c.years))].sort(), bb=document.getElementById('bands');
+  bb.innerHTML=['',...bands].map(b=>`<button class="btn s" data-b="${b}">${b||'Toutes années'}</button>`).join('');
+  bb.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{band=b.dataset.b; draw();}));
+  document.querySelectorAll('#tbl th[data-k]').forEach(th=>th.addEventListener('click',()=>{ dir=(key===th.dataset.k)?-dir:-1; key=th.dataset.k; draw(); }));
+  function draw(){
+    const rows=M.cells.filter(c=>!band||c.years===band).sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir);
+    document.querySelector('#tbl tbody').innerHTML=rows.map(c=>`<tr><td><b>${win(c)?'🔥 ':''}${esc(c.label)}</b></td><td>${c.years}</td>
+      <td>${eur(c.de_price)}<div class="small mute">${nkm(c.de_km)} km · ${c.n_de} annonces</div></td>
+      <td>${eur(c.fr_price)}</td><td>${eur(c.fees)}${c.malus?`<div class="small mute">dont malus ${eur(c.malus)}</div>`:''}</td>
+      <td><b style="color:${c.profit>=0?'#1d4ed8':'#b91c1c'}">${c.profit>0?'+':''}${eur(c.profit)}</b><div class="small mute">${c.roi} %</div></td>
+      <td>${c.n_fr}</td><td>${Math.round(c.demand*100)}</td>
+      <td class="small"><a href="${safe(c.url_de)}" target="_blank" rel="noopener">🇩🇪 DE</a> · <a href="${safe(c.url_fr)}" target="_blank" rel="noopener">🇫🇷 FR</a></td></tr>`).join('');
+    bb.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.b===band));
+  }
+  draw();
+})();
+</script>
+{% endraw %}{% endblock %}

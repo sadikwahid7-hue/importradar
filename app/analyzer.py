@@ -5,7 +5,7 @@ import re
 from dataclasses import asdict
 from datetime import date
 
-from . import costs
+from . import market, costs
 from .sources import autoscout24 as as24
 
 RED_FLAGS = [
@@ -208,11 +208,15 @@ def analyze_with_resale(car: dict, resale: dict, s: costs.Settings, on: date | N
     # bénéfice si la négo aboutit : tout est recalculé au prix cible (imprévus, TVA… suivent le prix)
     profit_nego = _costs(nego["target"]).profit if cb.resale_price and nego.get("target") else cb.profit
     sc, conf = score(cb, resale, red, car)
+    hot = market.hot_label(car)
+    if hot:
+        sc = min(100, sc + 8)  # priorité aux modèles qui se revendent vite en France
     return {
         "costs": asdict(cb), "resale": resale, "red_flags": red, "good_flags": good, "negotiation": nego,
         "profit_after_nego": round(profit_nego), "days_online": days, "score": sc, "confidence": conf,
         "co2_used": round(co2) if co2 else None, "co2_estimated": co2_estimated,
         "checklist": checklist(car, cb, red, on), "seller_message": seller_message(car, nego),
+        "hot": hot,  # modèle gagnant selon l'étude de marché DE→FR
     }
 
 
@@ -233,9 +237,13 @@ def verdict(profit: float, roi: float, confidence: int | None = None) -> dict:
     return {"label": "Mauvaise affaire", "color": "#b91c1c", "emoji": "🔴", "rank": 0}
 
 
+HOT_PROFIT_FACTOR = 2 / 3  # modèle gagnant (revente rapide) : alerte dès 2/3 du seuil (1 000 € au lieu de 1 500 €)
+
+
 def is_alert(a: dict, s: costs.Settings, car: dict) -> bool:
     c = a["costs"]
-    return (c["profit"] >= s.min_profit_eur and c["roi_pct"] >= s.min_roi_pct and a["confidence"] >= s.min_confidence
+    k = HOT_PROFIT_FACTOR if a.get("hot") else 1
+    return (c["profit"] >= s.min_profit_eur * k and c["roi_pct"] >= s.min_roi_pct * k and a["confidence"] >= s.min_confidence
             and s.min_purchase_eur <= (car.get("price") or 0) <= s.max_purchase_eur
             and not (s.dealers_only and car.get("seller_type") == "private")
             and not any("Défaut" in f or "défectueux" in f for f in a["red_flags"]))

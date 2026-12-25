@@ -88,11 +88,11 @@ body.embed nav,body.embed .back{display:none}.ft select,.ft input{padding:6px 8p
 <body>
 <nav>
   <a class="logo" href="{{ root }}index.html">Import<span>Radar</span></a>
-  <div class="tabs">{% for href,label in [('index.html','Tableau de bord'),('annonces.html','Annonces'),('suivi.html','Suivi'),('searches.html','Recherches'),('calc.html','Calculateur'),('settings.html','Réglages')] %}
+  <div class="tabs">{% for href,label in [('index.html','Tableau de bord'),('annonces.html','Annonces'),('suivi.html','Suivi'),('marche.html','Marché FR'),('searches.html','Recherches'),('calc.html','Calculateur'),('settings.html','Réglages')] %}
   <a class="l {% if page == href %}on{% endif %}" href="{{ root }}{{ href }}">{{ label }}</a>{% endfor %}</div>
   <div class="r"><span id="live" class="live">Dernier scan : {{ last_scan|ago }}</span>{% if paused %}<span class="pill warn">alertes en pause</span>{% endif %}</div>
 </nav>
-<div class="bnav">{% for href,ic,label in [('index.html','📊','Tableau'),('annonces.html','🚗','Annonces'),('suivi.html','★','Suivi'),('calc.html','🧮','Calcul'),('settings.html','⚙️','Réglages')] %}
+<div class="bnav">{% for href,ic,label in [('index.html','📊','Tableau'),('annonces.html','🚗','Annonces'),('suivi.html','★','Suivi'),('marche.html','🔥','Marché'),('calc.html','🧮','Calcul'),('settings.html','⚙️','Réglages')] %}
   <a class="{% if page == href %}on{% endif %}" href="{{ root }}{{ href }}"><span>{{ ic }}</span>{{ label }}</a>{% endfor %}</div>
 <script src="{{ root }}data.js"></script>
 <main>{% block body %}{% endblock %}</main>
@@ -116,7 +116,7 @@ function contacts(l){ let h=''; (l.phones||[]).slice(0,1).forEach(p=>h+=`<a clas
 function why(l){ return 'Revente '+eur(l.resale)+'\n− Achat '+eur(l.price)+'\n'+(l.fd||[]).map(([k,v])=>'− '+k+' '+eur(v)).join('\n')+'\n= Bénéfice net '+eur(l.profit); }
 const money=(l,big)=>`<div class="pm" title="${esc(why(l))}"><div><small>Prix</small><b>${eur(l.price)}</b></div><div style="background:${esc(l.v.color)}14"><small>Bénéfice net</small><b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div>`;
 const fresh=l=>{const h=(Date.now()/1000-(l.pub||l.first))/3600; return h<3?`<span class="pill" style="background:#fee2e2;color:#b91c1c">🔥 ${ago(l.pub||l.first).replace('il y a ','')}</span>`:h<24?`<span class="pill ask">🕒 ${ago(l.pub||l.first)}</span>`:`<span class="pill info">🕒 ${ago(l.pub||l.first)}</span>`;};
-const vb=l=>`<span class="vb" style="background:${esc(l.v.color)}">${l.v.emoji} ${esc(l.v.label.replace(' (estimation incertaine)',''))}</span>`;
+const vb=l=>`<span class="vb" style="background:${esc(l.v.color)}">${l.v.emoji} ${esc(l.v.label.replace(' (estimation incertaine)',''))}</span>`+(l.hot?` <span class="vb" style="background:#1e293b" title="${esc(l.hot)}">🔥 Se revend bien en FR</span>`:'');
 function openDeal(id){ let d=document.getElementById('drawer'); if(!d){ d=document.createElement('div'); d.id='drawer'; d.className='drawer';
   d.innerHTML='<header><b style="flex:1" id="dt"></b><a class="btn s" id="dfull" target="_blank">Ouvrir en plein écran ↗</a><button class="btn s" onclick="closeDeal()">Fermer ✕</button></header><iframe id="df"></iframe>';
   document.body.appendChild(d); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDeal()}); }

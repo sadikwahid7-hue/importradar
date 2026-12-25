@@ -98,7 +98,7 @@ def listing_json(r: dict) -> dict:
         "target": n.get("target"), "opening": n.get("opening"), "conf": a.get("confidence") or 0, "score": a.get("score") or 0,
         "v": v, "first": r.get("first_seen"), "pub": _pub_ts(car, r.get("first_seen")), "last": r.get("last_seen"),
         "drop": (hist[0] - hist[-1]) if len(hist) > 1 and hist[0] > hist[-1] else 0,
-        "flags": (a.get("red_flags") or [])[:3],
+        "flags": (a.get("red_flags") or [])[:3], "hot": a.get("hot"),
         "fd": [[l["label"], l["amount"]] for l in c.get("lines") or []],
     }
 
@@ -137,6 +137,8 @@ def build(out: str = "site") -> int:
               comps_url=as24.comparables_url(r["car"]) if r["car"].get("make") else None, fr_links=fr_links(r["car"]))
     write("searches.html", "searches.html", "", searches=db.q("SELECT * FROM searches ORDER BY id"))
     write("settings.html", "settings.html", "", s=asdict(s), cv=fiscal.cheval_price(date.today()))
+    from . import market
+    write("marche.html", "marche.html", "", mk=market.data(), winners=market.winners())
     write("calc.html", "calc.html", "", fdata=fiscal_data(), sdict=asdict(s), today=date.today().isoformat())
     for f in (Path(__file__).parent / "static").glob("*"):
         shutil.copy(f, outp / f.name)
