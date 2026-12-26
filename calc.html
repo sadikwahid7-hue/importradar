@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0f172a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ImportRadar"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Calculateur · ImportRadar</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e5e7eb;--brand:#0f172a;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--ask:#1d4ed8;--askbg:#dbeafe}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}nav{overflow-x:auto;background:var(--brand);color:#fff;padding:0 24px;display:flex;align-items:center;gap:24px;height:56px;position:sticky;top:0;z-index:5}
+nav .logo{font-weight:700;letter-spacing:-.02em;font-size:18px;text-decoration:none}nav .logo span{color:#60a5fa}
+nav a.l{color:#cbd5e1;text-decoration:none;font-size:14px}nav a.l:hover,nav a.l.on{color:#fff}
+nav .r{margin-left:auto;font-size:12px;color:#94a3b8;display:flex;gap:12px;align-items:center}
+main{max-width:1440px;margin:0 auto;padding:24px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 16px}h2{font-size:17px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}.kpi .k{color:var(--mute);font-size:13px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}.btn.s{padding:5px 10px;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.ask{background:var(--askbg);color:var(--ask)}.info{background:#f1f5f9;color:var(--mute)}
+.mute{color:var(--mute)}.small{font-size:13px}.r{text-align:right}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.deal{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:center;text-decoration:none}
+.deal img{width:200px;height:130px;object-fit:cover;border-radius:10px;background:#e2e8f0}
+@media(max-width:700px){.deal{grid-template-columns:1fr}.deal img{width:100%;height:190px}}
+.profit{font-size:22px;font-weight:700;letter-spacing:-.02em}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.score{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+pre{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.vc:hover{box-shadow:0 10px 30px rgba(15,23,42,.10);transform:translateY(-2px)}
+.vc .ph{position:relative;aspect-ratio:4/3;background:#e2e8f0}.vc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:10px;top:10px;color:#fff;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.srcb{position:absolute;right:10px;top:10px;background:rgba(15,23,42,.8);color:#fff;font-size:11px;padding:4px 8px;border-radius:999px}
+.vc .bd{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vc .tt{font-weight:650;line-height:1.3}.specs{display:flex;flex-wrap:wrap;gap:6px}.specs span{background:#f1f5f9;border-radius:6px;padding:2px 7px;font-size:12px;color:#334155}
+.money{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px;text-align:center}.money div{background:#f8fafc;border-radius:10px;padding:6px 4px}.money b{display:block;font-size:15px}.money small{color:var(--mute);font-size:11px}
+.scale{display:flex;gap:3px;margin-top:4px}.scale i{flex:1;height:5px;border-radius:3px;background:#e5e7eb}
+.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:6px;vertical-align:1px}.live.on::before{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}.live.off::before{background:#f59e0b}
+nav a.l{white-space:nowrap}
+.g6{grid-template-columns:repeat(6,1fr)}@media(max-width:1100px){.g6{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.g6{grid-template-columns:1fr 1fr}}
+.kpi .sub{font-size:12px;color:var(--mute);margin-top:2px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table.dt{font-size:13px;white-space:nowrap}table.dt td{vertical-align:middle;padding:6px 6px}table.dt th{position:sticky;top:0;background:#f8fafc;cursor:pointer;user-select:none;padding:9px 8px}
+table.dt tr.row{cursor:pointer}table.dt tr.row:hover td{background:#f8fafc}table.dt tr.sel td{background:#eff6ff}
+table.dt img{width:72px;height:50px;object-fit:cover;border-radius:7px;background:#e2e8f0;display:block}
+.vb{display:inline-block;color:#fff;font-weight:700;font-size:11px;padding:3px 8px;border-radius:999px}
+.ic{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#fff;font-size:14px;margin-right:2px}.ic:hover{background:#f1f5f9}.ic.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:5px 0}.bar i{display:block;height:10px;border-radius:5px;background:#3b82f6}
+.mini{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;cursor:pointer}.mini:last-child{border:0}.mini img{width:96px;height:66px;object-fit:cover;border-radius:8px;background:#e2e8f0}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(920px,96vw);background:#fff;box-shadow:-10px 0 40px rgba(15,23,42,.25);transform:translateX(105%);transition:transform .2s;z-index:20;display:flex;flex-direction:column}
+.drawer.open{transform:none}.drawer header{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.drawer iframe{flex:1;border:0;width:100%}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.kan{grid-template-columns:1fr}}
+body.embed nav,body.embed .back{display:none}.ft select,.ft input{padding:6px 8px;font-size:13px}body.embed main{padding:16px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:230px}.pm>div{background:#f8fafc;border-radius:9px;padding:5px 9px}.pm small{display:block;font-size:11px;color:var(--mute);line-height:1.2}.pm b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.tabs{display:flex;gap:24px}.bnav{display:none}.fbtn{display:none}
+@media(max-width:700px){
+  html,body{overflow-x:hidden}
+  nav{padding:0 14px;height:50px;gap:12px}nav .tabs{display:none}nav .r{font-size:11px}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--mute);text-decoration:none}.bnav a span{font-size:19px;line-height:1.2}.bnav a.on{color:var(--brand);font-weight:700}
+  main{padding:14px 12px 86px}
+  h1{font-size:21px}h2{font-size:16px}
+  .card{padding:14px;border-radius:12px}
+  .g4,.g6{grid-template-columns:1fr 1fr!important;gap:10px}
+  .kpi .v{font-size:20px}.kpi .k{font-size:12px}
+  .gal img{height:170px}
+  .mini{grid-template-columns:84px 1fr;gap:8px 10px}.mini img{width:84px;height:60px}.mini>div:last-child{grid-column:1/-1}
+  .pm{min-width:0}.pm b{font-size:16px}
+  .cards{grid-template-columns:1fr;gap:12px}.vc .ph{aspect-ratio:16/10}
+  .fbtn{display:inline-block}.ft{display:none}.ft.open{display:flex}.ft select,.ft input{flex:1 1 calc(50% - 8px);max-width:none!important;width:auto!important;margin:0!important}
+  .viewtgl{display:none}
+  .drawer{width:100vw}
+  .toolbar{gap:6px}
+  td,th{padding:7px 4px}
+  .deal-actions .btn{padding:7px 10px;font-size:13px}
+}
+.gal{display:flex;gap:8px;overflow-x:auto}.gal img{height:220px;border-radius:10px}
+.frc{display:grid;grid-template-columns:90px 160px 1fr 20px;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line,#e5e7eb);border-radius:10px;margin-bottom:6px;text-decoration:none;color:inherit;font-size:13px}.frc:hover{border-color:#2563eb}.frc span.mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:640px){.frc{grid-template-columns:80px 1fr 16px}.frc span.mute{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">Import<span>Radar</span></a>
+  <div class="tabs">
+  <a class="l " href="index.html">Tableau de bord</a>
+  <a class="l " href="annonces.html">Annonces</a>
+  <a class="l " href="suivi.html">Suivi</a>
+  <a class="l " href="marche.html">Marché FR</a>
+  <a class="l " href="searches.html">Recherches</a>
+  <a class="l on" href="calc.html">Calculateur</a>
+  <a class="l " href="settings.html">Réglages</a></div>
+  <div class="r"><span id="live" class="live">Dernier scan : 26/12 21:51 UTC</span></div>
+</nav>
+<div class="bnav">
+  <a class="" href="index.html"><span>📊</span>Tableau</a>
+  <a class="" href="annonces.html"><span>🚗</span>Annonces</a>
+  <a class="" href="suivi.html"><span>★</span>Suivi</a>
+  <a class="" href="marche.html"><span>🔥</span>Marché</a>
+  <a class="on" href="calc.html"><span>🧮</span>Calcul</a>
+  <a class="" href="settings.html"><span>⚙️</span>Réglages</a></div>
+<script src="data.js"></script>
+<main>
+<h1>Calculateur d'import</h1>
+<div class="card" style="margin-bottom:16px"><span class="small">Pour une annonce <b>AutoScout24.de</b>, le plus complet est d'envoyer <code>/analyse URL</code> au bot Telegram : tu reçois la fiche entière avec la revente estimée. Ce calculateur sert pour <b>mobile.de, Kleinanzeigen</b> ou n'importe quel garage. Il fonctionne directement dans ton navigateur.</span></div>
+<form id="f" class="card" onsubmit="event.preventDefault();calc()">
+<div class="grid g4">
+<div><label>Prix TTC (€)</label><input name="price" required></div>
+<div><label>Prix HT si affiché (€)</label><input name="price_net"></div>
+<div><label>1re immatriculation</label><input type="month" name="first_reg" required></div>
+<div><label>Kilométrage</label><input name="km" required></div>
+<div><label>Puissance (kW)</label><input name="kw" required></div>
+<div><label>CO2 WLTP (g/km, COC)</label><input name="co2"></div>
+<div><label>Masse en ordre de marche (kg)</label><input name="mass"></div>
+<div><label>Énergie</label><select name="fuel"><option value="petrol">Essence</option><option value="diesel">Diesel</option><option value="hybrid_petrol">Hybride essence</option><option value="hybrid_diesel">Hybride diesel</option><option value="electric">Électrique</option></select></div>
+<div><label>Hybride</label><select name="hybrid"><option value="">Non</option><option value="hev">HEV / micro</option><option value="phev">Rechargeable (&gt;50 km)</option></select></div>
+<div><label>Vendeur</label><select name="seller"><option value="dealer">Pro</option><option value="private">Particulier</option></select></div>
+<div><label>COC fourni ?</label><select name="coc"><option value="">Je ne sais pas</option><option value="yes">Oui</option><option value="no">Non</option></select></div>
+<div><label>Distance jusqu'à chez toi (km)</label><input name="distance" value="750"></div>
+<div><label>Prix de revente FR affiché (€)</label><input name="resale" required placeholder="cote La Centrale / LBC"></div>
+<div><label>Statut acheteur</label><select name="mode"><option value="particulier">Particulier</option><option value="pro">Pro (TVA)</option></select></div>
+<div><label><input type="checkbox" name="vat" style="width:auto"> MwSt. ausweisbar</label></div>
+</div>
+<div style="margin-top:12px"><button class="btn p">Calculer</button></div>
+</form>
+<div id="out" class="grid g2" style="margin-top:16px"></div>
+<script>
+const F={"grids": {"2015": {"label": "2015-2016 (NEDC)", "start": 131, "values": [150, 150, 150, 150, 150, 250, 250, 250, 250, 250, 500, 500, 500, 500, 500, 900, 900, 900, 900, 900, 1600, 1600, 1600, 1600, 1600, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 2200, 3000, 3000, 3000, 3000, 3000, 3600, 3600, 3600, 3600, 3600, 4000, 4000, 4000, 4000, 4000, 6500, 6500, 6500, 6500, 6500, 6500, 6500, 6500, 6500, 6500], "cap": 8000}, "2017": {"label": "2017 (NEDC)", "start": 127, "values": [50, 53, 60, 73, 90, 113, 140, 173, 210, 253, 300, 353, 410, 473, 540, 613, 690, 773, 860, 953, 1050, 1153, 1260, 1373, 1490, 1613, 1740, 1873, 2010, 2153, 2300, 2453, 2610, 2773, 2940, 3113, 3290, 3473, 3660, 3853, 4050, 4253, 4460, 4673, 4890, 5113, 5340, 5573, 5810, 6053, 6300, 6553, 6810, 7073, 7340, 7613, 7890, 8173, 8460, 8753, 9050, 9353, 9660, 9973], "cap": 10000}, "2018": {"label": "2018 (NEDC)", "start": 120, "values": [50, 53, 60, 73, 90, 113, 140, 173, 210, 253, 300, 353, 410, 473, 540, 613, 690, 773, 860, 953, 1050, 1153, 1260, 1373, 1490, 1613, 1740, 1873, 2010, 2153, 2300, 2453, 2610, 2773, 2940, 3113, 3290, 3473, 3660, 3853, 4050, 4253, 4460, 4673, 4890, 5113, 5340, 5573, 5810, 6053, 6300, 6553, 6810, 7073, 7340, 7613, 7890, 8173, 8460, 8753, 9050, 9353, 9660, 9973, 10290], "cap": 10500}, "2019": {"label": "2019 (NEDC)", "start": 117, "values": [35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 113, 140, 173, 210, 253, 300, 353, 410, 473, 540, 613, 690, 773, 860, 953, 1050, 1101, 1153, 1260, 1373, 1490, 1613, 1740, 1873, 2010, 2153, 2300, 2453, 2610, 2773, 2940, 3113, 3290, 3473, 3660, 3756, 3853, 4050, 4253, 4460, 4673, 4890, 5113, 5340, 5573, 5810, 6053, 6300, 6553, 6810, 7073, 7340, 7613, 7890, 8173, 8460, 8753, 9050, 9353, 9660, 9973, 10290], "cap": 10500}, "2020a": {"label": "janv-fév 2020 (NEDC)", "start": 110, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6039, 6375, 6724, 7086, 7462, 7851, 8254, 8671, 9103, 9550, 10011, 10488, 10980, 11488, 12012, 12552, 13109, 13682, 14273, 14881, 15506, 16149, 16810, 17490, 18188, 18905, 19641], "cap": 20000}, "2020b": {"label": "mars-déc 2020 (WLTP)", "start": 138, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6039, 6375, 6724, 7086, 7462, 7851, 8254, 8671, 9103, 9550, 10011, 10488, 10980, 11488, 12012, 12552, 13109, 13682, 14273, 14881, 15506, 16149, 16810, 17490, 18188, 18905, 19641], "cap": 20000}, "2021": {"label": "2021 (WLTP)", "start": 133, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6039, 6375, 6724, 7086, 7462, 7851, 8254, 8671, 9103, 9550, 10011, 10488, 10980, 11488, 12012, 12552, 13109, 13682, 14273, 14881, 15506, 16149, 16810, 17490, 18188, 18905, 19641, 20396, 21171, 21966, 22781, 23616, 24472, 25349, 26247, 27166, 28107, 29070], "cap": 30000}, "2022": {"label": "2022 (WLTP)", "start": 128, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6039, 6375, 6724, 7086, 7462, 7851, 8254, 8671, 9103, 9550, 10011, 10488, 10980, 11488, 12012, 12552, 13109, 13682, 14273, 14881, 15506, 16149, 16810, 17490, 18188, 18905, 19641, 20396, 21171, 21966, 22781, 23616, 24472, 25349, 26247, 27166, 28107, 29070, 30056, 31063, 32094, 33147, 34224, 35324, 36447, 37595, 38767, 39964], "cap": 40000}, "2023": {"label": "2023 (WLTP)", "start": 123, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6039, 6375, 6724, 7086, 7462, 7851, 8254, 8671, 9103, 9550, 10011, 10488, 10980, 11488, 12012, 12552, 13109, 13682, 14273, 14881, 15506, 16149, 16810, 17490, 18188, 18905, 19641, 20396, 21171, 21966, 22781, 23616, 24472, 25349, 26247, 27166, 28107, 29070, 30056, 31063, 32094, 33147, 34224, 35324, 36447, 37595, 38767, 39964, 41185, 42431, 43703, 45000, 46323, 47672, 49047], "cap": 50000}, "2024": {"label": "janv 2024-fév 2025 (WLTP)", "start": 118, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6126, 6537, 7248, 7959, 8770, 9681, 10692, 11803, 13014, 14325, 15736, 17247, 18858, 20569, 22380, 24291, 26302, 28413, 30624, 32935, 35346, 37857, 40468, 43179, 45990, 48901, 51912, 55023], "cap": 60000}, "2025": {"label": "mars-déc 2025 (WLTP)", "start": 113, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6126, 6537, 7248, 7959, 8770, 9681, 10692, 11803, 13014, 14325, 15736, 17247, 18858, 20569, 22380, 24291, 26302, 28413, 30624, 32935, 35346, 37857, 40468, 43179, 45990, 48901, 51912, 55023, 58134, 61245, 64356, 67467], "cap": 70000}, "2026": {"label": "2026+ (WLTP)", "start": 108, "values": [50, 75, 100, 125, 150, 170, 190, 210, 230, 240, 260, 280, 310, 330, 360, 400, 450, 540, 650, 740, 818, 898, 983, 1074, 1172, 1276, 1386, 1504, 1629, 1761, 1901, 2049, 2205, 2370, 2544, 2726, 2918, 3119, 3331, 3552, 3784, 4026, 4279, 4543, 4818, 5105, 5404, 5715, 6126, 6537, 7248, 7959, 8770, 9681, 10692, 11803, 13014, 14325, 15736, 17247, 18858, 20569, 22380, 24291, 26302, 28413, 30624, 32935, 35346, 37857, 40468, 43179, 45990, 48901, 51912, 55023, 58134, 61245, 64356, 67467, 70578, 73689, 76800, 79911], "cap": 80000}}, "decote": [[3, 3], [6, 6], [9, 9], [12, 12], [18, 16], [24, 20], [36, 28], [48, 33], [60, 38], [72, 43], [84, 48], [96, 53], [108, 58], [120, 64], [132, 70], [144, 76], [156, 82], [168, 88], [180, 94]], "caps": {"2022": 40000, "2023": 50000, "2024": 60000, "2025": 70000}, "mass": {"2022": [[1800, 10]], "2023": [[1800, 10]], "2024": [[1600, 10], [1800, 15], [1900, 20], [2000, 25], [2100, 30]], "2025": [[1600, 10], [1800, 15], [1900, 20], [2000, 25], [2100, 30]], "2026": [[1500, 10], [1700, 15], [1800, 20], [1900, 25], [2000, 30]]}}, S={"buyer_mode": "particulier", "home_lat": 48.8, "home_lon": 2.0, "transport_mode": "route", "export_plates_eur": 90, "export_insurance_eur": 130, "export_kfz_tax_eur": 25, "train_ticket_eur": 120, "fuel_eur_per_km": 0.13, "tolls_eur_per_km": 0.05, "truck_base_eur": 250, "truck_eur_per_km": 0.85, "coc_eur": 150, "ct_eur": 80, "vin_report_eur": 25, "fr_plates_eur": 35, "fr_insurance_eur": 60, "prep_base_eur": 250, "prep_per_year_eur": 60, "resale_fees_eur": 60, "contingency_pct": 3.0, "sale_discount_pct": 6.0, "min_profit_eur": 1500, "min_roi_pct": 8.0, "min_confidence": 50, "dealers_only": true, "min_purchase_eur": 8000, "hot_min_purchase_eur": 3000, "max_purchase_eur": 20000, "telegram_enabled": true}, TODAY=new Date('2026-12-26');
+document.querySelector('[name=mode]').value=S.buyer_mode;
+const eur=v=>Math.round(v||0).toLocaleString('fr-FR').replace(/\u202f/g,' ')+' €';
+function months(d,on){let m=(on.getFullYear()-d.getFullYear())*12+on.getMonth()-d.getMonth(); if(on.getDate()<d.getDate())m--; return Math.max(m,0)}
+function decote(m){if(m<=0)return 0; for(const [u,p] of F.decote) if(m<=u) return p; return 100}
+function grid(d){const y=d.getFullYear(),mo=d.getMonth()+1;
+  if(y<2015)return null; if(y<=2016)return F.grids['2015']; if(y<=2019)return F.grids[String(y)];
+  if(y===2020)return F.grids[mo<=2?'2020a':'2020b']; if(y<=2023)return F.grids[String(y)];
+  if(y===2024||(y===2025&&mo<=2))return F.grids['2024']; if(y===2025)return F.grids['2025']; return F.grids['2026']}
+function gridAmount(g,co2){const gr=Math.round(co2); if(gr<g.start)return 0; const i=gr-g.start; return i<g.values.length?g.values[i]:g.cap}
+function massMalus(mass,y){const b=F.mass[String(Math.min(y,2026))]; if(!b||y<2022)return 0; let t=0;mass=Math.round(mass);
+  b.forEach(([lo,rate],i)=>{const hi=i+1<b.length?b[i+1][0]-1:1e6; if(mass>=lo)t+=(Math.min(mass,hi)-lo+1)*rate}); return t}
+function cheval(on){const maj=on<new Date('2026-03-01')?0:(on.getFullYear()===2026?14:12); return 54.95+maj}
+function calc(){
+  const f=Object.fromEntries(new FormData(document.getElementById('f'))); const n=k=>f[k]?parseFloat(String(f[k]).replace(/\s/g,'').replace(',','.')):null;
+  const [y,mo]=f.first_reg.split('-').map(Number), reg=new Date(y,mo-1,1), notes=[];
+  const m=months(reg,TODAY), dec=decote(m), elec=f.fuel==='electric', co2=elec?0:(n('co2')||0), kw=n('kw')||0;
+  if(!n('co2')&&!elec) notes.push('CO2 non renseigné : malus calculé à 0, à confirmer avec le COC.');
+  const g=grid(reg); let co2raw=(g&&!elec)?gridAmount(g,co2):0;
+  let mass=n('mass'), massraw=0; if(mass&&!elec){ if(f.hybrid==='hev')mass-=100; else if(f.hybrid==='phev')mass-=Math.min(200,0.15*mass); massraw=massMalus(mass,y) }
+  const cap=F.caps[String(y)]||(y>=2026?80000:1e9); const malus=Math.round(Math.min(co2raw+massraw,cap)*(100-dec)/100);
+  const cv=kw?Math.max(1,Math.round(co2/45+Math.pow(kw/40,1.6))):0; let ch=cheval(TODAY); if(m>=120){ch/=2;notes.push('10 ans ou plus : taxe régionale divisée par 2.')}
+  const cg=cv*ch+13.76, dist=n('distance')||750;
+  const transport=S.transport_mode==='camion'?S.truck_base_eur+S.truck_eur_per_km*dist:S.export_plates_eur+S.export_insurance_eur+S.export_kfz_tax_eur+S.train_ticket_eur+dist*(S.fuel_eur_per_km+S.tolls_eur_per_km*0.5);
+  const dealer=f.seller==='dealer'; const coc=f.coc==='yes'?0:(f.coc==='no'||!dealer?S.coc_eur:S.coc_eur/2);
+  const ct=m>48?S.ct_eur:0, prep=S.prep_base_eur+S.prep_per_year_eur*m/12, resale=(n('resale')||0)*(1-S.sale_discount_pct/100);
+  let purchase=n('price')||0, vat=0, basis='TTC'; const net=n('price_net'), newF=m<6||(n('km')||0)<6000;
+  if(f.mode==='pro'&&f.vat&&net){purchase=net;basis='HT (autoliquidation)';vat=resale-resale/1.2}
+  else if(f.mode==='pro'){const mg=Math.max(resale-purchase,0);vat=mg-mg/1.2;basis='TVA sur marge'}
+  else if(newF){const ht=net||purchase/1.19;vat=0.2*ht;purchase=ht;notes.push('NEUF FISCALEMENT (< 6 mois ou < 6 000 km) : TVA française 20 %.')}
+  const cont=purchase*S.contingency_pct/100;
+  const total=purchase+transport+coc+ct+S.vin_report_eur+cg+malus+prep+S.resale_fees_eur+cont+vat, profit=resale-total;
+  const row=(l,v,b)=>`<tr><${b?'th':'td'}>${l}</${b?'th':'td'}><${b?'th':'td'} class="r">${v}</${b?'th':'td'}></tr>`;
+  document.getElementById('out').innerHTML=`<div class="card"><h2>Résultat</h2><table>
+   ${row('Achat ('+basis+')',eur(purchase))}${row('Rapatriement ('+dist+' km)',eur(transport))}
+   ${row('Carte grise IDF ('+cv+' CV × '+ch.toFixed(2)+' €)',eur(cg))}
+   ${row('Malus ('+(g?g.label:'aucun')+', brut '+eur(co2raw)+' + masse '+eur(massraw)+', décote '+dec+' %)',eur(malus))}
+   ${row('COC · CT · VIN',eur(coc+ct+S.vin_report_eur))}${row('Préparation · revente · imprévus',eur(prep+S.resale_fees_eur+cont))}
+   ${vat?row('TVA française',eur(vat)):''}${row('Coût total',eur(total),1)}${row('Revente encaissée estimée',eur(resale))}
+   ${row('Marge nette',`<span class="${profit>0?'pos':'neg'}">${eur(profit)} (${total?(profit/total*100).toFixed(1):0} %)</span>`,1)}</table></div>
+   <div class="card"><h2>Points d'attention</h2>${notes.map(x=>`<div class="small" style="margin-bottom:6px"><span class="pill warn">!</span> ${x}</div>`).join('')||'<span class="small mute">Rien de particulier.</span>'}
+   <p class="small mute">Avant d'acheter, suis la checklist : VIN, Teil I et II, COC, Scheckheft, TÜV, facture § 25a ou TVA, plaques export.</p></div>`;
+}
+</script>
+</main>
+<script>
+// Statuts perso (favori, contacté, acheté, masqué) gardés dans ce navigateur
+const ST=JSON.parse(localStorage.getItem('ir_status')||'{}');
+function setStatus(id,st){ if(ST[id]===st) delete ST[id]; else ST[id]=st; localStorage.setItem('ir_status',JSON.stringify(ST)); applyStatus(); }
+function applyStatus(){ document.querySelectorAll('[data-st-btn]').forEach(b=>{b.classList.toggle('p',ST[b.dataset.id]===b.dataset.stBtn)}); if(window.onStatus) onStatus(); }
+document.addEventListener('DOMContentLoaded',applyStatus);
+if(window.self!==window.top) document.body.classList.add('embed');
+const ROOT='';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const eur=v=>v==null?'–':Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' €';
+const nkm=v=>Math.round(v||0).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+function ago(ts){ if(!ts) return 'jamais'; const m=Math.round((Date.now()/1000-ts)/60); if(m<1) return "à l'instant"; if(m<60) return 'il y a '+m+' min'; const h=Math.round(m/60); return h<48?'il y a '+h+' h':'il y a '+Math.round(h/24)+' j'; }
+function contacts(l){ let h=''; (l.phones||[]).slice(0,1).forEach(p=>h+=`<a class="ic" title="Appeler ${esc(p.number)}" href="tel:${esc(p.number)}" onclick="event.stopPropagation()">📞</a>`);
+  if(l.wa) h+=`<a class="ic" title="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/${esc(l.wa)}" onclick="event.stopPropagation()">💬</a>`;
+  if(safe(l.url)) h+=`<a class="ic" title="Voir l'annonce sur ${esc(l.src)}" target="_blank" rel="noopener" href="${safe(l.url)}" onclick="event.stopPropagation()">↗</a>`;
+  return h; }
+function why(l){ return 'Revente '+eur(l.resale)+'\n− Achat '+eur(l.price)+'\n'+(l.fd||[]).map(([k,v])=>'− '+k+' '+eur(v)).join('\n')+'\n= Bénéfice net '+eur(l.profit); }
+const money=(l,big)=>`<div class="pm" title="${esc(why(l))}"><div><small>Prix</small><b>${eur(l.price)}</b></div><div style="background:${esc(l.v.color)}14"><small>Bénéfice net</small><b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div>`;
+const fresh=l=>{const h=(Date.now()/1000-(l.pub||l.first))/3600; return h<3?`<span class="pill" style="background:#fee2e2;color:#b91c1c">🔥 ${ago(l.pub||l.first).replace('il y a ','')}</span>`:h<24?`<span class="pill ask">🕒 ${ago(l.pub||l.first)}</span>`:`<span class="pill info">🕒 ${ago(l.pub||l.first)}</span>`;};
+const vb=l=>`<span class="vb" style="background:${esc(l.v.color)}">${l.v.emoji} ${esc(l.v.label.replace(' (estimation incertaine)',''))}</span>`+(l.hot?` <span class="vb" style="background:#1e293b" title="${esc(l.hot)}">🔥 Se revend bien en FR</span>`:'');
+function openDeal(id){ let d=document.getElementById('drawer'); if(!d){ d=document.createElement('div'); d.id='drawer'; d.className='drawer';
+  d.innerHTML='<header><b style="flex:1" id="dt"></b><a class="btn s" id="dfull" target="_blank">Ouvrir en plein écran ↗</a><button class="btn s" onclick="closeDeal()">Fermer ✕</button></header><iframe id="df"></iframe>';
+  document.body.appendChild(d); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDeal()}); }
+  const l=(window.IR?.listings||[]).find(x=>x.id===id); document.getElementById('dt').textContent=l?l.title:'';
+  const u=ROOT+'deal/'+encodeURIComponent(id)+'.html'; document.getElementById('df').src=u; document.getElementById('dfull').href=u; requestAnimationFrame(()=>d.classList.add('open')); }
+function closeDeal(){ const d=document.getElementById('drawer'); if(d) d.classList.remove('open'); }
+// Indicateur « en direct » + rechargement automatique toutes les 5 min (données mises à jour par le bot)
+if(window.IR){ const el=document.getElementById('live'); const tick=()=>{ const m=(Date.now()/1000-(IR.last_scan||0))/60; el.className='live '+(m<30?'on':'off'); el.textContent='Scan '+ago(IR.last_scan); }; tick(); setInterval(tick,30000); }
+
+</script>
+
+</body>
+</html>

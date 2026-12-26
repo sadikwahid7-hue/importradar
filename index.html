@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#0f172a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ImportRadar"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Tableau de bord · ImportRadar</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mute:#64748b;--line:#e5e7eb;--brand:#0f172a;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--ask:#1d4ed8;--askbg:#dbeafe}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}nav{overflow-x:auto;background:var(--brand);color:#fff;padding:0 24px;display:flex;align-items:center;gap:24px;height:56px;position:sticky;top:0;z-index:5}
+nav .logo{font-weight:700;letter-spacing:-.02em;font-size:18px;text-decoration:none}nav .logo span{color:#60a5fa}
+nav a.l{color:#cbd5e1;text-decoration:none;font-size:14px}nav a.l:hover,nav a.l.on{color:#fff}
+nav .r{margin-left:auto;font-size:12px;color:#94a3b8;display:flex;gap:12px;align-items:center}
+main{max-width:1440px;margin:0 auto;padding:24px}
+h1{font-size:24px;letter-spacing:-.02em;margin:0 0 16px}h2{font-size:17px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em}.kpi .k{color:var(--mute);font-size:13px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn.p{background:var(--brand);color:#fff;border-color:var(--brand)}.btn.s{padding:5px 10px;font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.ok{background:var(--okbg);color:var(--ok)}.warn{background:var(--warnbg);color:var(--warn)}.bad{background:var(--badbg);color:var(--bad)}.ask{background:var(--askbg);color:var(--ask)}.info{background:#f1f5f9;color:var(--mute)}
+.mute{color:var(--mute)}.small{font-size:13px}.r{text-align:right}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.deal{display:grid;grid-template-columns:200px 1fr auto;gap:16px;align-items:center;text-decoration:none}
+.deal img{width:200px;height:130px;object-fit:cover;border-radius:10px;background:#e2e8f0}
+@media(max-width:700px){.deal{grid-template-columns:1fr}.deal img{width:100%;height:190px}}
+.profit{font-size:22px;font-weight:700;letter-spacing:-.02em}.pos{color:var(--ok)}.neg{color:var(--bad)}
+.score{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+pre{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.vc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.vc:hover{box-shadow:0 10px 30px rgba(15,23,42,.10);transform:translateY(-2px)}
+.vc .ph{position:relative;aspect-ratio:4/3;background:#e2e8f0}.vc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:10px;top:10px;color:#fff;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.srcb{position:absolute;right:10px;top:10px;background:rgba(15,23,42,.8);color:#fff;font-size:11px;padding:4px 8px;border-radius:999px}
+.vc .bd{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vc .tt{font-weight:650;line-height:1.3}.specs{display:flex;flex-wrap:wrap;gap:6px}.specs span{background:#f1f5f9;border-radius:6px;padding:2px 7px;font-size:12px;color:#334155}
+.money{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:4px;text-align:center}.money div{background:#f8fafc;border-radius:10px;padding:6px 4px}.money b{display:block;font-size:15px}.money small{color:var(--mute);font-size:11px}
+.scale{display:flex;gap:3px;margin-top:4px}.scale i{flex:1;height:5px;border-radius:3px;background:#e5e7eb}
+.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#94a3b8;margin-right:6px;vertical-align:1px}.live.on::before{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}.live.off::before{background:#f59e0b}
+nav a.l{white-space:nowrap}
+.g6{grid-template-columns:repeat(6,1fr)}@media(max-width:1100px){.g6{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.g6{grid-template-columns:1fr 1fr}}
+.kpi .sub{font-size:12px;color:var(--mute);margin-top:2px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table.dt{font-size:13px;white-space:nowrap}table.dt td{vertical-align:middle;padding:6px 6px}table.dt th{position:sticky;top:0;background:#f8fafc;cursor:pointer;user-select:none;padding:9px 8px}
+table.dt tr.row{cursor:pointer}table.dt tr.row:hover td{background:#f8fafc}table.dt tr.sel td{background:#eff6ff}
+table.dt img{width:72px;height:50px;object-fit:cover;border-radius:7px;background:#e2e8f0;display:block}
+.vb{display:inline-block;color:#fff;font-weight:700;font-size:11px;padding:3px 8px;border-radius:999px}
+.ic{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#fff;font-size:14px;margin-right:2px}.ic:hover{background:#f1f5f9}.ic.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.bar{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:5px 0}.bar i{display:block;height:10px;border-radius:5px;background:#3b82f6}
+.mini{display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;cursor:pointer}.mini:last-child{border:0}.mini img{width:96px;height:66px;object-fit:cover;border-radius:8px;background:#e2e8f0}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(920px,96vw);background:#fff;box-shadow:-10px 0 40px rgba(15,23,42,.25);transform:translateX(105%);transition:transform .2s;z-index:20;display:flex;flex-direction:column}
+.drawer.open{transform:none}.drawer header{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}.drawer iframe{flex:1;border:0;width:100%}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.kan{grid-template-columns:1fr}}
+body.embed nav,body.embed .back{display:none}.ft select,.ft input{padding:6px 8px;font-size:13px}body.embed main{padding:16px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:230px}.pm>div{background:#f8fafc;border-radius:9px;padding:5px 9px}.pm small{display:block;font-size:11px;color:var(--mute);line-height:1.2}.pm b{font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.tabs{display:flex;gap:24px}.bnav{display:none}.fbtn{display:none}
+@media(max-width:700px){
+  html,body{overflow-x:hidden}
+  nav{padding:0 14px;height:50px;gap:12px}nav .tabs{display:none}nav .r{font-size:11px}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(15,23,42,.06)}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--mute);text-decoration:none}.bnav a span{font-size:19px;line-height:1.2}.bnav a.on{color:var(--brand);font-weight:700}
+  main{padding:14px 12px 86px}
+  h1{font-size:21px}h2{font-size:16px}
+  .card{padding:14px;border-radius:12px}
+  .g4,.g6{grid-template-columns:1fr 1fr!important;gap:10px}
+  .kpi .v{font-size:20px}.kpi .k{font-size:12px}
+  .gal img{height:170px}
+  .mini{grid-template-columns:84px 1fr;gap:8px 10px}.mini img{width:84px;height:60px}.mini>div:last-child{grid-column:1/-1}
+  .pm{min-width:0}.pm b{font-size:16px}
+  .cards{grid-template-columns:1fr;gap:12px}.vc .ph{aspect-ratio:16/10}
+  .fbtn{display:inline-block}.ft{display:none}.ft.open{display:flex}.ft select,.ft input{flex:1 1 calc(50% - 8px);max-width:none!important;width:auto!important;margin:0!important}
+  .viewtgl{display:none}
+  .drawer{width:100vw}
+  .toolbar{gap:6px}
+  td,th{padding:7px 4px}
+  .deal-actions .btn{padding:7px 10px;font-size:13px}
+}
+.gal{display:flex;gap:8px;overflow-x:auto}.gal img{height:220px;border-radius:10px}
+.frc{display:grid;grid-template-columns:90px 160px 1fr 20px;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line,#e5e7eb);border-radius:10px;margin-bottom:6px;text-decoration:none;color:inherit;font-size:13px}.frc:hover{border-color:#2563eb}.frc span.mute{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:640px){.frc{grid-template-columns:80px 1fr 16px}.frc span.mute{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">Import<span>Radar</span></a>
+  <div class="tabs">
+  <a class="l on" href="index.html">Tableau de bord</a>
+  <a class="l " href="annonces.html">Annonces</a>
+  <a class="l " href="suivi.html">Suivi</a>
+  <a class="l " href="marche.html">Marché FR</a>
+  <a class="l " href="searches.html">Recherches</a>
+  <a class="l " href="calc.html">Calculateur</a>
+  <a class="l " href="settings.html">Réglages</a></div>
+  <div class="r"><span id="live" class="live">Dernier scan : 26/12 21:51 UTC</span></div>
+</nav>
+<div class="bnav">
+  <a class="on" href="index.html"><span>📊</span>Tableau</a>
+  <a class="" href="annonces.html"><span>🚗</span>Annonces</a>
+  <a class="" href="suivi.html"><span>★</span>Suivi</a>
+  <a class="" href="marche.html"><span>🔥</span>Marché</a>
+  <a class="" href="calc.html"><span>🧮</span>Calcul</a>
+  <a class="" href="settings.html"><span>⚙️</span>Réglages</a></div>
+<script src="data.js"></script>
+<main>
+<div class="toolbar" style="justify-content:space-between;margin-bottom:12px">
+  <h1 style="margin:0">Tableau de bord</h1>
+  <div class="small mute" id="status"></div>
+</div>
+<div class="grid g6" style="margin-bottom:16px" id="kpis"></div>
+<div class="grid row1" style="grid-template-columns:2fr 1fr;margin-bottom:16px">
+  <div class="card"><div class="toolbar" style="justify-content:space-between;margin-bottom:6px"><h2 style="margin:0">🏆 Meilleures affaires du moment</h2><a class="btn s" href="annonces.html">Toutes les annonces →</a></div><div id="top"></div></div>
+  <div class="card"><h2>🔥 Dernières publiées (24 h)</h2><div id="new"></div></div>
+</div>
+<div class="grid g3">
+  <div class="card"><h2>Échelle des affaires</h2><div id="byv"></div></div>
+  <div class="card"><h2>Par marque <span class="small mute">(bénéfice net moyen)</span></h2><div id="bym"></div></div>
+  <div class="card"><h2>Par site</h2><div id="bys"></div><h2 style="margin-top:18px">Mon suivi</h2><div id="trk"></div></div>
+</div>
+<style>@media(max-width:1000px){.row1{grid-template-columns:1fr!important}}</style>
+</main>
+<script>
+// Statuts perso (favori, contacté, acheté, masqué) gardés dans ce navigateur
+const ST=JSON.parse(localStorage.getItem('ir_status')||'{}');
+function setStatus(id,st){ if(ST[id]===st) delete ST[id]; else ST[id]=st; localStorage.setItem('ir_status',JSON.stringify(ST)); applyStatus(); }
+function applyStatus(){ document.querySelectorAll('[data-st-btn]').forEach(b=>{b.classList.toggle('p',ST[b.dataset.id]===b.dataset.stBtn)}); if(window.onStatus) onStatus(); }
+document.addEventListener('DOMContentLoaded',applyStatus);
+if(window.self!==window.top) document.body.classList.add('embed');
+const ROOT='';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const eur=v=>v==null?'–':Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' €';
+const nkm=v=>Math.round(v||0).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
+function ago(ts){ if(!ts) return 'jamais'; const m=Math.round((Date.now()/1000-ts)/60); if(m<1) return "à l'instant"; if(m<60) return 'il y a '+m+' min'; const h=Math.round(m/60); return h<48?'il y a '+h+' h':'il y a '+Math.round(h/24)+' j'; }
+function contacts(l){ let h=''; (l.phones||[]).slice(0,1).forEach(p=>h+=`<a class="ic" title="Appeler ${esc(p.number)}" href="tel:${esc(p.number)}" onclick="event.stopPropagation()">📞</a>`);
+  if(l.wa) h+=`<a class="ic" title="WhatsApp" target="_blank" rel="noopener" href="https://wa.me/${esc(l.wa)}" onclick="event.stopPropagation()">💬</a>`;
+  if(safe(l.url)) h+=`<a class="ic" title="Voir l'annonce sur ${esc(l.src)}" target="_blank" rel="noopener" href="${safe(l.url)}" onclick="event.stopPropagation()">↗</a>`;
+  return h; }
+function why(l){ return 'Revente '+eur(l.resale)+'\n− Achat '+eur(l.price)+'\n'+(l.fd||[]).map(([k,v])=>'− '+k+' '+eur(v)).join('\n')+'\n= Bénéfice net '+eur(l.profit); }
+const money=(l,big)=>`<div class="pm" title="${esc(why(l))}"><div><small>Prix</small><b>${eur(l.price)}</b></div><div style="background:${esc(l.v.color)}14"><small>Bénéfice net</small><b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div>`;
+const fresh=l=>{const h=(Date.now()/1000-(l.pub||l.first))/3600; return h<3?`<span class="pill" style="background:#fee2e2;color:#b91c1c">🔥 ${ago(l.pub||l.first).replace('il y a ','')}</span>`:h<24?`<span class="pill ask">🕒 ${ago(l.pub||l.first)}</span>`:`<span class="pill info">🕒 ${ago(l.pub||l.first)}</span>`;};
+const vb=l=>`<span class="vb" style="background:${esc(l.v.color)}">${l.v.emoji} ${esc(l.v.label.replace(' (estimation incertaine)',''))}</span>`+(l.hot?` <span class="vb" style="background:#1e293b" title="${esc(l.hot)}">🔥 Se revend bien en FR</span>`:'');
+function openDeal(id){ let d=document.getElementById('drawer'); if(!d){ d=document.createElement('div'); d.id='drawer'; d.className='drawer';
+  d.innerHTML='<header><b style="flex:1" id="dt"></b><a class="btn s" id="dfull" target="_blank">Ouvrir en plein écran ↗</a><button class="btn s" onclick="closeDeal()">Fermer ✕</button></header><iframe id="df"></iframe>';
+  document.body.appendChild(d); document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDeal()}); }
+  const l=(window.IR?.listings||[]).find(x=>x.id===id); document.getElementById('dt').textContent=l?l.title:'';
+  const u=ROOT+'deal/'+encodeURIComponent(id)+'.html'; document.getElementById('df').src=u; document.getElementById('dfull').href=u; requestAnimationFrame(()=>d.classList.add('open')); }
+function closeDeal(){ const d=document.getElementById('drawer'); if(d) d.classList.remove('open'); }
+// Indicateur « en direct » + rechargement automatique toutes les 5 min (données mises à jour par le bot)
+if(window.IR){ const el=document.getElementById('live'); const tick=()=>{ const m=(Date.now()/1000-(IR.last_scan||0))/60; el.className='live '+(m<30?'on':'off'); el.textContent='Scan '+ago(IR.last_scan); }; tick(); setInterval(tick,30000); }
+if(!document.body.classList.contains('embed')) setTimeout(()=>{ if(!document.getElementById('drawer')?.classList.contains('open')) location.reload(); },300000);
+</script>
+
+<script>
+const L=(IR.listings||[]).filter(l=>ST[l.id]!=='hidden');
+const now=Date.now()/1000, reliable=L.filter(l=>l.conf>=35);
+const good=L.filter(l=>l.v.rank>=2), great=L.filter(l=>l.v.rank>=3), fresh24=L.filter(l=>now-(l.pub||l.first)<86400);
+const best=reliable.reduce((m,l)=>l.profit>m.profit?l:m,{profit:0});
+const kpi=(k,v,sub,cls='')=>`<div class="card kpi"><div class="k">${k}</div><div class="v ${cls}">${v}</div><div class="sub">${sub||''}</div></div>`;
+document.getElementById('kpis').innerHTML=
+  kpi('Annonces suivies',L.length,'sur '+new Set(L.map(l=>l.src)).size+' sites')+
+  kpi('Publiées < 24 h',fresh24.length,fresh24.filter(l=>l.v.rank>=2).length+' bonnes et +')+
+  kpi('🟢 Excellentes / très bonnes',great.length,'bénéfice ≥ 2 000 € et ≥ 8 %','pos')+
+  kpi('🟡 Bonnes et +',good.length,'bénéfice ≥ 1 000 € et ≥ 4 %')+
+  kpi('Bénéfice net potentiel',eur(good.reduce((s,l)=>s+l.profit,0)),'cumul des bonnes affaires','pos')+
+  kpi('Meilleur bénéfice net',eur(best.profit),best.title?esc(best.title.slice(0,34)):'');
+document.getElementById('status').innerHTML=`Dernier passage du bot ${ago(IR.last_scan)} · prochain dans ~10 min · alertes Telegram ${IR.paused?'<span class="pill warn">en pause</span>':'<span class="pill ok">actives</span>'} · mobile.de ${!IR.mail||!IR.mail.on?'<span class="pill info">e-mail non configuré</span>':IR.mail.error?'<span class="pill bad" title="'+esc(IR.mail.error)+'">erreur boîte mail</span>':'<span class="pill ok">boîte mail connectée'+(IR.mail.last?' · '+IR.mail.last.emails+' e-mail(s)':'')+'</span>'}`;
+const mini=l=>`<div class="mini" onclick="openDeal('${esc(l.id)}')">${safe(l.img)?`<img src="${safe(l.img)}" loading="lazy" referrerpolicy="no-referrer" alt="">`:'<img alt="">'}
+  <div><div style="font-weight:650;line-height:1.25">${esc(l.title.slice(0,60))}</div><div class="small mute">${fresh(l)} ${esc(l.reg)} · ${nkm(l.km)} km${l.hp?' · '+l.hp+' ch':''} · ${esc(l.city)} · ${esc(l.src)}</div>
+  <div class="small" style="margin-top:3px">${vb(l)} <span class="mute">revente ${eur(l.resale)} · ${l.roi} %</span> ${contacts(l)}</div></div>
+  <div>${money(l)}</div></div>`;
+const topL=[...good].sort((a,b)=>b.profit-a.profit).slice(0,8);
+document.getElementById('top').innerHTML=topL.map(mini).join('')||'<p class="mute">Aucune bonne affaire pour l’instant.</p>';
+const nl=[...fresh24].filter(l=>l.v.rank>=1).sort((a,b)=>(b.pub||b.first)-(a.pub||a.first)).slice(0,10);
+document.getElementById('new').innerHTML=nl.map(l=>`<div class="mini" style="grid-template-columns:1fr auto" onclick="openDeal('${esc(l.id)}')"><div><div style="font-weight:600;font-size:14px">${esc(l.title.slice(0,46))}</div><div class="small mute">${fresh(l)} ${esc(l.src)}</div></div><div class="r">${vb(l)}<div class="small"><span class="mute">${eur(l.price)} →</span> <b style="color:${esc(l.v.color)}">${l.profit>0?'+':''}${eur(l.profit)}</b></div></div></div>`).join('')||'<p class="mute">Rien de nouveau depuis 24 h.</p>';
+function bars(el,rows,fmt){ const max=Math.max(1,...rows.map(r=>r.n)); document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar"><span>${r.k}</span><i style="width:${Math.max(3,r.n/max*100)}%;background:${r.c||'#3b82f6'}"></i><span class="r">${fmt?fmt(r):r.n}</span></div>`).join(''); }
+const vs={}; L.forEach(l=>{const k=l.v.emoji+' '+l.v.label.replace(' (estimation incertaine)',''); (vs[k]=vs[k]||{k:esc(k),n:0,c:esc(l.v.color),r:l.v.rank,p:l.profit}).n++;});
+bars('byv',Object.values(vs).sort((a,b)=>b.r-a.r||b.p-a.p));
+const ms={}; L.forEach(l=>{const k=l.make||'?'; (ms[k]=ms[k]||{k:esc(k),n:0,s:0}).n++; ms[k].s+=l.profit;});
+bars('bym',Object.values(ms).sort((a,b)=>b.n-a.n).slice(0,8),r=>`<span class="small">${r.n} · <b class="${r.s>=0?'pos':'neg'}">${eur(r.s/r.n)}</b></span>`);
+const ss={}; L.forEach(l=>{(ss[l.src]=ss[l.src]||{k:esc(l.src),n:0}).n++;}); bars('bys',Object.values(ss).sort((a,b)=>b.n-a.n));
+const cnt=st=>Object.values(ST).filter(v=>v===st).length;
+document.getElementById('trk').innerHTML=`<a class="btn s" href="suivi.html">★ Favoris ${cnt('favorite')}</a> <a class="btn s" href="suivi.html">📞 Contactés ${cnt('contacted')}</a> <a class="btn s" href="suivi.html">✓ Achetés ${cnt('bought')}</a>`;
+</script>
+
+</body>
+</html>
